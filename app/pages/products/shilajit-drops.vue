@@ -100,21 +100,21 @@
       <section class="product-tabs">
         <div class="wrap">
           <div class="product-description tab-content">
-            <p><strong>Shilajit Drop</strong> is produced by dissolving Pure Himalayan Shilajit Resin in mineral-rich glacier water, ensuring its maximum potency. The process involves filtration and purification to preserve Pure Shilajit's minerals, vitamins, and fulvic acid. The result is a semi-thick, dark, and shiny oil- and alcohol-free Shilajit liquid.</p>
+            <p><strong>Shilajit Drop</strong> is produced by dissolving Pure Himalayan Shilajit Resin in mineral-rich glacier water. The process involves filtration and purification to preserve Pure Shilajit's minerals, vitamins, and fulvic acid. The result is a semi-thick, dark, and shiny oil- and alcohol-free Shilajit liquid.</p>
 
             <h2>Liquid Shilajit: The original shilajit in Pakistan</h2>
-            <p>Organic Aprico's Liquid Shilajit is naturally rich in <strong>85+ trace minerals</strong> and <strong>71.8% fulvic acid (73.3% total humic extract)</strong>, as confirmed by Eurofins, with heavy metals within safe limits per PCSIR and Eurofins testing. It is free of chemicals and toxins, ensuring safety, high potency, and effectiveness.</p>
+            <p>Organic Aprico's Liquid Shilajit is naturally rich in <strong>85+ trace minerals</strong> and <strong>71.8% fulvic acid (73.3% total humic extract)</strong>, as confirmed by Eurofins, with heavy metals within safe limits per PCSIR and Eurofins testing. It is free of chemicals and toxins.</p>
             <p>Organic Aprico provides the best Shilajit Online. This convenient Shilajit liquid is best for gym lovers, travelers, and busy professionals who prefer an easy-to-use natural supplement without the hassle of dissolving thick Shilajit.</p>
 
             <h2>Shilajit Price: A Market Overview of Shilajit Liquid</h2>
-            <p>Shilajit Price in Pakistan depends on three factors. The Origin, purification, and dehydration. Firstly, shilajit must be extracted from 17000 above sea level as Organic aprico from the Himalayan mountains of Gilgit Baltistan. Secondly, complete purification: Organic Aprico purifies it with an 8-stage, 100% organic cold process &mdash; Organic Triphala cleansing, cool RO water dissolution, natural ion-exchange and 0.1&ndash;0.2 micron cold ultra-filtration &mdash; to remove heavy metals and toxins without chemicals, UV or ozone. Then, 40+ days of sun dehydration in a sealed glass and food-grade stainless steel chamber is essential to retain its maximum potency. Organic aprico is the best option for buying the best Shilajit in Pakistan.</p>
+            <p>Shilajit Price in Pakistan depends on three factors. The Origin, purification, and dehydration. Firstly, shilajit must be extracted from above 17,000 ft as Organic aprico from the Himalayan mountains of Gilgit Baltistan. Secondly, complete purification: Organic Aprico purifies it with an 8-stage, 100% organic cold process &mdash; Organic Triphala cleansing, cool RO water dissolution, natural ion-exchange and 0.1&ndash;0.2 micron cold ultra-filtration &mdash; to remove heavy metals and toxins without chemicals, UV or ozone. Then, 40+ days of sun dehydration in a sealed glass and food-grade stainless steel chamber. Organic aprico is the best option for buying the best Shilajit in Pakistan.</p>
 
             <h2>Packaging and Safety: Best Shilajit Supplier from Gilgit Baltistan</h2>
             <p>Organic Aprico's Shilajit Drop is thoughtfully packaged in an eco-friendly glass container immediately after preparation. The process involves dissolving Himalayan shilajit resin in glacier water, followed by an advanced purification facility to ensure a pure shilajit solution. It is hygienically packed to meet the expectations of valued customers.</p>
             <p>Each bottle includes a dropper for precise measurement. Shilajit Liquid undergoes independent safety testing by PCSIR and Eurofins and is minimally processed to maintain its rich minerals, Vitamins, and Fulvic Acid.</p>
 
             <h2>How to use Shilajit Drop</h2>
-            <p>Measure three half pipettes (9 drops) with the added dropper. It is recommended to take this amount twice daily. Mix the drops with your preferred beverage—milk, coffee, shakes, or juice—or take it directly. For best results, stir the Shilajit drops into half a glass of water; the liquid Shilajit dissolves instantly.</p>
+            <p>Measure three half pipettes (9 drops) with the added dropper. It is recommended to take this amount twice daily. Mix the drops with your preferred beverage—milk, coffee, shakes, or juice—or take it directly. Stir the Shilajit drops into half a glass of water; the liquid Shilajit dissolves instantly.</p>
 
             <h2>What you get in every bottle of Shilajit Drops</h2>
             <ul>
@@ -131,11 +131,11 @@
             <p><em>Shilajit Drops are a food supplement, not a medicine. They are not intended to diagnose, treat, cure or prevent any disease. If you are pregnant, nursing, taking medication or managing a medical condition, consult a qualified healthcare professional before use.</em></p>
 
             <h2>Liquid Shilajit VS Shilajit Resin</h2>
-            <p>The liquid form of Pure Shilajit is as concentrated as the resin; it is purer and retains most of the molecular properties due to minimal processing. Therefore, it remains a potent and effective supplement, potentially even more so than other forms. Salajeet price in Pakistan depends on size and form — Shilajit Drops cost Rs 2,000 for 30 ml and Rs 4,000 for 60 ml. See our <NuxtLink to="/products/shilajit#price-table">2026 shilajit price guide</NuxtLink> for the full range. We add glacier water to the resin to enhance the potency of Shilajit drops.</p>
+            <p>Shilajit Drops are made by dissolving the same gold-grade resin in glacier water. No other ingredient is added, so the ratio of fulvic acid to total humic extract stays the same as the resin. Salajeet price in Pakistan depends on size and form — Shilajit Drops cost Rs 2,000 for 30 ml and Rs 4,000 for 60 ml. See our <NuxtLink to="/products/shilajit#price-table">2026 shilajit price guide</NuxtLink> for the full range.</p>
 
             <h2>Why choose Organic Aprico?</h2>
-            <p>Original Shilajit is found exclusively in the Himalayan mountains of Gilgit-Baltistan, at elevations of over 17,000 feet. This is why a global demand exists for Gilgit Shilajit in Pakistan and abroad. However, Shilajit extraction requires a government license, which the Organic Aprico team possesses.</p>
-            <p>We are committed to providing you with gold-grade authentic Himalayan Shilajit and Shilajit Drop, accompanied by certified analysis to verify their authenticity. Our dedication to quality has earned us 1M+ satisfied customers who have improved their health by incorporating Organic Aprico's Shilajit dosage into their daily routine.</p>
+            <p>Original Shilajit is found exclusively in the Himalayan mountains of Gilgit-Baltistan, at elevations of above 17,000 ft. This is why a global demand exists for Gilgit Shilajit in Pakistan and abroad. However, Shilajit extraction requires a government license, which the Organic Aprico team possesses.</p>
+            <p>We are committed to providing you with gold-grade authentic Himalayan Shilajit and Shilajit Drop, accompanied by certified analysis to verify their authenticity. Our dedication to quality has earned us 1M+ satisfied customers who incorporate Organic Aprico's Shilajit into their daily routine.</p>
 
             <h2>Can Liquid Shilajit be Exported from Pakistan?</h2>
             <p>Yes, Organic Aprico holds both an extraction and export license. Our international lab reports certify the quality of our Himalayan Shilajit, allowing for the smooth export of all Shilajit forms from Pakistan.</p>
@@ -214,8 +214,8 @@
 
             <h3>When to Take</h3>
             <ul>
-              <li><strong>Morning (empty stomach)</strong> — for sustained energy and mental clarity throughout the day</li>
-              <li><strong>Evening (before bed)</strong> — to support recovery and restful sleep</li>
+              <li><strong>Morning (empty stomach)</strong></li>
+              <li><strong>Evening</strong> &mdash; the second daily serving</li>
             </ul>
 
             <h3>Liquid vs Resin: Which Should You Choose?</h3>
@@ -226,7 +226,7 @@
                 <tr><td>Convenience</td><td>Ready to use</td><td>Needs dissolving</td></tr>
                 <tr><td>Portability</td><td>Travel-friendly dropper</td><td>Jar</td></tr>
                 <tr><td>Purity</td><td>Resin + glacier water</td><td>Raw resin</td></tr>
-                <tr><td>Best for</td><td>Busy lifestyles, travel</td><td>Maximum potency</td></tr>
+                <tr><td>Best for</td><td>Busy lifestyles, travel</td><td>Maximum purity</td></tr>
               </tbody>
             </table>
 
@@ -237,7 +237,7 @@
             <ul>
               <li>Always use <strong>lukewarm water</strong> — cold water slows dissolution</li>
               <li>Start with 5 drops twice daily for the first week if you are new to shilajit</li>
-              <li>Consistent daily use for 30+ days yields the best results</li>
+              <li>Consistent daily use makes it easier to remember</li>
               <li>Do not exceed 18 drops per day unless advised by a healthcare professional</li>
             </ul>
           </div>

@@ -41,7 +41,7 @@
       </div>
       <div class="footer-col">
         <h4>Talk to us</h4>
-        <a href="tel:+923311116915">+92 331 111 6915</a>
+        <a href="tel:+923311116915">+92 331 1116915</a>
         <a href="mailto:info@organicaprico.com">info@organicaprico.com</a>
         <a href="https://wa.me/923311116915" target="_blank" rel="noopener">WhatsApp</a>
         <NuxtLink to="/contact">Contact page</NuxtLink>

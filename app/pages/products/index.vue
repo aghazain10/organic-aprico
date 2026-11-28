@@ -12,7 +12,7 @@
       <section class="hub-hero">
         <div class="wrap">
           <h1>Shilajit Products &amp; Prices in Pakistan</h1>
-          <p class="hub-lede">Three ways to buy Organic Aprico shilajit: gold-grade resin in jars, liquid drops for daily use, and bulk resin with private label for retailers and brands. Every product is the same 8-stage purified resin from our own extraction facility above 17,000 ft in Skardu, with batch-level lab reports.</p>
+          <p class="hub-lede">Three ways to buy Organic Aprico shilajit: gold-grade resin in jars, liquid drops for daily use, and bulk resin with private label for retailers and brands. Every product is the same 8-stage purified resin, made from raw material collected above 17,000 ft in Skardu and purified in Lahore, with batch-level lab reports.</p>
           <ul class="hub-facts">
             <li><strong>71.8% fulvic acid and 73.3% total humic extract</strong> &mdash; Eurofins (heavy metals by PCSIR)</li>
             <li><strong>Batch code on every pack</strong> &mdash; lab report on request</li>
@@ -87,14 +87,14 @@
               </tbody>
             </table>
           </div>
-          <p class="hub-note">10 kg+ volume pricing is on request. See the <NuxtLink to="/products/pure-himalayan-shilajit-resin-wholesale">wholesale &amp; private label page</NuxtLink> for MOQ, lead time and export documents, or the <NuxtLink to="/products/shilajit#price-table">shilajit price in Pakistan</NuxtLink> guide for the market context.</p>
+          <p class="hub-note">The 30 g jar carries a special discounted price, which is why its per-gram rate is lower than the 50 g jar. 10 kg+ volume pricing is on request. See the <NuxtLink to="/products/pure-himalayan-shilajit-resin-wholesale">wholesale &amp; private label page</NuxtLink> for MOQ, lead time and export documents, or the <NuxtLink to="/products/shilajit#price-table">shilajit price in Pakistan</NuxtLink> guide for the market context.</p>
         </div>
       </section>
 
       <section class="hub-section">
         <div class="wrap hub-cta">
           <h2>Not sure which to order?</h2>
-          <p>Resin is the strongest value per gram and the format most people start with. Drops are the easiest to take daily. Wholesale is for resellers and brands.</p>
+          <p>Resin is the best value per gram and the format most people start with. Drops are the easiest to take daily. Wholesale is for resellers and brands.</p>
           <div class="hub-cta-actions">
             <NuxtLink to="/products/shilajit" class="btn btn-gold">Buy shilajit resin</NuxtLink>
             <NuxtLink to="/certifications" class="btn btn-ghost">See lab reports</NuxtLink>
@@ -126,10 +126,10 @@ const products = [
     imageAlt: 'Organic Aprico gold-grade Himalayan shilajit resin jar',
     priceFrom: 'From Rs 1,500 (10 g) — Rs 12,900 (100 g)',
     bestFor: 'Best value per gram, and the format most buyers start with',
-    summary: 'Gold-grade raw resin in 10 g, 20 g, 30 g, 50 g and 100 g glass jars. Label serving size 0.7 g, so 100 g gives about 142 servings.',
+    summary: 'Gold-grade raw resin in 10 g, 20 g, 30 g, 50 g and 100 g glass jars. Label serving size 700 mg, so 100 g gives about 142 servings.',
     trust: [
       '71.8% fulvic acid and 73.3% total humic extract — Eurofins',
-      'PCSIR heavy metals: non-detect',
+      'PCSIR heavy metals: within safe limits',
       '8-stage purification, sun-dried 40+ days',
       'Batch code and lab report on every jar',
     ],
@@ -158,7 +158,7 @@ const products = [
     imageAlt: 'Bulk Himalayan shilajit resin for wholesale buyers',
     priceFrom: 'From Rs 95,000 (1 kg) — 5 kg Rs 475,000, 10 kg+ on request',
     bestFor: 'Retailers, resellers, importers and private-label brands',
-    summary: 'Bulk resin direct from our Skardu extraction and purification facility. MOQ 1 kg, private label packaging, and the full export document set included.',
+    summary: 'Bulk resin from raw material collected at our Skardu facility and purified at our Lahore plant. MOQ 1 kg, private label packaging, and the full export document set included.',
     trust: [
       'MOQ 1 kg, dispatched within 24 hours',
       '73.3% total humic extract (71.8% fulvic acid), lab reports for every batch',

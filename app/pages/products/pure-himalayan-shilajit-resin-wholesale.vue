@@ -128,7 +128,7 @@
       <section class="price-section" id="wholesale-pricing">
         <div class="wrap">
           <h2>Wholesale Shilajit Pricing 2026</h2>
-          <p>Gold-grade resin direct from our Skardu extraction and purification facility. Minimum order is 1 kg, and every tier includes the batch lab report, export documents and certificates.</p>
+          <p>Gold-grade resin direct from our Skardu raw-material collection facility and Lahore purification plant. Minimum order is 1 kg, and every tier includes the batch lab report, export documents and certificates.</p>
           <table class="price-table">
             <thead>
               <tr>
@@ -170,7 +170,7 @@
             <li><strong>Lead time:</strong> dispatched within 24 hours of order confirmation; 10&ndash;14 working days to the UK, EU, USA and Middle East by air freight.</li>
             <li><strong>Private label:</strong> your brand on our resin &mdash; gold-foiled rigid box sets, cylindrical packaging or fully custom print.</li>
             <li><strong>Export documents:</strong> customs declaration, health certificate, lab reports, Halal, GMP and HACCP certificates, and company registration papers.</li>
-            <li><strong>Payment:</strong> bank transfer, Payoneer, Wise or Western Union, in advance once the order is confirmed.</li>
+            <li><strong>Payment:</strong> bank transfer in advance once the order is confirmed.</li>
           </ul>
           <div class="product-actions wholesale-cta-row">
             <a class="whatsapp-cta" href="https://wa.me/923311116915?text=Hi%20Organic%20Aprico%2C%20I%20would%20like%20a%20wholesale%20quote%20for%20shilajit%20resin." target="_blank" rel="noopener">Request a Quote</a>
@@ -183,21 +183,21 @@
         <div class="wrap">
           <div class="product-description tab-content">
             <p><strong>Pure Himalayan Shilajit Wholesale Organic Aprico</strong><br />The World's Most Trusted Source for Bulk &amp; Wholesale Shilajit Resin</p>
-            <p>If you are looking to source pure, authentic Himalayan Shilajit at wholesale prices, Organic Aprico offers a reliable and direct supply. We provide high-potency, lab-tested Shilajit resin sourced from the Himalayan mountains of Gilgit Baltistan and deliver it to customers across the world, especially in the UK, USA, Europe, and the Middle East. Importers can start with our <NuxtLink to="/blogs/blog/uk-wholesale-shilajit-importing-organic-himalayan-resin-from-pakistan">UK shilajit import guide</NuxtLink>.</p>
+            <p>If you are looking to source pure, authentic Himalayan Shilajit at wholesale prices, Organic Aprico offers a reliable and direct supply. We provide high-quality, lab-tested Shilajit resin sourced from the Himalayan mountains of Gilgit Baltistan and deliver it to customers across the world, especially in the UK, USA, Europe, and the Middle East. Importers can start with our <NuxtLink to="/blogs/blog/uk-wholesale-shilajit-importing-organic-himalayan-resin-from-pakistan">UK shilajit import guide</NuxtLink>.</p>
             <p>Organic Aprico is not a middleman and not a reseller. We are the true source where you find authentic Shilajit. From the mountains to your hands, we bring you pure and original Shilajit. Through Organic Aprico, we share the power of nature's black gold with the world.</p>
             <p>As the only native extractor, producer, and exporter of Himalayan Shilajit in Pakistan, every gram of resin we supply comes directly from our own extraction operations. The Shilajit is purified in our own facility, tested by international laboratories, and shipped with complete documentation to ensure quality, purity, and authenticity for our global partners.</p>
 
             <h2>Why Retailers and Distributors Choose Organic Aprico?</h2>
 
             <h3>Gold Grade: 73.3% Total Humic Extract (71.8% Fulvic Acid)</h3>
-            <p>Our Shilajit is Gold Grade because it consistently delivers 73.3% total humic extract (71.8% fulvic acid), independently lab tested with every single batch. The high fulvic acid content is responsible for enhancing Shilajit's health benefits and improving its bioavailability in the body.</p>
-            <p>Gold Grade Shilajit refers to high-potency Shilajit extracted from high-altitude gold-grade rocks in the Himalayan region. Each batch is carefully processed and tested to ensure purity, strength, and authenticity, allowing every customer to experience genuine and reliable results.</p>
+            <p>Our Shilajit is Gold Grade because it consistently delivers 73.3% total humic extract (71.8% fulvic acid), independently lab tested with every single batch. The high fulvic acid content is the key quality marker buyers look for.</p>
+            <p>Gold Grade Shilajit refers to high-quality Shilajit extracted from high-altitude gold-grade rocks in the Himalayan region. Each batch is carefully processed and tested to ensure purity and authenticity, so every batch meets the same specification.</p>
 
             <h3>85+ Natural Minerals</h3>
-            <p>Our Shilajit is extracted from high altitudes above 17,000 feet in the Himalayas. It contains a naturally rich profile of 85+ essential trace minerals that the human body needs for daily functioning.</p>
-            <p>Modern diets often lack sufficient minerals due to soil depletion and processed foods. Consuming Himalayan Shilajit can help restore these vital minerals and support overall health.</p>
+            <p>Our Shilajit is extracted from high altitudes above 17,000 ft in the Himalayas. It contains a naturally rich profile of 85+ essential trace minerals.</p>
+            <p>Modern diets often lack sufficient minerals due to soil depletion and processed foods. Himalayan Shilajit provides these minerals in the same natural profile as the raw resin.</p>
 
-            <h3>Free from Heavy Metals, Toxins, and Microbes</h3>
+            <h3>Heavy Metals Within Safe Limits, Tested for Toxins and Microbes</h3>
             <p>Every batch of Shilajit from Organic Aprico is independently tested and verified, with heavy metals within safe limits, and tested for aflatoxins, harmful microorganisms, and chemical residues. This is not just a claim; laboratory reports are available for every client to review.</p>
 
             <h3>RO Water Purification Throughout</h3>
@@ -212,7 +212,7 @@
 
             <h3>Pakistan's Exclusive Ultra Filtration and Purification Plant</h3>
             <p>Organic Aprico operates a dedicated Shilajit ultra-filtration and purification plant in Lahore, giving us complete control over quality, consistency, and supply. Our Shilajit undergoes an advanced 8-stage, 100% organic cold purification process. The resin is purified without the use of chemicals, UV or ozone, relying instead on Organic Triphala cleansing, natural ion-exchange and 0.1&ndash;0.2 micron cold membrane ultra-filtration to remove impurities while protecting its natural composition.</p>
-            <p>After purification, the Shilajit is naturally sun dried for more than 40 days. This slow and careful process helps preserve its effectiveness, purity, and natural potency.</p>
+            <p>After purification, the Shilajit is naturally sun dried for 40+ days. This slow and careful process helps preserve its purity and natural composition.</p>
 
             <h3>Consistent and Reliable Global Supply</h3>
             <p>Because we manage every stage from the mountains to the market, we are able to maintain a consistent and reliable year round supply of premium Shilajit resin. This direct control over sourcing, purification, and production ensures stability in both quality and availability.</p>
@@ -235,7 +235,7 @@
               <li><strong>Lead time:</strong> dispatched within 24 hours of order confirmation; 10&ndash;14 working days to the UK, EU, USA and Middle East by air freight.</li>
               <li><strong>Private label:</strong> your brand on our resin &mdash; gold-foiled rigid box sets, cylindrical packaging or fully custom print.</li>
               <li><strong>Export documents:</strong> customs declaration, health certificate, lab reports, Halal, GMP and HACCP certificates, and company registration papers.</li>
-              <li><strong>Payment:</strong> bank transfer, Payoneer, Wise or Western Union, in advance once the order is confirmed.</li>
+              <li><strong>Payment:</strong> bank transfer in advance once the order is confirmed.</li>
             </ul>
             <p>The tier table &mdash; 1 kg Rs 95,000, 5 kg Rs 475,000, 10 kg+ on request &mdash; is in the <a href="#wholesale-pricing">wholesale pricing section above</a>. Contact our dedicated wholesale team for tailored quotes in USD, GBP, or EUR.</p>
 
@@ -348,7 +348,7 @@
             <h2>Our Purification Process: The How and Why Behind Every Step</h2>
 
             <h3>Step 1: Ethical High-Altitude Extraction by Local Experts</h3>
-            <p><strong>How:</strong> Raw Gold Grade Shilajit is ethically and sustainably hand-harvested by experienced local mountain experts from the Himalayan mountains of Gilgit Baltistan at altitudes above 17,000 feet.</p>
+            <p><strong>How:</strong> Raw Gold Grade Shilajit is ethically and sustainably hand-harvested by experienced local mountain experts from the Himalayan mountains of Gilgit Baltistan at altitudes above 17,000 ft.</p>
             <p><strong>Why:</strong> At extreme heights the resin forms naturally rich in fulvic acid and minerals, far from industrial pollution and agricultural chemicals. Harvesting ethically with local experts protects both the mountain environment and the authenticity of every batch.</p>
 
             <h3>Step 2: Hand Sorting &amp; Crushing</h3>
@@ -567,8 +567,8 @@ const currentVariant = computed(() =>
 const faqs = [
   { q: 'What is Shilajit, and why is it so popular?', a: 'Shilajit is a natural resin that forms over centuries in the rocks of the Himalayan mountains. It is created from the slow decomposition of plants and organic matter under intense geological pressure. Rich in fulvic acid, humic acid, and 85+ essential minerals, Shilajit is one of the most nutrient-dense natural substances on Earth.' },
   { q: 'Why is Himalayan Shilajit better than other sources?', a: 'Shilajit from the Himalayas, especially Gilgit Baltistan in Pakistan, is unique. The high altitude, pure environment, and centuries of natural freezing and melting create Shilajit with higher fulvic acid and a richer mineral profile than Shilajit from other regions.' },
-  { q: 'What is Fulvic Acid and why does it matter?', a: 'Fulvic acid is the key active compound in authentic Shilajit that makes it so effective. It helps transport minerals and nutrients directly into your cells, making them easier for your body to absorb. Organic Aprico Shilajit contains 73.3% total humic extract (71.8% fulvic acid), known as Gold Grade.' },
-  { q: 'What is the difference between raw Shilajit and purified Shilajit?', a: 'Raw Shilajit is collected directly from the mountains and contains impurities such as heavy metals, dirt, bacteria, and fungi, making it unsafe to consume. Purified Shilajit is carefully processed to remove all contaminants while preserving its natural beneficial compounds.' },
+  { q: 'What is Fulvic Acid and why does it matter?', a: 'Fulvic acid is the main compound buyers look for in authentic Shilajit. Organic Aprico Shilajit contains 73.3% total humic extract (71.8% fulvic acid), known as Gold Grade.' },
+  { q: 'What is the difference between raw Shilajit and purified Shilajit?', a: 'Raw Shilajit is collected directly from the mountains and contains impurities such as heavy metals, dirt, bacteria, and fungi, making it unsafe to consume. Purified Shilajit is carefully processed to remove contaminants while preserving its natural compounds.' },
   { q: 'Why should I source Shilajit wholesale from Organic Aprico?', a: 'We are the producer and the authentic source of purified Shilajit, not a reseller. We extract Shilajit directly from the Himalayan mountains, purify it in our own dedicated facility, and export it straight to global clients. This ensures better pricing, consistent quality, full traceability, and complete documentation without any middlemen.' },
   { q: 'Can I request a sample before placing a wholesale order?', a: 'Yes, we encourage all new wholesale and export partners to request a sample before placing a full order. You can contact our wholesale team to arrange the sample, which comes with full lab reports and certification documents.' },
   { q: 'Does Organic Aprico offer private label and custom packaging?', a: 'Yes, Organic Aprico provides full private label solutions, allowing you to sell our premium Shilajit under your own brand. We offer a wide range of export-quality packaging.' },
@@ -577,13 +577,13 @@ const faqs = [
   { q: 'Do you ship wholesale Shilajit to the UK?', a: 'Yes. Organic Aprico ships Shilajit directly to the UK from our facility in Pakistan. After order confirmation, delivery to the UK usually takes 10 to 14 working days.' },
   { q: 'Do you ship to the USA and other countries?', a: 'Yes. We ship to the USA, Europe, the Middle East, Australia, Canada, and many other countries worldwide.' },
   { q: 'Who handles customs and export documentation?', a: 'Organic Aprico manages the entire export documentation process. We prepare all required documents, including customs declarations, export certificates, health certificates, lab reports, and international certifications.' },
-  { q: 'What payment methods do you accept for wholesale orders?', a: 'We accept direct bank transfer, Payoneer, Wise, and Western Union for wholesale orders. Full payment is required in advance once the order is confirmed.' },
+  { q: 'What payment methods do you accept for wholesale orders?', a: 'We accept direct bank transfer for wholesale orders. Full payment is required in advance once the order is confirmed.' },
   { q: 'How do I verify the purity of the Shilajit I receive?', a: 'Every batch comes with nationally and internationally tested reports, including analysis from PCSIR and independent third-party laboratories such as Eurofins.' },
   { q: 'Why do you use RO water throughout your purification process?', a: 'Reverse Osmosis water is highly purified and free from dissolved minerals, chemicals, and contaminants found in ordinary water. Using cool, lab-tested RO water ensures that no impurities from the water affect the quality of the resin, and that heat-sensitive bioactives are never destroyed.' },
-  { q: 'Is your Shilajit safe for long-term daily use?', a: 'Yes. Organic Aprico Shilajit is independently tested and verified, with heavy metals within safe limits, and tested for aflatoxins, bacteria, fungus, and other contaminants. It is produced under internationally recognized standards, including ISO 9001, ISO 22000, GMP, Halal, and HACCP.' },
-  { q: 'Has your Shilajit been tested for aflatoxins?', a: 'Yes. Every batch is tested for aflatoxins as part of our standard laboratory analysis, and the results confirm zero aflatoxin presence.' },
+  { q: 'Is your Shilajit tested for long-term daily use?', a: 'Organic Aprico Shilajit is independently tested and verified, with heavy metals within safe limits, and tested for aflatoxins, bacteria, fungus, and other contaminants. It is produced under internationally recognized standards, including ISO 9001, ISO 22000, GMP, Halal, and HACCP. If you have a medical condition or take medication, speak to a qualified healthcare professional before long-term use.' },
+  { q: 'Has your Shilajit been tested for aflatoxins?', a: 'Yes. Every batch is tested for aflatoxins as part of our standard laboratory analysis, and the results report aflatoxins as not detected.' },
   { q: 'What certifications does Organic Aprico hold?', a: 'ISO 9001, ISO 22000, GMP, Halal, and HACCP certifications.' },
-  { q: 'Is Shilajit a good product to sell as a retailer?', a: 'Yes, Shilajit in 2026 is a good product for retailers. The demand for natural health supplements is growing around the world, and lab-tested Shilajit is becoming very popular in markets such as the UK, USA, and the Middle East.' },
+  { q: 'Is Shilajit a good product to sell as a retailer?', a: 'Yes, Shilajit in 2026 is a good product for retailers. The demand for natural supplements is growing around the world, and lab-tested Shilajit is becoming very popular in markets such as the UK, USA, and the Middle East.' },
   { q: 'Can I sell Organic Aprico Shilajit under my own brand?', a: 'Yes. You can sell our premium Himalayan Shilajit under your own brand. Organic Aprico takes care of the extraction, purification, testing, and packaging.' },
   { q: 'What marketing support do you provide to wholesale clients?', a: 'We provide all wholesale clients with full lab reports, certification documents, product information, and details of our purification process.' },
 ]

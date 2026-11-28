@@ -31,7 +31,7 @@
 
 <script setup lang="ts">
 const stages = [
-  { title: 'Ethical high-altitude extraction', desc: 'Hand-harvested above 17,000 feet in Gilgit-Baltistan by local mountain experts.' },
+  { title: 'Ethical high-altitude extraction', desc: 'Hand-harvested above 17,000 ft in Gilgit-Baltistan by local mountain experts.' },
   { title: 'Hand sorting & crushing', desc: 'Only pure Gold Grade rocks are selected and gently hand-crushed.' },
   { title: 'Sun & organic Triphala cleansing', desc: 'Crushed rocks coated in Certified Organic Triphala paste under direct sunlight.' },
   { title: 'Cool water dissolution & settling', desc: 'Dissolved in cool lab-tested RO water and settled 24 hours. Never boiled.' },

@@ -58,15 +58,15 @@ const faqs = [
   },
   {
     q: 'What makes Organic Aprico shilajit different?',
-    a: 'We extract, purify and test our own shilajit rather than reselling it. Every batch is hand-harvested above 17,000 feet in Gilgit-Baltistan, put through an 8-stage 100% organic cold purification, sun-dried for 40+ days, and independently tested for fulvic acid content and heavy metals. The batch number on your box links to that batch&rsquo;s lab report.',
+    a: 'We extract, purify and test our own shilajit rather than reselling it. Every batch is hand-harvested above 17,000 ft in Gilgit-Baltistan, put through an 8-stage 100% organic cold purification, sun-dried for 40+ days, and independently tested for fulvic acid content and heavy metals. The batch number on your box links to that batch&rsquo;s lab report.',
   },
   {
     q: 'How should I take Shilajit?',
-    a: 'We recommend dissolving a pea-sized amount (about 300–500 mg) of Organic Aprico Shilajit in warm water, milk, or tea once or twice daily. Start with a smaller dose to assess tolerance and gradually increase. It can be taken on an empty stomach for better absorption.',
+    a: 'We recommend dissolving a pea-sized amount (about 700 mg) of Organic Aprico Shilajit in warm water, milk, or tea once daily, in the morning on an empty stomach.',
   },
   {
-    q: 'Is Organic Aprico Shilajit safe and pure?',
-    a: 'Yes. Our shilajit is sourced from high-altitude Himalayan regions and undergoes rigorous third-party testing for purity, heavy metals and contaminants. It is free from additives and certified for quality. Pregnant or nursing women, children, and anyone with a medical condition should consult a doctor before use.',
+    q: 'Is Organic Aprico Shilajit tested and pure?',
+    a: 'Our shilajit is sourced from high-altitude Himalayan regions and undergoes rigorous third-party testing for purity, heavy metals and contaminants. Heavy metals are within safe limits. It is free from additives and certified for quality. Pregnant or nursing women, children, and anyone with a medical condition should consult a doctor before use.',
   },
   {
     q: 'Where does Organic Aprico source its Shilajit from?',
@@ -82,7 +82,7 @@ const faqs = [
   },
   {
     q: 'What is the shelf life of Organic Aprico Shilajit?',
-    a: 'When stored in a cool, dry place away from direct sunlight, our Shilajit has a shelf life of up to 3 years. Keep the container tightly sealed to maintain its potency.',
+    a: 'When stored in a cool, dry place away from direct sunlight, our Shilajit has a shelf life of up to 3 years. Keep the container tightly sealed to maintain its quality.',
   },
   {
     q: 'Is Organic Aprico Shilajit suitable for vegans?',

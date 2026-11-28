@@ -42,7 +42,7 @@ const plain = (value: string) => value.replace(/&amp;/g, '&')
 
 useSeoMeta({
   title: 'Blog | Organic Aprico – Himalayan Shilajit Insights',
-  description: 'Read the latest articles on Himalayan Shilajit benefits, purity testing, dosage guides, and wellness tips from Organic Aprico.',
+  description: 'Read the latest articles on Himalayan Shilajit composition, purity testing, dosage guides, and wellness tips from Organic Aprico.',
   ogTitle: 'Blog | Organic Aprico',
   ogDescription: 'Insights on Himalayan Shilajit, health, and wellness from Organic Aprico.',
 })

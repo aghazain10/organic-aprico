@@ -27,7 +27,7 @@
       </div>
       <div class="about-copy">
         <h2>What is shilajit</h2>
-        <p class="drop">Shilajit is a black, sticky resin found in the rocks of the Himalayas. It forms over centuries from decomposed plants pressed into the mountain. The highest grade comes from above 17,000 feet.</p>
+        <p class="drop">Shilajit is a black, sticky resin found in the rocks of the Himalayas. It forms over centuries from decomposed plants pressed into the mountain. The highest grade comes from above 17,000 ft.</p>
         <p>It carries over 85 minerals plus fulvic and humic acid. A pea-sized portion in warm milk or water is all you need.</p>
         <ul class="facts">
           <li><strong>Gold grade</strong><span>Sun-dried, never heat processed</span></li>

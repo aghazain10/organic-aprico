@@ -13,7 +13,7 @@ export const SITE_PAGES: SitePage[] = [
     content: `<p>About Organic Aprico Shilajit: Pioneering Excellence</p>
 <p>Organic Aprico is a licensed Himalayan shilajit extractor based in Skardu, Gilgit-Baltistan. Raw shilajit is collected at our Lasu House of Production in Skardu and shipped to our purification facility in Lahore. From Lahore we supply retail customers and wholesale clients in Pakistan and internationally, and we are trusted by more than 40 international brands and 1M+ satisfied customers worldwide. Every batch is put through 8 stages of filtration and purification, and orders are dispatched to destinations worldwide.</p>
 <p>Organic Aprico stands for purity and traceability. Certified by ISO 9001, ISO 22000, GMP, HACCP and Halal, we meet recognised quality standards. Our shilajit is lab-tested by PCSIR and verified by independent laboratories including <a href="/certifications">Eurofins</a>, and every jar carries a batch code that links back to its lab report. You can read the results on our <a href="/certifications">certifications and lab reports page</a>.</p>
-<p>We source shilajit from the high-altitude rock seams of the Gilgit-Baltistan region, above 17,000 feet. Rock is collected and cleaned at our LASU House of Production in Skardu, then shipped to our Lahore facility for dissolution, 8-stage filtration, purification and more than 40 days of sun-drying before packing. Working directly with local collectors keeps the supply chain short and traceable, from seam to jar. See <a href="/purification">our purification process</a> for the full eight stages.</p>`,
+<p>We source shilajit from the high-altitude rock seams of the Gilgit-Baltistan region, above 17,000 ft. Rock is collected and cleaned at our LASU House of Production in Skardu, then shipped to our Lahore facility for dissolution, 8-stage filtration, purification and 40+ days of sun-drying before packing. Working directly with local collectors keeps the supply chain short and traceable, from seam to jar. See <a href="/purification">our purification process</a> for the full eight stages.</p>`,
   },
   {
     path: '/pages/track-your-order',
@@ -42,9 +42,9 @@ export const SITE_PAGES: SitePage[] = [
     description: 'What Organic Aprico guarantees on every jar: 8-stage purification in Lahore, PCSIR and Eurofins lab testing, a traceable batch code and a 3-day return window.',
     content: `<p>Shilajit is only worth buying if you can verify what is in it. Here is exactly what Organic Aprico guarantees on every jar, bottle and bulk order we ship.</p>
 <h3>1. Sourced from the Himalayas</h3>
-<p>Our shilajit comes from high-altitude rock seams in Gilgit Baltistan, above 17,000 feet. We collect it ourselves and work directly with local collectors, so the origin of every batch is known.</p>
+<p>Our shilajit comes from high-altitude rock seams in Gilgit Baltistan, above 17,000 ft. We collect it ourselves and work directly with local collectors, so the origin of every batch is known.</p>
 <h3>2. Purified, not diluted</h3>
-<p>At our Lahore facility, rock is dissolved in water and filtered through our <a href="/purification">8-stage purification process</a>, with no added fillers, sugars, colours or bulking agents. It is sun-dried for over 40 days, then packed as resin, drops or bulk material.</p>
+<p>At our Lahore facility, rock is dissolved in water and filtered through our <a href="/purification">8-stage purification process</a>, with no added fillers, sugars, colours or bulking agents. It is sun-dried for 40+ days, then packed as resin, drops or bulk material.</p>
 <h3>3. Independently tested</h3>
 <p>Every batch is tested at PCSIR Lahore for heavy metals (lead, mercury, arsenic, cadmium), microbiological safety and aflatoxins, and at Eurofins for fulvic acid and total humic extract. Eurofins also reports heavy metals. You can <a href="/certifications">download the lab reports</a> and compare them with your own jar.</p>
 <h3>4. Traceable batch code</h3>

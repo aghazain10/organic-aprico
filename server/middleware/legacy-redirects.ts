@@ -64,6 +64,7 @@ const EXACT_REDIRECTS: Record<string, string> = {
   '/pages/terms': '/policies/terms-of-service',
   '/pages/our-story': '/pages/about-us',
   '/pages/about': '/pages/about-us',
+  '/pages/organic-aprico-uk': SHILAJIT,
 
   // --- Shopify system paths — SEO plan §4.1 ---
   '/cart': HOME,

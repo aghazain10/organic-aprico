@@ -4,14 +4,14 @@
     <div class="alt-track">
       <span class="alt-marker" :style="{ top: markerPos + '%' }" />
     </div>
-    <span class="alt-bottom">712 ft</span>
+    <span class="alt-bottom">Sea level</span>
     <span class="alt-read" style="writing-mode:vertical-rl;rotate:180deg">{{ altText }}</span>
   </aside>
 </template>
 
 <script setup lang="ts">
 const TOP_FT = 17000
-const BOTTOM_FT = 712
+const BOTTOM_FT = 0
 
 const markerPos = ref(0)
 const altText = ref(`${TOP_FT.toLocaleString('en-US')} ft above sea level`)

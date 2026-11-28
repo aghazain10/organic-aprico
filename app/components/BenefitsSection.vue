@@ -3,7 +3,7 @@
     <div class="wrap benefits-grid">
       <div class="benefits-intro">
         <h2>What&rsquo;s in every jar</h2>
-        <p>Origin, potency and testing you can verify yourself. Here is what we can prove about our shilajit.</p>
+        <p>Origin, quality and testing you can verify yourself. Here is what we can prove about our shilajit.</p>
         <p class="caption">Shilajit is a food supplement, not a medicine. It is not intended to diagnose, treat, cure or prevent any disease.</p>
       </div>
       <div class="benefits-list">

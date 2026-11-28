@@ -3,7 +3,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="hero-origin">Skardu, Gilgit Baltistan. Local family business since 1972; SECP registered in 2020.</p>
-        <h1>Pure Himalayan shilajit from 17,000 feet.</h1>
+        <h1>Pure Himalayan shilajit from 17,000 ft.</h1>
         <p class="lede">Licensed extractor. Purified in eight stages, lab tested, shipped worldwide.</p>
         <div class="hero-actions">
           <a href="/#products" class="btn btn-gold">Shop shilajit</a>
@@ -12,6 +12,8 @@
       </div>
       <div class="hero-visual" aria-hidden="true">
         <div class="sun" />
+        <img class="jar-hero" src="/images/products/shilajit-resin-gift-set-jar-scoop.webp" alt="Organic Aprico Shilajit Resin gift set with jar and scoop in presentation box" loading="eager" />
+        <!--
         <svg class="jar-hero" viewBox="0 0 300 400">
           <ellipse cx="150" cy="384" rx="120" ry="10" fill="#000" opacity=".6"/>
           <rect x="88" y="34" width="124" height="46" rx="9" fill="url(#g-gold-h)"/>
@@ -28,6 +30,7 @@
           <text x="150" y="262" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9.5" fill="#C9A24A">Pure Himalayan Shilajit</text>
           <text x="150" y="275" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" fill="#9A9080">73.3% total humic extract (71.8% fulvic acid)</text>
         </svg>
+        -->
       </div>
     </div>
     <div class="wrap">

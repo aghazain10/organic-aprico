@@ -6,7 +6,7 @@
         <div class="wrap">
           <NuxtLink to="/#purification" class="back-link">&larr; Back to home</NuxtLink>
           <h1>Eight stages from rock to jar</h1>
-          <p class="lede">Our pure Himalayan Shilajit resin is ethically harvested above 17,000 feet in Gilgit-Baltistan and purified at our Lahore facility, certified to ISO 9001, ISO 22000, GMP, HACCP and Halal standards, using an 8-stage, 100% organic cold process &mdash; no UV, no ozone, no chemicals.</p>
+          <p class="lede">Our pure Himalayan Shilajit resin is ethically harvested above 17,000 ft in Gilgit-Baltistan and purified at our Lahore facility, certified to ISO 9001, ISO 22000, GMP, HACCP and Halal standards, using an 8-stage, 100% organic cold process &mdash; no UV, no ozone, no chemicals.</p>
         </div>
       </section>
 
@@ -74,8 +74,8 @@ const { count: cartCount, openDrawer: openCart } = useCart()
 const steps = [
   {
     title: 'Ethical high-altitude extraction',
-    description: 'Ethically hand-harvested above 17,000 feet in Gilgit-Baltistan by local mountain experts.',
-    detail: 'Our journey begins above 17,000 feet in the untouched Himalayan mountains of Gilgit-Baltistan. Harvested ethically and sustainably by experienced local mountain experts, we collect only rare, authentic Gold Grade rocks naturally rich in dense Shilajit resin and completely free from modern pollution.',
+    description: 'Ethically hand-harvested above 17,000 ft in Gilgit-Baltistan by local mountain experts.',
+    detail: 'Our journey begins above 17,000 ft in the untouched Himalayan mountains of Gilgit-Baltistan. Harvested ethically and sustainably by experienced local mountain experts, we collect only rare, authentic Gold Grade rocks naturally rich in dense Shilajit resin and completely free from modern pollution.',
     facts: [
       { label: 'Altitude', value: '17,000+ ft' },
       { label: 'Harvest', value: 'Ethical & sustainable' },
@@ -169,11 +169,11 @@ const faqs = [
   },
   {
     q: 'Why is sun-dried Shilajit better than fire-boiled or oven-dried Shilajit?',
-    a: 'High-heat boiling or industrial oven drying degrades heat-sensitive compounds such as fulvic acid, humic substances, and dibenzo-alpha-pyrones. By dissolving our rocks in cool RO water and dehydrating the filtered extract slowly under direct natural sunlight inside a sealed glass and food-grade stainless steel chamber, we preserve full bioactive potency and authentic Himalayan mineral integrity.',
+    a: 'High-heat boiling or industrial oven drying degrades heat-sensitive compounds such as fulvic acid, humic substances, and dibenzo-alpha-pyrones. By dissolving our rocks in cool RO water and dehydrating the filtered extract slowly under direct natural sunlight inside a sealed glass and food-grade stainless steel chamber, we preserve full bioactive profile and authentic Himalayan mineral integrity.',
   },
   {
     q: 'Where is your Gold Grade Shilajit sourced and how is its safety verified?',
-    a: 'Our raw Gold Grade rocks are ethically harvested above 17,000 feet in the Himalayan mountains of Gilgit-Baltistan by experienced local mountain experts, then shipped to our Lahore facility for purification. Every batch is processed inside an ISO 9001, ISO 22000, GMP, HACCP and Halal certified facility using 0.1–0.2 micron cold ultra-filtration and is verified by independent third-party laboratory testing for heavy metals, microbiology, and fulvic acid potency.',
+    a: 'Our raw Gold Grade rocks are ethically harvested above 17,000 ft in the Himalayan mountains of Gilgit-Baltistan by experienced local mountain experts, then shipped to our Lahore facility for purification. Every batch is processed inside an ISO 9001, ISO 22000, GMP, HACCP and Halal certified facility using 0.1–0.2 micron cold ultra-filtration and is verified by independent third-party laboratory testing for heavy metals, microbiology, and fulvic acid content.',
   },
 ]
 
@@ -197,7 +197,7 @@ useHead({
 
 useSeoMeta({
   title: 'Purification Process | Organic Aprico',
-  description: 'See how Organic Aprico purifies Himalayan shilajit through an 8-stage, 100% organic cold process — from ethical extraction at 17,000 feet to 0.1–0.2 micron cold ultra-filtration and sealed-chamber sun drying. No UV, ozone or chemicals.',
+  description: 'See how Organic Aprico purifies Himalayan shilajit through an 8-stage, 100% organic cold process — from ethical extraction at 17,000 ft to 0.1–0.2 micron cold ultra-filtration and sealed-chamber sun drying. No UV, ozone or chemicals.',
   ogTitle: 'Our 8-Stage 100% Organic Purification Process',
   ogDescription: 'From rock to jar — eight stages of 100% organic cold purification without UV, ozone or chemicals. 73.3% total humic extract (71.8% fulvic acid), lab verified.',
 })

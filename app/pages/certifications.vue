@@ -85,7 +85,7 @@
                   <td>OA-26-0408</td>
                   <td>PCSIR, Lahore</td>
                   <td>Heavy metals (lead, cadmium, arsenic, mercury) &amp; microbiological panel</td>
-                  <td class="result">Heavy metals non-detect; microbiological within safe limits</td>
+                  <td class="result">Heavy metals within safe limits; microbiological within safe limits</td>
                   <td>August 2026</td>
                   <td><a href="/images/lab-reports/pcsir-heavy-metals-microbiological.jpg" target="_blank" rel="noopener">View report</a></td>
                 </tr>
@@ -357,15 +357,15 @@ const labReports = [
     lab: 'PCSIR Lahore',
     image: '/images/lab-reports/pcsir-heavy-metals-microbiological.jpg',
     alt: 'PCSIR lab report covering heavy metals and microbiological panel',
-    description: 'Tests for lead, mercury, arsenic and cadmium alongside a full microbiological panel (total plate count, yeast, mould, pathogens). Confirms our product is clean and safe for consumption.',
-    result: 'Heavy metals non-detect; microbiology within safe limits',
+    description: 'Tests for lead, mercury, arsenic and cadmium alongside a full microbiological panel (total plate count, yeast, mould, pathogens). Reports the measured values for each parameter.',
+    result: 'Heavy metals within safe limits; microbiology within safe limits',
   },
   {
     name: 'Aflatoxin Test',
     lab: 'PCSIR Lahore',
     image: '/images/lab-reports/pcsir-aflatoxin.jpg',
     alt: 'PCSIR lab report showing aflatoxin test passed',
-    description: 'Aflatoxins are toxic compounds produced by certain moulds. Our sun-dried process and strict quality controls ensure zero aflatoxin contamination.',
+    description: 'Aflatoxins are toxic compounds produced by certain moulds. Our sun-dried process and strict quality controls are supported by testing that reports aflatoxins as not detected.',
     result: 'Not detected',
   },
 ]

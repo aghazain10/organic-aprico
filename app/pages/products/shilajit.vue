@@ -50,13 +50,13 @@
               </div>
               <p class="product-unit-price">
                 {{ formatPrice(pricePerGram) }} per gram &middot; about {{ servingsCount }} servings per jar
-                (0.7 g serving)
+                (700 mg serving)
               </p>
               <p class="product-short-desc">Pure Himalayan shilajit resin from the mountains of Gilgit-Baltistan. 73.3% total humic extract (71.8% fulvic acid), lab verified from PCSIR and Eurofins. 8-stage purification, sun-dried 40+ days.</p>
 
               <ul class="product-facts">
                 <li><strong>73.3% total humic extract (71.8% fulvic acid)</strong></li>
-                <li><strong>PCSIR heavy metals: non-detect</strong></li>
+                <li><strong>PCSIR heavy metals: within safe limits</strong></li>
                 <li><strong>In stock</strong> &mdash; dispatched within 24 hours</li>
                 <li><strong>Cash on delivery</strong> in Pakistan</li>
                 <li><strong>Delivery</strong> 3&ndash;5 working days in Pakistan (Rs 250 flat), 10&ndash;14 days worldwide</li>
@@ -129,14 +129,14 @@
       <section class="price-section" id="price-table">
         <div class="wrap">
           <h2>Shilajit Price per Gram</h2>
-          <p>Every jar below is the same 73.3% total humic extract (71.8% fulvic acid), 8-stage purified gold-grade resin &mdash; the price changes only with the jar size. The serving size on our label is 0.7 g.</p>
+          <p>Every jar below is the same 73.3% total humic extract (71.8% fulvic acid), 8-stage purified gold-grade resin &mdash; the price changes only with the jar size. The serving size on our label is 700 mg. The 30 g jar carries a special discounted price, which is why its per-gram rate is lower than the 50 g jar.</p>
           <table class="price-table">
             <thead>
               <tr>
                 <th>Size</th>
                 <th>Price</th>
                 <th>Price per gram</th>
-                <th>Approx. servings (0.7 g)</th>
+                <th>Approx. servings (700 mg)</th>
               </tr>
             </thead>
             <tbody>
@@ -164,19 +164,19 @@
       <section class="product-tabs">
         <div class="wrap">
           <div class="product-description tab-content">
-            <p>Organic Aprico offers <strong>Pure shilajit</strong> from the Himalayan mountains of Gilgit-Baltistan, extracted at altitudes above <strong>17,000 feet</strong>. With a starting shilajit price of just <strong>1,500 PKR</strong>, we provide original shilajit in Pakistan with lab testing from PCSIR Pakistan.</p>
+            <p>Organic Aprico offers <strong>Pure shilajit</strong> from the Himalayan mountains of Gilgit-Baltistan, extracted at altitudes above <strong>17,000 ft</strong>. With a starting shilajit price of just <strong>1,500 PKR</strong>, we provide original shilajit in Pakistan with lab testing from PCSIR Pakistan.</p>
             <p>Our Shilajit undergoes an 8-stage filtration and purification process, with heavy metals within safe limits, while retaining <strong>73.3% total humic extract (71.8% fulvic acid)</strong>, as verified by the lab tests given below.</p>
-            <p>Local family business since 1972; SECP registered in 2020, exporting shilajit directly since 2020. We specialize in Gold-grade Himalayan shilajit, providing purely natural shilajit for improved health and vitality. Free from microbiological contaminants.</p>
+            <p>Local family business since 1972; SECP registered in 2020, exporting shilajit directly since 2020. We specialize in Gold-grade Himalayan shilajit, providing purely natural shilajit. Free from microbiological contaminants.</p>
 
             <h2>Pure Shilajit: Origin and Potency</h2>
-            <p>Shilajit is a black, sticky substance found in the rocks of the Himalayan mountains, especially in Gilgit-Baltistan. This region produces the <strong>Best Shilajit in Pakistan</strong>, and Organic Aprico holds a government-issued license to extract Shilajit from this pristine area, which is widely demanded worldwide. It forms over centuries from the decomposition of plants in the Himalayan mountains. Research indicates that Shilajit extracted from 17,000 feet above sea level is the most potent gold-grade shilajit.</p>
-            <p>Pure Shilajit contains <strong>85+ trace minerals</strong> and is rich in fulvic and humic acid, which support strength, stamina and tissue repair. You can read more about the origin and benefits of shilajit in our <NuxtLink to="/blogs/blog/ultimate-guide-to-shilajit-2026-benefits-usage-dosage-purity-tips-where-to-buy-authentic-resin">complete shilajit guide</NuxtLink>.</p>
-            <p>We ensure the purity of our original Shilajit through a meticulous 8-stage purification process and a <strong>40-day sun dehydration method</strong>, enhancing its potency. Celebrated for its energy-boosting, immunity-strengthening, and mind-enhancing properties, our Shilajit is available globally in grams and bulk Shilajit. With licenses for extraction and export, we guarantee smooth deliveries worldwide.</p>
+            <p>Shilajit is a black, sticky substance found in the rocks of the Himalayan mountains, especially in Gilgit-Baltistan. This region produces the <strong>Best Shilajit in Pakistan</strong>, and Organic Aprico holds a government-issued license to extract Shilajit from this pristine area, which is widely demanded worldwide. It forms over centuries from the decomposition of plants in the Himalayan mountains. Research indicates that Shilajit extracted from above 17,000 ft is the most potent gold-grade shilajit.</p>
+            <p>Pure Shilajit contains <strong>85+ trace minerals</strong> and is rich in fulvic and humic acid. You can read more about the origin and composition of shilajit in our <NuxtLink to="/blogs/blog/ultimate-guide-to-shilajit-2026-benefits-usage-dosage-purity-tips-where-to-buy-authentic-resin">complete shilajit guide</NuxtLink>.</p>
+            <p>We ensure the purity of our original Shilajit through a meticulous 8-stage purification process and a <strong>40+ day sun dehydration method</strong>. Our Shilajit is available globally in grams and bulk Shilajit. With licenses for extraction and export, we guarantee smooth deliveries worldwide.</p>
 
             <h2>Shilajit Price in Pakistan 2026: A Market Overview</h2>
-            <p>The price of original Shilajit in Pakistan varies based on its quality and level of purification. Many sellers lack the necessary production facilities, equipment, and expertise to purify Shilajit properly. Extracted from depths below 14,000 feet, their products often contain harmful sediments and heavy metals that pose serious risks to human health. Such unrefined Shilajit price in Pakistan is sold below 60,000 PKR in 2026, making it a dangerous choice for consumers. For a size-by-size breakdown, see the <a href="#price-table">price-per-gram table above</a>.</p>
+            <p>The price of original Shilajit in Pakistan varies based on its quality and level of purification. Many sellers lack the necessary production facilities, equipment, and expertise to purify Shilajit properly. Extracted from depths below 16,000 feet, their products often contain harmful sediments and heavy metals. Such unrefined Shilajit price in Pakistan is sold below 60,000 PKR in 2026, making it a dangerous choice for consumers. For a size-by-size breakdown, see the <a href="#price-table">price-per-gram table above</a>.</p>
             <p>Organic Aprico offers premium gold-grade Aftabi Salajeet with a starting shilajit price per kg of <strong>95,000 PKR</strong>, ensuring superior quality and purity. With 1M+ satisfied customers worldwide, Organic Aprico sets a benchmark for excellence.</p>
-            <p>Globally, Himalayan Shilajit is witnessing increased demand as a natural health supplement known for its mineral richness and benefits like enhanced energy, improved immunity, and better cognitive function. As consumers prioritize organic and pure products, the market for premium-quality Shilajit has expanded, supported by online platforms that make it readily available to a global audience. Choose wisely!</p>
+            <p>Globally, Himalayan Shilajit is witnessing increased demand as a natural supplement known for its mineral richness. As consumers prioritize organic and pure products, the market for premium-quality Shilajit has expanded, supported by online platforms that make it readily available to a global audience. Choose wisely!</p>
 
             <h3>Shilajit Price in Pakistan by Size (10 g to 100 g)</h3>
             <ul>
@@ -188,22 +188,22 @@
 
             <h2>Original Shilajit Price in Pakistan: What You Are Paying For</h2>
             <p>"Original" in the Pakistani market usually means resin that has been cleaned and lab tested, not raw sand-heavy lumps sold by weight. The price gap is real: material that still holds sediment and moisture sells for a fraction of purified gold-grade resin, which is why two jars of the same weight can differ by thousands of rupees.</p>
-            <p>Our every jar carries the batch number that matches the PCSIR results on our <NuxtLink to="/certifications">lab reports and certifications page</NuxtLink>. If a seller cannot show a fulvic acid figure, a heavy-metals result and a batch code, the low price is the only thing you can verify.</p>
+            <p>Every jar carries the batch number that matches the PCSIR results on our <NuxtLink to="/certifications">lab reports and certifications page</NuxtLink>. If a seller cannot show a fulvic acid figure, a heavy-metals result and a batch code, the low price is the only thing you can verify.</p>
 
             <h2>How to get Himalayan Shilajit from Pakistan</h2>
             <p>Organic Aprico offers the best shilajit price in Pakistan, consisting of grade A quality, 73.3% total humic extract (71.8% fulvic acid) and full third-party lab testing, at an affordable price. Dedicated to excellence, Organic Aprico provides Pure Himalayan shilajit backed by export and extraction license, company registration, and operational outlets in Skardu and Lahore. With an advanced ultra filtration and purification unit in Lahore Organic Village, we maintain strict quality and hygiene standards. You can conveniently buy shilajit by visiting our outlets. For international deliveries, certified shilajit analysis ensures authenticity, smooth customs clearance, and seamless worldwide shipping.</p>
-            <p>Our commitment to delivering original shilajit has earned the trust of <strong>1M+ satisfied customers worldwide</strong>. From anywhere in the world, you can buy pure shilajit online at organicaprico.com or contact us at 03311116915. Ordering shilajit online takes a couple of minutes, and every order ships with its batch number and lab report reference.</p>
+            <p>Our commitment to delivering original shilajit has earned the trust of <strong>1M+ satisfied customers worldwide</strong>. From anywhere in the world, you can buy pure shilajit online at organicaprico.com or contact us at +92 331 1116915. Ordering shilajit online takes a couple of minutes, and every order ships with its batch number and lab report reference.</p>
 
             <h2>What you get in every jar of Organic Aprico shilajit</h2>
             <p>Instead of unproven promises, here are the specifications we can document for every batch we sell.</p>
             <ul>
-              <li><strong>Origin</strong> — Hand-harvested above 17,000 feet in Gilgit-Baltistan, Skardu.</li>
+              <li><strong>Origin</strong> — Hand-harvested above 17,000 ft in Gilgit-Baltistan, Skardu.</li>
               <li><strong>Fulvic acid</strong> — 71.8% verified by Eurofins (73.3% total humic extract).</li>
               <li><strong>Minerals</strong> — 85+ naturally occurring trace minerals plus humic acid.</li>
               <li><strong>Purification</strong> — 8-stage 100% organic cold process: Triphala cleansing, cool RO dissolution, ion exchange and 0.1&ndash;0.2 micron ultra-filtration.</li>
-              <li><strong>Dehydration</strong> — Sun-dried for more than 40 days in a sealed glass &amp; food-grade stainless steel chamber.</li>
+              <li><strong>Dehydration</strong> — Sun-dried for 40+ days in a sealed glass &amp; food-grade stainless steel chamber.</li>
               <li><strong>Heavy metals</strong> — Tested by PCSIR Lahore and Eurofins for lead, arsenic, cadmium and mercury.</li>
-              <li><strong>Aflatoxins and microbes</strong> — Negative for Aflatoxin B1, B2, G1 and G2, with a clear microbiological panel.</li>
+              <li><strong>Aflatoxins and microbes</strong> — Aflatoxins not detected (B1, B2, G1 and G2), with a clear microbiological panel.</li>
               <li><strong>Traceability</strong> — Every box carries a batch code. Request the lab report for your batch by WhatsApp or email.</li>
               <li><strong>Sizes</strong> — 10 g, 20 g, 30 g, 50 g and 100 g glass jars. Bulk and private label available.</li>
               <li><strong>Licences</strong> — Government extraction licence, export licence and SECP company registration.</li>
@@ -215,9 +215,9 @@
             <p>Organic Aprico stands out in this market by offering top-tier, 100% Pure Himalayan Shilajit sourced directly from the Himalayan mountains of Gilgit Baltistan. Known for its commitment to quality, Organic Aprico ensures purity and authenticity by providing lab-tested Shilajit, and our original Shilajit price is moderate. See how we compare in our <NuxtLink to="/blogs/blog/best-shilajit-brands-2026-the-complete-guide-to-finding-quality-himalayan-shilajit">guide to the best shilajit brands</NuxtLink>. With its focus on verifiable quality and affordability, Organic Aprico shilajit suits buyers who want a lab-tested supplier with documented fulvic acid content, batch traceability and worldwide shipping.</p>
 
             <h2>Our Export-Grade Production Process (8-Stage, 100% Organic)</h2>
-            <p>At our state-of-the-art facilities in Skardu and Lahore, every batch of Shilajit undergoes a meticulous 8-stage, 100% organic cold purification process before it is cleared for export &mdash; no UV, no ozone, no chemicals.</p>
+            <p>At our Lahore purification facility, using raw material collected in Skardu, every batch of Shilajit undergoes a meticulous 8-stage, 100% organic cold purification process before it is cleared for export &mdash; no UV, no ozone, no chemicals.</p>
             <ol>
-              <li><strong>Ethical High-Altitude Extraction</strong> &mdash; Raw Gold Grade Shilajit is ethically and sustainably hand-harvested by experienced local mountain experts from the pristine Himalayan ranges of Gilgit Baltistan at over 17,000 feet above sea level.</li>
+              <li><strong>Ethical High-Altitude Extraction</strong> &mdash; Raw Gold Grade Shilajit is ethically and sustainably hand-harvested by experienced local mountain experts from the pristine Himalayan ranges of Gilgit Baltistan at over 17,000 ft above sea level.</li>
               <li><strong>Hand Sorting &amp; Crushing</strong> &mdash; Every rock is inspected by hand so only pure, high-concentration Gold Grade pieces are selected, then gently hand-crushed into small pieces so they dissolve naturally without releasing excess grit.</li>
               <li><strong>Sun Exposure &amp; Organic Triphala Cleansing</strong> &mdash; Crushed rocks are spread under direct sunlight and coated in a paste of 100% Certified Organic Triphala, which works alongside solar energy to eliminate surface bacteria and bind heavy metals before extraction begins. The Triphala is a processing aid and is washed away; the final product contains only shilajit.</li>
               <li><strong>Cool Water Dissolution &amp; 24-Hour Settling</strong> &mdash; Never boiled or heat-cooked, the rocks slowly dissolve in cool, lab-tested RO water and rest undisturbed for a full 24 hours so heavy stones, sand and sediment settle naturally to the bottom.</li>
@@ -241,14 +241,14 @@
             <p>Organic Aprico Shilajit undergoes rigorous testing at PCSIR Lahore for heavy metals, microbiology and aflatoxins, and at Eurofins for fulvic acid and total humic extract, with heavy metals within safe limits. We also hold a Certificate of Incorporation and a certification from the Pakistan Council of Scientific &amp; Industrial Research Laboratories Complex in Lahore, confirming the absence of Aflatoxin B1, B2, G1, and G2. We provide certification for both national and international clients, ensuring trust and confidence in our product.</p>
 
             <h2>How to Take Shilajit Resin</h2>
-            <p>Organic Aprico Shilajit can be included in your daily routine. Due to its high purity, only a minimal amount is needed. The label serving size is <strong>0.7 g</strong> (about a pea-sized portion). If you are new to shilajit, start with <strong>300&ndash;500 mg</strong> and build up to a full 0.7 g serving. Dissolve it in lukewarm water, milk, herbal tea, or coffee.</p>
+            <p>Organic Aprico Shilajit can be included in your daily routine. Due to its high purity, only a minimal amount is needed. The label serving size is <strong>700 mg</strong> (about a pea-sized portion). Dissolve it in lukewarm water, milk, herbal tea, or coffee.</p>
             <ul>
-              <li><strong>Start low:</strong> 300&ndash;500 mg once a day for the first week, then increase to the full 0.7 g serving.</li>
-              <li><strong>Best time:</strong> morning on an empty stomach, or before exercise.</li>
+              <li><strong>Serving:</strong> 700 mg once a day.</li>
+              <li><strong>Best time:</strong> morning, on an empty stomach.</li>
               <li><strong>Use lukewarm liquid</strong> only &mdash; boiling water can degrade fulvic acid.</li>
               <li><strong>Store</strong> in a cool, dry place away from direct sunlight. Shelf life is 3 years from the packaging date.</li>
             </ul>
-            <p>Full dosing, timing and timing-mistake details are in our <NuxtLink to="/blogs/blog/how-to-take-shilajit-resin-dosage-timing-and-common-mistakes">how to take shilajit guide</NuxtLink>.</p>
+            <p>Full dosing and timing details are in our <NuxtLink to="/blogs/blog/how-to-take-shilajit-resin-dosage-timing-and-common-mistakes">how to take shilajit guide</NuxtLink>.</p>
 
             <h2>Returns and exchanges</h2>
             <p>At Organic Aprico, client satisfaction is our top priority. Local family business since 1972; SECP registered in 2020, exporting shilajit directly since 2020. We have consistently met our clients' expectations. If you receive a jar with any issue, dissatisfaction, or a mistake on our part, contact us within <strong>3 days of delivery</strong> for an exchange or return — for national and international clients alike. See our <NuxtLink to="/policies/refund-policy">refund policy</NuxtLink> for the conditions.</p>
@@ -354,24 +354,24 @@
 
             <h3>When to Take</h3>
             <ul>
-              <li><strong>Morning (empty stomach)</strong> — for best absorption and energy throughout the day</li>
-              <li><strong>Before exercise</strong> — to support stamina and recovery</li>
-              <li><strong>Afternoon</strong> — as a natural energy booster instead of caffeine</li>
+              <li><strong>Morning (empty stomach)</strong></li>
+              <li><strong>Before exercise</strong></li>
+              <li><strong>Same time each day</strong> &mdash; consistency matters more than the exact hour</li>
             </ul>
 
             <h3>Tips</h3>
             <ul>
               <li>Always use <strong>lukewarm or room-temperature water</strong> — boiling water can degrade fulvic acid</li>
               <li>Avoid mixing with cold water or ice, as this slows dissolution</li>
-              <li>Start with a smaller portion (half pea-sized) for the first week to assess tolerance</li>
-              <li>Consistent daily use for 30+ days yields the best results</li>
+              <li>Take the full 700 mg serving once a day</li>
+              <li>Consistent daily use makes it easier to remember</li>
             </ul>
 
             <h3>Storage</h3>
             <p>Store in a cool, dry place away from direct sunlight. The resin has a shelf life of <strong>3 years</strong> from the date of packaging. Keep the lid tightly closed after each use.</p>
 
             <h3>What to Expect</h3>
-            <p>Many users report improved energy, better sleep quality, and enhanced mental clarity within the first 2–3 weeks. Shilajit is an adaptogen and works gradually — benefits accumulate with consistent use over time.</p>
+            <p>Shilajit is a food supplement, not a medicine. It is not intended to diagnose, treat, cure or prevent any disease. Individual experiences vary.</p>
           </div>
         </div>
       </section>
@@ -586,7 +586,7 @@ const defaultGalleryAlts = [
   'Pure Himalayan Shilajit Resin 30 g jar with gold lid',
   'Shilajit Resin supplement facts panel, 700 mg serving size',
   'Shilajit Resin box back panel with product claims and ingredients',
-  'Shilajit Resin jar supplement facts label, 0.7 g per serving',
+  'Shilajit Resin jar supplement facts label, 700 mg per serving',
 ]
 
 // Per-variant galleries. Add an entry for each size (10g, 20g, 30g, 50g, 100g)
@@ -643,11 +643,11 @@ const faqs = [
   },
   {
     q: 'Is this original shilajit or an adulterated product?',
-    a: 'It is purified, single-origin resin from Gilgit-Baltistan, not a blended or reconstituted powder. Three things let you check: the batch code on the jar, the 73.3% total humic extract (71.8% fulvic acid) result verified by Eurofins, and the PCSIR heavy-metals panel showing lead, arsenic, cadmium and mercury as non-detect. Ask for the report for your exact batch before or after ordering.',
+    a: 'It is purified, single-origin resin from Gilgit-Baltistan, not a blended or reconstituted powder. Three things let you check: the batch code on the jar, the 73.3% total humic extract (71.8% fulvic acid) result verified by Eurofins, and the PCSIR heavy-metals panel showing lead, arsenic, cadmium and mercury within safe limits. Ask for the report for your exact batch before or after ordering.',
   },
   {
     q: 'What is the difference between the 10 g and 100 g jars?',
-    a: 'The resin is identical — same 73.3% total humic extract (71.8% fulvic acid), same 8-stage purification. Only the jar size and the per-gram rate change: Rs 150/g at 10 g, Rs 145/g at 20 g, Rs 133/g at 30 g, Rs 142/g at 50 g and Rs 129/g at 100 g. The 100 g jar is the cheapest per gram and gives about 142 servings at the 0.7 g label serving.',
+    a: 'The resin is identical — same 73.3% total humic extract (71.8% fulvic acid), same 8-stage purification. Only the jar size and the per-gram rate change: Rs 150/g at 10 g, Rs 145/g at 20 g, Rs 133/g at 30 g, Rs 142/g at 50 g and Rs 129/g at 100 g. The 100 g jar is the cheapest per gram and gives about 142 servings at the 700 mg label serving. The 30 g jar is specially discounted, which is why its per-gram rate is lower than the 50 g jar.',
   },
   {
     q: 'What is the 1 kg shilajit price in Pakistan?',
@@ -655,7 +655,7 @@ const faqs = [
   },
   {
     q: 'How much shilajit should I take per day?',
-    a: 'The label serving size is 0.7 g. If you are new to shilajit, start with 300–500 mg once a day for the first week, then move up to the full 0.7 g serving. Dissolve it in lukewarm water, milk or herbal tea.',
+    a: 'The label serving size is 700 mg once a day. Dissolve it in lukewarm water, milk or herbal tea, in the morning on an empty stomach.',
   },
   {
     q: 'Do you offer cash on delivery in Pakistan?',
@@ -693,7 +693,7 @@ useHead({
         images: galleryImages.value,
         skuPrefix: 'OA-SHILAJIT-RESIN',
                 name: 'Pure Himalayan Shilajit Resin',
-        description: 'Gold-grade Himalayan shilajit resin with 73.3% total humic extract (71.8% fulvic acid). 8-stage purification, lab tested. From 17,000 feet in Gilgit-Baltistan.',
+        description: 'Gold-grade Himalayan shilajit resin with 73.3% total humic extract (71.8% fulvic acid). 8-stage purification, lab tested. From 17,000 ft in Gilgit-Baltistan.',
         category: 'Dietary Supplement > Herbal Supplement',
         additionalProperties: [
           { name: 'Fulvic acid', value: '71.8%' },
@@ -702,7 +702,7 @@ useHead({
           { name: 'Purification', value: '8-stage organic cold process' },
           { name: 'Trace minerals', value: '85+' },
           { name: 'Batch', value: 'PCSIR OA-26-0408; Eurofins W25-AAAB-042' },
-          { name: 'Serving size', value: '0.7 g' },
+          { name: 'Serving size', value: '700 mg' },
         ],
         returnWindowDays: 3,
         shippingDetails: {
