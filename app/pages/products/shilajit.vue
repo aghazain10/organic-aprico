@@ -52,10 +52,10 @@
                 {{ formatPrice(pricePerGram) }} per gram &middot; about {{ servingsCount }} servings per jar
                 (700 mg serving)
               </p>
-              <p class="product-short-desc">Pure Himalayan shilajit resin from the mountains of Gilgit-Baltistan. 73.3% total humic extract (71.8% fulvic acid), lab verified from PCSIR and Eurofins. 8-stage purification, sun-dried 40+ days.</p>
+              <p class="product-short-desc">Pure Himalayan shilajit resin from the mountains of Gilgit-Baltistan. 74.9% total humic extract (73.4% fulvic acid), lab verified from PCSIR and Eurofins. 8-stage purification, sun-dried 40+ days.</p>
 
               <ul class="product-facts">
-                <li><strong>73.3% total humic extract (71.8% fulvic acid)</strong></li>
+                <li><strong>74.9% total humic extract (73.4% fulvic acid)</strong></li>
                 <li><strong>PCSIR heavy metals: within safe limits</strong></li>
                 <li><strong>In stock</strong> &mdash; dispatched within 24 hours</li>
                 <li><strong>Cash on delivery</strong> in Pakistan</li>
@@ -129,7 +129,7 @@
       <section class="price-section" id="price-table">
         <div class="wrap">
           <h2>Shilajit Price per Gram</h2>
-          <p>Every jar below is the same 73.3% total humic extract (71.8% fulvic acid), 8-stage purified gold-grade resin &mdash; the price changes only with the jar size. The serving size on our label is 700 mg. The 30 g jar carries a special discounted price, which is why its per-gram rate is lower than the 50 g jar.</p>
+          <p>Every jar below is the same 74.9% total humic extract (73.4% fulvic acid), 8-stage purified gold-grade resin &mdash; the price changes only with the jar size. The serving size on our label is 700 mg. The 30 g jar carries a special discounted price, which is why its per-gram rate is lower than the 50 g jar.</p>
           <table class="price-table">
             <thead>
               <tr>
@@ -165,7 +165,7 @@
         <div class="wrap">
           <div class="product-description tab-content">
             <p>Organic Aprico offers <strong>Pure shilajit</strong> from the Himalayan mountains of Gilgit-Baltistan, extracted at altitudes above <strong>17,000 ft</strong>. With a starting shilajit price of just <strong>1,500 PKR</strong>, we provide original shilajit in Pakistan with lab testing from PCSIR Pakistan.</p>
-            <p>Our Shilajit undergoes an 8-stage filtration and purification process, with heavy metals within safe limits, while retaining <strong>73.3% total humic extract (71.8% fulvic acid)</strong>, as verified by the lab tests given below.</p>
+            <p>Our Shilajit undergoes an 8-stage filtration and purification process, with heavy metals within safe limits, while retaining <strong>74.9% total humic extract (73.4% fulvic acid)</strong>, as verified by the lab tests given below.</p>
             <p>Local family business since 1972; SECP registered in 2020, exporting shilajit directly since 2020. We specialize in Gold-grade Himalayan shilajit, providing purely natural shilajit. Free from microbiological contaminants.</p>
 
             <h2>Pure Shilajit: Origin and Potency</h2>
@@ -191,14 +191,14 @@
             <p>Every jar carries the batch number that matches the PCSIR results on our <NuxtLink to="/certifications">lab reports and certifications page</NuxtLink>. If a seller cannot show a fulvic acid figure, a heavy-metals result and a batch code, the low price is the only thing you can verify.</p>
 
             <h2>How to get Himalayan Shilajit from Pakistan</h2>
-            <p>Organic Aprico offers the best shilajit price in Pakistan, consisting of grade A quality, 73.3% total humic extract (71.8% fulvic acid) and full third-party lab testing, at an affordable price. Dedicated to excellence, Organic Aprico provides Pure Himalayan shilajit backed by export and extraction license, company registration, and operational outlets in Skardu and Lahore. With an advanced ultra filtration and purification unit in Lahore Organic Village, we maintain strict quality and hygiene standards. You can conveniently buy shilajit by visiting our outlets. For international deliveries, certified shilajit analysis ensures authenticity, smooth customs clearance, and seamless worldwide shipping.</p>
+            <p>Organic Aprico offers the best shilajit price in Pakistan, consisting of grade A quality, 74.9% total humic extract (73.4% fulvic acid) and full third-party lab testing, at an affordable price. Dedicated to excellence, Organic Aprico provides Pure Himalayan shilajit backed by export and extraction license, company registration, and operational outlets in Skardu and Lahore. With an advanced ultra filtration and purification unit in Lahore Organic Village, we maintain strict quality and hygiene standards. You can conveniently buy shilajit by visiting our outlets. For international deliveries, certified shilajit analysis ensures authenticity, smooth customs clearance, and seamless worldwide shipping.</p>
             <p>Our commitment to delivering original shilajit has earned the trust of <strong>1M+ satisfied customers worldwide</strong>. From anywhere in the world, you can buy pure shilajit online at organicaprico.com or contact us at +92 331 1116915. Ordering shilajit online takes a couple of minutes, and every order ships with its batch number and lab report reference.</p>
 
             <h2>What you get in every jar of Organic Aprico shilajit</h2>
             <p>Instead of unproven promises, here are the specifications we can document for every batch we sell.</p>
             <ul>
               <li><strong>Origin</strong> — Hand-harvested above 17,000 ft in Gilgit-Baltistan, Skardu.</li>
-              <li><strong>Fulvic acid</strong> — 71.8% verified by Eurofins (73.3% total humic extract).</li>
+              <li><strong>Fulvic acid</strong> — 73.4% verified by Eurofins (74.9% total humic extract).</li>
               <li><strong>Minerals</strong> — 85+ naturally occurring trace minerals plus humic acid.</li>
               <li><strong>Purification</strong> — 8-stage 100% organic cold process: Triphala cleansing, cool RO dissolution, ion exchange and 0.1&ndash;0.2 micron ultra-filtration.</li>
               <li><strong>Dehydration</strong> — Sun-dried for 40+ days in a sealed glass &amp; food-grade stainless steel chamber.</li>
@@ -289,14 +289,14 @@
                   <td><a href="/certifications">View result</a></td>
                 </tr>
                 <tr>
-                  <td>W25-AAAB-042</td>
+                  <td>OA-26-0408</td>
                   <td>Eurofins</td>
                   <td>Total humic extract</td>
-                  <td>73.3% total humic extract (71.8% fulvic acid)</td>
+                  <td>74.9% total humic extract (73.4% fulvic acid)</td>
                   <td><a href="/certifications">View result</a></td>
                 </tr>
                 <tr>
-                  <td>W25-AAAB-042</td>
+                  <td>OA-26-0408</td>
                   <td>Eurofins</td>
                   <td>Heavy metals (lead, cadmium, arsenic, mercury)</td>
                   <td>Within safe limits</td>
@@ -314,8 +314,8 @@
                 <img src="/images/lab-reports/pcsir-aflatoxin.jpg" alt="PCSIR aflatoxin test" loading="lazy" />
                 <span class="zoom-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg></span>
               </div>
-              <div class="lab-img-item clickable" @click="openLightbox('/images/lab-reports/eurofins-fulvic-acid.webp', 'Eurofins fulvic acid verification')">
-                <img src="/images/lab-reports/eurofins-fulvic-acid.webp" alt="Eurofins fulvic acid verification" loading="lazy" />
+              <div class="lab-img-item clickable" @click="openLightbox('/images/lab-reports/eurofins-fulvic-acid.jpg', 'Eurofins fulvic acid verification')">
+                <img src="/images/lab-reports/eurofins-fulvic-acid.jpg" alt="Eurofins fulvic acid verification" loading="lazy" />
                 <span class="zoom-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg></span>
               </div>
             </div>
@@ -639,15 +639,15 @@ const faqs = [
   },
   {
     q: 'How do I know the shilajit is pure and not adulterated?',
-    a: 'Each jar carries a batch code, and the matching third-party lab report is available on request — 71.8% fulvic acid and 73.3% total humic extract verified by Eurofins, with heavy metals tested at PCSIR Lahore. Read the current results on our lab reports and certifications page.',
+    a: 'Each jar carries a batch code, and the matching third-party lab report is available on request — 73.4% fulvic acid and 74.9% total humic extract verified by Eurofins, with heavy metals tested at PCSIR Lahore. Read the current results on our lab reports and certifications page.',
   },
   {
     q: 'Is this original shilajit or an adulterated product?',
-    a: 'It is purified, single-origin resin from Gilgit-Baltistan, not a blended or reconstituted powder. Three things let you check: the batch code on the jar, the 73.3% total humic extract (71.8% fulvic acid) result verified by Eurofins, and the PCSIR heavy-metals panel showing lead, arsenic, cadmium and mercury within safe limits. Ask for the report for your exact batch before or after ordering.',
+    a: 'It is purified, single-origin resin from Gilgit-Baltistan, not a blended or reconstituted powder. Three things let you check: the batch code on the jar, the 74.9% total humic extract (73.4% fulvic acid) result verified by Eurofins, and the PCSIR heavy-metals panel showing lead, arsenic, cadmium and mercury within safe limits. Ask for the report for your exact batch before or after ordering.',
   },
   {
     q: 'What is the difference between the 10 g and 100 g jars?',
-    a: 'The resin is identical — same 73.3% total humic extract (71.8% fulvic acid), same 8-stage purification. Only the jar size and the per-gram rate change: Rs 150/g at 10 g, Rs 145/g at 20 g, Rs 133/g at 30 g, Rs 142/g at 50 g and Rs 129/g at 100 g. The 100 g jar is the cheapest per gram and gives about 142 servings at the 700 mg label serving. The 30 g jar is specially discounted, which is why its per-gram rate is lower than the 50 g jar.',
+    a: 'The resin is identical — same 74.9% total humic extract (73.4% fulvic acid), same 8-stage purification. Only the jar size and the per-gram rate change: Rs 150/g at 10 g, Rs 145/g at 20 g, Rs 133/g at 30 g, Rs 142/g at 50 g and Rs 129/g at 100 g. The 100 g jar is the cheapest per gram and gives about 142 servings at the 700 mg label serving. The 30 g jar is specially discounted, which is why its per-gram rate is lower than the 50 g jar.',
   },
   {
     q: 'What is the 1 kg shilajit price in Pakistan?',
@@ -676,10 +676,10 @@ const faqs = [
 ]
 
 useSeoMeta({
-  title: 'Pure Himalayan Shilajit Resin | 71.8% Fulvic Acid, Lab Tested',
-  description: 'Gold-grade Himalayan shilajit resin with 71.8% fulvic acid and 73.3% total humic extract. 8-stage purified, PCSIR and Eurofins tested, COD across Pakistan. From Rs 1,500 (10 g).',
+  title: 'Pure Himalayan Shilajit Resin | 73.4% Fulvic Acid, Lab Tested',
+  description: 'Gold-grade Himalayan shilajit resin with 73.4% fulvic acid and 74.9% total humic extract. 8-stage purified, PCSIR and Eurofins tested, COD across Pakistan. From Rs 1,500 (10 g).',
   ogTitle: 'Pure Himalayan Shilajit Resin — Lab Tested, COD Across Pakistan',
-  ogDescription: 'Gold-grade Himalayan shilajit resin with 71.8% fulvic acid, 73.3% total humic extract, 8-stage purification and PCSIR/Eurofins testing. COD across Pakistan.',
+  ogDescription: 'Gold-grade Himalayan shilajit resin with 73.4% fulvic acid, 74.9% total humic extract, 8-stage purification and PCSIR/Eurofins testing. COD across Pakistan.',
   ogImage: '/images/products/shilajit-resin-jar-30g-gold-lid.webp',
   ogType: 'product',
 })
@@ -693,15 +693,15 @@ useHead({
         images: galleryImages.value,
         skuPrefix: 'OA-SHILAJIT-RESIN',
                 name: 'Pure Himalayan Shilajit Resin',
-        description: 'Gold-grade Himalayan shilajit resin with 73.3% total humic extract (71.8% fulvic acid). 8-stage purification, lab tested. From 17,000 ft in Gilgit-Baltistan.',
+        description: 'Gold-grade Himalayan shilajit resin with 74.9% total humic extract (73.4% fulvic acid). 8-stage purification, lab tested. From 17,000 ft in Gilgit-Baltistan.',
         category: 'Dietary Supplement > Herbal Supplement',
         additionalProperties: [
-          { name: 'Fulvic acid', value: '71.8%' },
-          { name: 'Total humic extract', value: '73.3%' },
+          { name: 'Fulvic acid', value: '73.4%' },
+          { name: 'Total humic extract', value: '74.9%' },
           { name: 'Source altitude', value: 'Above 17,000 ft' },
           { name: 'Purification', value: '8-stage organic cold process' },
           { name: 'Trace minerals', value: '85+' },
-          { name: 'Batch', value: 'PCSIR OA-26-0408; Eurofins W25-AAAB-042' },
+          { name: 'Batch', value: 'PCSIR OA-26-0408; Eurofins OA-26-0408' },
           { name: 'Serving size', value: '700 mg' },
         ],
         returnWindowDays: 3,

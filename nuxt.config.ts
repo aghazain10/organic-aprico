@@ -20,11 +20,11 @@ export default defineNuxtConfig({
       title: 'Organic Aprico | Pure Himalayan Shilajit from Skardu',
       meta: [
         { name: 'google-site-verification', content: 'CR8PQCtknuk47Lm1W0hwZnJvEpi5WvSRiZMAAkQLpBk' },
-        { name: 'description', content: 'Licensed extractor of gold-grade Himalayan shilajit from Skardu, Gilgit-Baltistan. 71.8% fulvic acid and 73.3% total humic extract, 8-stage purification, PCSIR and Eurofins tested.' },
+        { name: 'description', content: 'Licensed extractor of gold-grade Himalayan shilajit from Skardu, Gilgit-Baltistan. 73.4% fulvic acid and 74.9% total humic extract, 8-stage purification, PCSIR and Eurofins tested.' },
         { property: 'og:site_name', content: 'Organic Aprico' },
         { property: 'og:type', content: 'website' },
         { property: 'og:title', content: 'Organic Aprico | Pure Himalayan Shilajit' },
-        { property: 'og:description', content: 'Gold-grade Himalayan shilajit from above 17,000 feet. 71.8% fulvic acid, 73.3% total humic extract, 8-stage purification, lab tested.' },
+        { property: 'og:description', content: 'Gold-grade Himalayan shilajit from above 17,000 feet. 73.4% fulvic acid, 74.9% total humic extract, 8-stage purification, lab tested.' },
         { name: 'twitter:card', content: 'summary_large_image' },
       ],
       link: [

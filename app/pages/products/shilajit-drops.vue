@@ -48,7 +48,7 @@
                 <span class="product-price-now">{{ formatPrice(currentVariant.price) }}</span>
                 <span v-if="currentVariant.was" class="product-price-was">{{ formatPrice(currentVariant.was) }}</span>
               </div>
-              <p class="product-short-desc">Shilajit Drop is produced by dissolving Pure Himalayan Shilajit Resin in mineral-rich glacier water. 73.3% total humic extract (71.8% fulvic acid), 85+ minerals. Oil- and alcohol-free. Lab tested.</p>
+              <p class="product-short-desc">Shilajit Drop is produced by dissolving Pure Himalayan Shilajit Resin in mineral-rich glacier water. 74.9% total humic extract (73.4% fulvic acid), 85+ minerals. Oil- and alcohol-free. Lab tested.</p>
 
               <div class="variant-selector">
                 <span class="variant-label">Size</span>
@@ -103,7 +103,7 @@
             <p><strong>Shilajit Drop</strong> is produced by dissolving Pure Himalayan Shilajit Resin in mineral-rich glacier water. The process involves filtration and purification to preserve Pure Shilajit's minerals, vitamins, and fulvic acid. The result is a semi-thick, dark, and shiny oil- and alcohol-free Shilajit liquid.</p>
 
             <h2>Liquid Shilajit: The original shilajit in Pakistan</h2>
-            <p>Organic Aprico's Liquid Shilajit is naturally rich in <strong>85+ trace minerals</strong> and <strong>71.8% fulvic acid (73.3% total humic extract)</strong>, as confirmed by Eurofins, with heavy metals within safe limits per PCSIR and Eurofins testing. It is free of chemicals and toxins.</p>
+            <p>Organic Aprico's Liquid Shilajit is naturally rich in <strong>85+ trace minerals</strong> and <strong>73.4% fulvic acid (74.9% total humic extract)</strong>, as confirmed by Eurofins, with heavy metals within safe limits per PCSIR and Eurofins testing. It is free of chemicals and toxins.</p>
             <p>Organic Aprico provides the best Shilajit Online. This convenient Shilajit liquid is best for gym lovers, travelers, and busy professionals who prefer an easy-to-use natural supplement without the hassle of dissolving thick Shilajit.</p>
 
             <h2>Shilajit Price: A Market Overview of Shilajit Liquid</h2>
@@ -119,7 +119,7 @@
             <h2>What you get in every bottle of Shilajit Drops</h2>
             <ul>
               <li>Himalayan shilajit resin dissolved in mineral-rich glacier water</li>
-              <li>71.8% fulvic acid and 73.3% total humic extract, verified by Eurofins; heavy metals within safe limits per PCSIR</li>
+              <li>73.4% fulvic acid and 74.9% total humic extract, verified by Eurofins; heavy metals within safe limits per PCSIR</li>
               <li>85+ naturally occurring trace minerals</li>
               <li>Oil-free and alcohol-free liquid</li>
               <li>Graduated dropper for accurate measuring</li>
@@ -157,8 +157,8 @@
             <h2>Third-Party Lab Reports</h2>
             <p>Every batch of Shilajit Drops is tested by independent laboratories. Below are the latest reports.</p>
             <div class="lab-grid">
-              <div class="lab-img-item clickable" @click="openLightbox('/images/lab-reports/eurofins-fulvic-acid.webp', 'Eurofins fulvic acid verification')">
-                <img src="/images/lab-reports/eurofins-fulvic-acid.webp" alt="Eurofins fulvic acid verification" loading="lazy" />
+              <div class="lab-img-item clickable" @click="openLightbox('/images/lab-reports/eurofins-fulvic-acid.jpg', 'Eurofins fulvic acid verification')">
+                <img src="/images/lab-reports/eurofins-fulvic-acid.jpg" alt="Eurofins fulvic acid verification" loading="lazy" />
                 <span class="zoom-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg></span>
               </div>
               <div class="lab-img-item clickable" @click="openLightbox('/images/lab-reports/pcsir-heavy-metals-microbiological.jpg', 'PCSIR heavy metals & microbiological report')">
@@ -222,7 +222,7 @@
             <table class="wholesale-table">
               <thead><tr><th>Feature</th><th>Drops</th><th>Resin</th></tr></thead>
               <tbody>
-                <tr><td>Fulvic Acid</td><td class="highlight">71.8% (73.3% total humic extract)</td><td class="highlight">71.8% (73.3% total humic extract)</td></tr>
+                <tr><td>Fulvic Acid</td><td class="highlight">73.4% (74.9% total humic extract)</td><td class="highlight">73.4% (74.9% total humic extract)</td></tr>
                 <tr><td>Convenience</td><td>Ready to use</td><td>Needs dissolving</td></tr>
                 <tr><td>Portability</td><td>Travel-friendly dropper</td><td>Jar</td></tr>
                 <tr><td>Purity</td><td>Resin + glacier water</td><td>Raw resin</td></tr>
@@ -289,7 +289,7 @@
               </div>
               <div class="related-card-body">
                 <h3>Shilajit Resin</h3>
-                <p>Gold-grade raw resin. 73.3% total humic extract (71.8% fulvic acid), sun-dried 40+ days.</p>
+                <p>Gold-grade raw resin. 74.9% total humic extract (73.4% fulvic acid), sun-dried 40+ days.</p>
                 <span class="related-card-price">From Rs 1,500</span>
               </div>
             </NuxtLink>
@@ -403,10 +403,10 @@ function onAdd() {
 }
 
 useSeoMeta({
-  title: 'Liquid Shilajit Drops | 71.8% Fulvic Acid, Lab Tested',
-  description: 'Liquid Himalayan shilajit drops in 30 ml and 60 ml. 71.8% fulvic acid, 73.3% total humic extract, 85+ minerals, oil- and alcohol-free. 9 drops twice daily. COD nationwide.',
+  title: 'Liquid Shilajit Drops | 73.4% Fulvic Acid, Lab Tested',
+  description: 'Liquid Himalayan shilajit drops in 30 ml and 60 ml. 73.4% fulvic acid, 74.9% total humic extract, 85+ minerals, oil- and alcohol-free. 9 drops twice daily. COD nationwide.',
   ogTitle: 'Liquid Shilajit Drops — Lab Tested, COD Nationwide',
-  ogDescription: 'Liquid Himalayan shilajit in 30 ml and 60 ml. 71.8% fulvic acid, 73.3% total humic extract, 85+ minerals, oil- and alcohol-free. COD nationwide.',
+  ogDescription: 'Liquid Himalayan shilajit in 30 ml and 60 ml. 73.4% fulvic acid, 74.9% total humic extract, 85+ minerals, oil- and alcohol-free. COD nationwide.',
   ogImage: '/images/products/shilajit-drops-hero.webp',
   ogType: 'product',
 })
@@ -420,10 +420,10 @@ useHead({
         images: galleryImages,
         skuPrefix: 'OA-SHILAJIT-DROPS',
                 name: 'Shilajit Drops — Liquid Himalayan Shilajit',
-        description: 'Liquid shilajit produced by dissolving pure Himalayan shilajit resin in mineral-rich glacier water. 71.8% fulvic acid, 73.3% total humic extract, 85+ trace minerals. Oil-free and alcohol-free.',
+        description: 'Liquid shilajit produced by dissolving pure Himalayan shilajit resin in mineral-rich glacier water. 73.4% fulvic acid, 74.9% total humic extract, 85+ trace minerals. Oil-free and alcohol-free.',
         additionalProperties: [
-          { name: 'Fulvic acid', value: '71.8%' },
-          { name: 'Total humic extract', value: '73.3%' },
+          { name: 'Fulvic acid', value: '73.4%' },
+          { name: 'Total humic extract', value: '74.9%' },
           { name: 'Trace minerals', value: '85+' },
           { name: 'Serving size', value: '9 drops twice daily' },
         ],

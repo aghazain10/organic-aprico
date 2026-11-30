@@ -7,7 +7,7 @@
           <NuxtLink to="/" class="back-link">&larr; Back to home</NuxtLink>
           <h1>Lab Reports &amp; Certifications</h1>
           <p class="lede">Every batch is tested by independent labs and certified to international standards. Full transparency, no exceptions.</p>
-          <p class="cert-meta">Last updated: <time datetime="2026-11-26">26 November 2026</time> &middot; Current batches: Eurofins <strong>W25-AAAB-042</strong> &middot; PCSIR <strong>OA-26-0408</strong></p>
+          <p class="cert-meta">Last updated: <time datetime="2026-11-26">26 November 2026</time> &middot; Current batches: Eurofins <strong>OA-26-0408</strong> &middot; PCSIR <strong>OA-26-0408</strong></p>
           <div class="hero-actions">
             <a
               href="/images/gmp-haccp-halal-certificates.pdf"
@@ -66,20 +66,20 @@
               </thead>
               <tbody>
                 <tr>
-                  <td>W25-AAAB-042</td>
+                  <td>OA-26-0408</td>
                   <td>Eurofins Food Testing UK Ltd</td>
                   <td>Fulvic acid / total humic extract</td>
-                  <td class="result">71.8% fulvic acid and 73.3% total humic extract verified by Eurofins</td>
-                  <td>06 October 2025</td>
-                  <td><a href="/images/lab-reports/eurofins-fulvic-acid.webp" target="_blank" rel="noopener">View report</a></td>
+                  <td class="result">73.4% fulvic acid and 74.9% total humic extract verified by Eurofins</td>
+                  <td>07 October 2026</td>
+                  <td><a href="/images/lab-reports/eurofins-fulvic-acid.jpg" target="_blank" rel="noopener">View report</a></td>
                 </tr>
                 <tr>
-                  <td>W25-AAAB-042</td>
+                  <td>OA-26-0408</td>
                   <td>Eurofins Food Testing UK Ltd</td>
                   <td>Heavy metals (lead, cadmium, arsenic, mercury)</td>
                   <td class="result">Within safe limits (lead 0.260, cadmium 0.009, arsenic 0.132, mercury &lt;0.005 mg/kg)</td>
-                  <td>06 October 2025</td>
-                  <td><a href="/images/lab-reports/eurofins-fulvic-acid.webp" target="_blank" rel="noopener">View report</a></td>
+                  <td>07 October 2026</td>
+                  <td><a href="/images/lab-reports/eurofins-fulvic-acid.jpg" target="_blank" rel="noopener">View report</a></td>
                 </tr>
                 <tr>
                   <td>OA-26-0408</td>
@@ -347,10 +347,10 @@ const labReports = [
   {
     name: 'Fulvic Acid, Humic Extract &amp; Heavy Metals',
     lab: 'Eurofins',
-    image: '/images/lab-reports/eurofins-fulvic-acid.webp',
+    image: '/images/lab-reports/eurofins-fulvic-acid.jpg',
     alt: 'Eurofins lab report showing fulvic acid, total humic extract and heavy-metal results in one certificate',
-    description: 'One Eurofins certificate covering fulvic acid, total humic extract and heavy metals. It reports 71.8% fulvic acid and 73.3% total humic extract, with lead, cadmium, arsenic and mercury all within safe limits.',
-    result: '71.8% fulvic acid, 73.3% total humic extract; heavy metals within safe limits',
+    description: 'One Eurofins certificate covering fulvic acid, total humic extract and heavy metals. It reports 73.4% fulvic acid and 74.9% total humic extract, with lead, cadmium, arsenic and mercury all within safe limits.',
+    result: '73.4% fulvic acid, 74.9% total humic extract; heavy metals within safe limits',
   },
   {
     name: 'Heavy Metals &amp; Microbiological Panel',

@@ -63,7 +63,7 @@
             </NuxtLink>
             <NuxtLink to="/certifications" class="contact-quicklink">
               <strong>Lab reports &amp; certifications</strong>
-              <span>Eurofins batch W25-AAAB-042 and PCSIR batch OA-26-0408.</span>
+              <span>Eurofins batch OA-26-0408 and PCSIR batch OA-26-0408.</span>
             </NuxtLink>
             <NuxtLink to="/policies/refund-policy" class="contact-quicklink">
               <strong>Refund &amp; return policy</strong>

@@ -12,7 +12,7 @@
           <p>Hand-harvested from the rocks of Gilgit-Baltistan, Skardu.</p>
         </div>
         <div class="benefit">
-          <h3>73.3% total humic extract (71.8% fulvic acid)</h3>
+          <h3>74.9% total humic extract (73.4% fulvic acid)</h3>
           <p>Independently verified by Eurofins.</p>
         </div>
         <div class="benefit">

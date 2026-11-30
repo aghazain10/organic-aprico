@@ -53,7 +53,7 @@
 
               <ul class="product-facts">
                 <li><strong>MOQ 1 kg</strong> &mdash; 1 kg Rs 95,000, 5 kg Rs 475,000, 10 kg+ on request</li>
-                <li><strong>73.3% total humic extract (71.8% fulvic acid)</strong> &mdash; Gold Grade, PCSIR and Eurofins</li>
+                <li><strong>74.9% total humic extract (73.4% fulvic acid)</strong> &mdash; Gold Grade, PCSIR and Eurofins</li>
                 <li><strong>Lead time</strong> &mdash; dispatched within 24 hours of confirmation, 10&ndash;14 working days to the UK, EU and USA</li>
                 <li><strong>Private label</strong> &mdash; your brand, our resin, export packaging</li>
                 <li><strong>Export documents</strong> &mdash; customs declaration, health certificate, lab reports and certificates included</li>
@@ -189,8 +189,8 @@
 
             <h2>Why Retailers and Distributors Choose Organic Aprico?</h2>
 
-            <h3>Gold Grade: 73.3% Total Humic Extract (71.8% Fulvic Acid)</h3>
-            <p>Our Shilajit is Gold Grade because it consistently delivers 73.3% total humic extract (71.8% fulvic acid), independently lab tested with every single batch. The high fulvic acid content is the key quality marker buyers look for.</p>
+            <h3>Gold Grade: 74.9% Total Humic Extract (73.4% Fulvic Acid)</h3>
+            <p>Our Shilajit is Gold Grade because it consistently delivers 74.9% total humic extract (73.4% fulvic acid), independently lab tested with every single batch. The high fulvic acid content is the key quality marker buyers look for.</p>
             <p>Gold Grade Shilajit refers to high-quality Shilajit extracted from high-altitude gold-grade rocks in the Himalayan region. Each batch is carefully processed and tested to ensure purity and authenticity, so every batch meets the same specification.</p>
 
             <h3>85+ Natural Minerals</h3>
@@ -257,12 +257,12 @@
                 <tr><td>Heavy Metal</td><td>Arsenic (As)</td><td class="highlight">0.132</td><td>mg/kg</td></tr>
                 <tr><td>Heavy Metal</td><td>Mercury (Hg)</td><td class="highlight">&lt;0.005</td><td>mg/kg</td></tr>
                 <tr><td>Composition</td><td>Dry Matter</td><td class="highlight">89.1</td><td>%</td></tr>
-                <tr><td>Composition</td><td>Fulvic Acid</td><td class="highlight">71.8</td><td>% DM</td></tr>
+                <tr><td>Composition</td><td>Fulvic Acid</td><td class="highlight">73.4</td><td>% DM</td></tr>
                 <tr><td>Composition</td><td>Humic Acid</td><td class="highlight">1.5</td><td>% DM</td></tr>
-                <tr><td>Composition</td><td>Total Humic Extract</td><td class="highlight">73.3</td><td>% DM</td></tr>
+                <tr><td>Composition</td><td>Total Humic Extract</td><td class="highlight">74.9</td><td>% DM</td></tr>
               </tbody>
             </table>
-            <p class="caption">Brand: Organic Aprico, Laboratory: Eurofins Food Testing UK Ltd, BATCH NO: W25-AAAB-042, Analysis Date: 06 October 2025</p>
+            <p class="caption">Brand: Organic Aprico, Laboratory: Eurofins Food Testing UK Ltd, BATCH NO: OA-26-0408, Analysis Date: 07 October 2026</p>
 
             <h3>PCSIR Microbiological Test Report Summary</h3>
             <table class="wholesale-table">
@@ -318,8 +318,8 @@
                 <img src="/images/lab-reports/pcsir-aflatoxin.jpg" alt="PCSIR aflatoxin test" loading="lazy" />
                 <span class="zoom-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg></span>
               </div>
-              <div class="lab-img-item clickable" @click="openLightbox('/images/lab-reports/eurofins-fulvic-acid.webp', 'Eurofins fulvic acid verification')">
-                <img src="/images/lab-reports/eurofins-fulvic-acid.webp" alt="Eurofins fulvic acid verification" loading="lazy" />
+              <div class="lab-img-item clickable" @click="openLightbox('/images/lab-reports/eurofins-fulvic-acid.jpg', 'Eurofins fulvic acid verification')">
+                <img src="/images/lab-reports/eurofins-fulvic-acid.jpg" alt="Eurofins fulvic acid verification" loading="lazy" />
                 <span class="zoom-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg></span>
               </div>
             </div>
@@ -455,7 +455,7 @@
               </div>
               <div class="related-card-body">
                 <h3>Shilajit Resin</h3>
-                <p>Gold-grade raw resin. 73.3% total humic extract (71.8% fulvic acid), sun-dried 40+ days.</p>
+                <p>Gold-grade raw resin. 74.9% total humic extract (73.4% fulvic acid), sun-dried 40+ days.</p>
                 <span class="related-card-price">From Rs 1,500</span>
               </div>
             </NuxtLink>
@@ -567,7 +567,7 @@ const currentVariant = computed(() =>
 const faqs = [
   { q: 'What is Shilajit, and why is it so popular?', a: 'Shilajit is a natural resin that forms over centuries in the rocks of the Himalayan mountains. It is created from the slow decomposition of plants and organic matter under intense geological pressure. Rich in fulvic acid, humic acid, and 85+ essential minerals, Shilajit is one of the most nutrient-dense natural substances on Earth.' },
   { q: 'Why is Himalayan Shilajit better than other sources?', a: 'Shilajit from the Himalayas, especially Gilgit Baltistan in Pakistan, is unique. The high altitude, pure environment, and centuries of natural freezing and melting create Shilajit with higher fulvic acid and a richer mineral profile than Shilajit from other regions.' },
-  { q: 'What is Fulvic Acid and why does it matter?', a: 'Fulvic acid is the main compound buyers look for in authentic Shilajit. Organic Aprico Shilajit contains 73.3% total humic extract (71.8% fulvic acid), known as Gold Grade.' },
+  { q: 'What is Fulvic Acid and why does it matter?', a: 'Fulvic acid is the main compound buyers look for in authentic Shilajit. Organic Aprico Shilajit contains 74.9% total humic extract (73.4% fulvic acid), known as Gold Grade.' },
   { q: 'What is the difference between raw Shilajit and purified Shilajit?', a: 'Raw Shilajit is collected directly from the mountains and contains impurities such as heavy metals, dirt, bacteria, and fungi, making it unsafe to consume. Purified Shilajit is carefully processed to remove contaminants while preserving its natural compounds.' },
   { q: 'Why should I source Shilajit wholesale from Organic Aprico?', a: 'We are the producer and the authentic source of purified Shilajit, not a reseller. We extract Shilajit directly from the Himalayan mountains, purify it in our own dedicated facility, and export it straight to global clients. This ensures better pricing, consistent quality, full traceability, and complete documentation without any middlemen.' },
   { q: 'Can I request a sample before placing a wholesale order?', a: 'Yes, we encourage all new wholesale and export partners to request a sample before placing a full order. You can contact our wholesale team to arrange the sample, which comes with full lab reports and certification documents.' },
@@ -597,9 +597,9 @@ function onAdd() {
 
 useSeoMeta({
   title: 'Wholesale Himalayan Shilajit — MOQ 1 kg, Rs 95,000/kg',
-  description: 'Wholesale pure Himalayan shilajit resin direct from our extractor. MOQ 1 kg at Rs 95,000, 71.8% fulvic acid, PCSIR and Eurofins tested, private label and export documents.',
+  description: 'Wholesale pure Himalayan shilajit resin direct from our extractor. MOQ 1 kg at Rs 95,000, 73.4% fulvic acid, PCSIR and Eurofins tested, private label and export documents.',
   ogTitle: 'Wholesale Himalayan Shilajit — MOQ 1 kg, Rs 95,000/kg',
-  ogDescription: 'Bulk shilajit resin for retailers and brands. MOQ 1 kg at Rs 95,000, 71.8% fulvic acid, 73.3% total humic extract, lab reports, private label and export documents.',
+  ogDescription: 'Bulk shilajit resin for retailers and brands. MOQ 1 kg at Rs 95,000, 73.4% fulvic acid, 74.9% total humic extract, lab reports, private label and export documents.',
   ogImage: '/images/products/wholesale-hero.jpg',
   ogType: 'product',
 })
@@ -613,11 +613,11 @@ useHead({
         images: galleryImages,
         skuPrefix: 'OA-SHILAJIT-WHOLESALE',
                 name: 'Pure Himalayan Shilajit Resin — Wholesale',
-        description: 'Wholesale pure Himalayan shilajit resin for retailers and brands. 73.3% total humic extract (71.8% fulvic acid), 8-stage purification, lab tested. Direct from extractor in Gilgit-Baltistan.',
+        description: 'Wholesale pure Himalayan shilajit resin for retailers and brands. 74.9% total humic extract (73.4% fulvic acid), 8-stage purification, lab tested. Direct from extractor in Gilgit-Baltistan.',
         category: 'Dietary Supplement > Herbal Supplement',
         additionalProperties: [
           { name: 'Minimum order quantity', value: '1 kg' },
-          { name: 'Fulvic acid', value: '71.8%' },
+          { name: 'Fulvic acid', value: '73.4%' },
           { name: 'Lead time', value: '10-14 working days' },
           { name: 'Private label', value: 'Available' },
           { name: 'Source altitude', value: 'Above 17,000 ft' },

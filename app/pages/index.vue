@@ -40,9 +40,9 @@ function onAddToCart(product: string, size: string, qty: number) {
 
 useSeoMeta({
   title: 'Organic Aprico | Pure Himalayan Shilajit from Skardu',
-  description: 'Pure Himalayan shilajit from above 17,000 ft in Skardu. 71.8% fulvic acid, 8-stage purification, PCSIR and Eurofins lab tested. Resin, drops and wholesale.',
+  description: 'Pure Himalayan shilajit from above 17,000 ft in Skardu. 73.4% fulvic acid, 8-stage purification, PCSIR and Eurofins lab tested. Resin, drops and wholesale.',
   ogTitle: 'Organic Aprico | Pure Himalayan Shilajit',
-  ogDescription: 'Gold-grade Himalayan shilajit from 17,000 ft. 73.3% total humic extract (71.8% fulvic acid), 8-stage purification, lab tested. Resin, drops and wholesale.',
+  ogDescription: 'Gold-grade Himalayan shilajit from 17,000 ft. 74.9% total humic extract (73.4% fulvic acid), 8-stage purification, lab tested. Resin, drops and wholesale.',
   ogSiteName: 'Organic Aprico',
   ogType: 'website',
   twitterCard: 'summary_large_image',

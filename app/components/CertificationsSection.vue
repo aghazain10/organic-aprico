@@ -161,7 +161,7 @@ const labs: Lab[] = [
     name: 'Eurofins',
     location: 'International verification',
     long: 'Globally recognised testing group providing third-party verification of our fulvic acid levels, giving international buyers an independent confirmation of product purity and quality.',
-    images: ['/images/lab-reports/eurofins-fulvic-acid.webp'],
+    images: ['/images/lab-reports/eurofins-fulvic-acid.jpg'],
   },
   {
     name: 'Government licensed',
