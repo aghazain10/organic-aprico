@@ -10,7 +10,7 @@ const STATIC_LASTMOD: Record<string, string> = {
   '/purification': '2026-11-26',
   '/blogs/blog': '2026-11-26',
   '/products': '2026-11-26',
-  '/products/shilajit': '2026-11-26',
+  '/products/shilajit': '2026-12-01',
   '/products/shilajit-drops': '2026-11-26',
   '/products/pure-himalayan-shilajit-resin-wholesale': '2026-11-26',
   '/contact': '2026-11-26',

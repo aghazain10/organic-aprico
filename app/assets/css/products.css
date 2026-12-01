@@ -116,6 +116,22 @@
   font-size: clamp(1.8rem, 3.5vw, 2.8rem);
   line-height: 1.1;
 }
+.product-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+.product-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .5rem;
+  color: var(--stone);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.product-byline strong { color: var(--cream); font-weight: 600; }
+.product-byline .byline-sep { color: var(--gold); opacity: .7; }
 .product-rating {
   display: flex;
   align-items: center;

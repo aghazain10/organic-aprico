@@ -23,6 +23,22 @@ export interface ShippingDuration {
   unitCode?: string
 }
 
+/**
+ * One shipping zone. Pass an array to ProductSchemaOptions.shippingDetails
+ * when the rate or transit time differs by destination (e.g. domestic vs
+ * international), so the markup matches the visible delivery text.
+ */
+export interface ShippingDetails {
+  /** Shipping cost in PKR. Omit when the rate varies by order or destination. */
+  shippingRate?: number
+  handlingTime?: ShippingDuration
+  transitTime?: ShippingDuration
+  /** ISO 3166-1 alpha-2 codes we ship to. */
+  shippingCountries?: string[]
+  /** Single destination, used when only one country is served. */
+  shippingDestination?: { '@type': 'PostalAddress', addressCountry: string }
+}
+
 export interface ProductSchemaOptions {
   /** Absolute or root-relative canonical URL of the product page. */
   url: string
@@ -44,17 +60,8 @@ export interface ProductSchemaOptions {
    * Pakistan plus the export markets we actually ship to.
    */
   returnCountries?: string[]
-  /** Shipping details for the offer. Omit values that are not verified. */
-  shippingDetails?: {
-    /** Shipping cost in PKR. Omit when the rate varies by order. */
-    shippingRate?: number
-    handlingTime?: ShippingDuration
-    transitTime?: ShippingDuration
-    /** ISO 3166-1 alpha-2 codes we ship to. */
-    shippingCountries?: string[]
-    /** Single destination, used when only one country is served. */
-    shippingDestination?: { '@type': 'PostalAddress', addressCountry: string }
-  }
+  /** One entry per shipping zone. Omit values that are not verified. */
+  shippingDetails?: ShippingDetails | ShippingDetails[]
   /** @id of the seller Organization node, e.g. 'https://organicaprico.com/#organization'. */
   sellerId?: string
 }
@@ -104,7 +111,6 @@ export function buildProductJsonLd(product: Product, options: ProductSchemaOptio
               returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
               merchantReturnDays: options.returnWindowDays,
               returnMethod: 'https://schema.org/ReturnByMail',
-              returnFees: 'https://schema.org/ReturnShippingFees',
             },
           }
         : {}),
@@ -112,36 +118,40 @@ export function buildProductJsonLd(product: Product, options: ProductSchemaOptio
   }
 
   if (options.shippingDetails) {
-    const { shippingDetails } = options
-    const destinations = shippingDetails.shippingCountries?.length
-      ? shippingDetails.shippingCountries.map((country) => ({
-          '@type': 'PostalAddress',
-          addressCountry: country,
-        }))
-      : shippingDetails.shippingDestination
-      ? [shippingDetails.shippingDestination]
-      : []
-    offers.shippingDetails = {
-      '@type': 'OfferShippingDetails',
-      ...(typeof shippingDetails.shippingRate === 'number'
-        ? {
-            shippingRate: {
-              '@type': 'MonetaryAmount',
-              value: shippingDetails.shippingRate,
-              currency: 'PKR',
-            },
-          }
-        : {}),
-      ...(destinations.length
-        ? { shippingDestination: destinations.length === 1 ? destinations[0] : destinations }
-        : {}),
-      ...(shippingDetails.handlingTime
-        ? { handlingTime: quantitativeValue(shippingDetails.handlingTime) }
-        : {}),
-      ...(shippingDetails.transitTime
-        ? { transitTime: quantitativeValue(shippingDetails.transitTime) }
-        : {}),
-    }
+    const zones = Array.isArray(options.shippingDetails)
+      ? options.shippingDetails
+      : [options.shippingDetails]
+    offers.shippingDetails = zones.map((zone) => {
+      const destinations = zone.shippingCountries?.length
+        ? zone.shippingCountries.map((country) => ({
+            '@type': 'PostalAddress',
+            addressCountry: country,
+          }))
+        : zone.shippingDestination
+        ? [zone.shippingDestination]
+        : []
+      return {
+        '@type': 'OfferShippingDetails',
+        ...(typeof zone.shippingRate === 'number'
+          ? {
+              shippingRate: {
+                '@type': 'MonetaryAmount',
+                value: zone.shippingRate,
+                currency: 'PKR',
+              },
+            }
+          : {}),
+        ...(destinations.length
+          ? { shippingDestination: destinations.length === 1 ? destinations[0] : destinations }
+          : {}),
+        ...(zone.handlingTime
+          ? { handlingTime: quantitativeValue(zone.handlingTime) }
+          : {}),
+        ...(zone.transitTime
+          ? { transitTime: quantitativeValue(zone.transitTime) }
+          : {}),
+      }
+    })
   }
 
   return {
@@ -161,7 +171,6 @@ export function buildProductJsonLd(product: Product, options: ProductSchemaOptio
           })),
         }
       : {}),
-    itemCondition: 'https://schema.org/NewCondition',
     offers,
   }
 }
