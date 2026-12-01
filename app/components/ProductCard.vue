@@ -56,10 +56,12 @@
           role="radio"
           :aria-checked="selectedSize === size.id"
           :tabindex="selectedSize === size.id ? 0 : -1"
+          :class="['size', { 'size--special': size.id === specialSizeId }]"
           @click="selectedSize = size.id"
           @keydown="onKeydown($event, size.id)"
         >
-          {{ size.label }}
+          <span class="size-label">{{ size.label }}</span>
+          <span v-if="size.id === specialSizeId" class="size-save">{{ savingsLabel(size) }}</span>
         </button>
       </div>
       <div class="buy-row">
@@ -91,11 +93,17 @@
 </template>
 
 <script setup lang="ts">
-import { type Product, formatPrice } from '~/data/products'
+import { type Product, formatPrice, savingsLabel } from '~/data/products'
 import { trackSelectItem } from '~/utils/analytics'
 
 const props = defineProps<{ product: Product; detailUrl?: string }>()
 const emit = defineEmits<{ add: [product: string, size: string, qty: number] }>()
+
+// The 30 g resin jar is the one we actively promote: it carries the special
+// price, so it gets a "Save X%" badge in the size selector.
+const specialSizeId = computed(() =>
+  props.product.key === 'resin' ? '30g' : null
+)
 
 const selectedSize = ref(props.product.defaultSize)
 const qty = ref(1)

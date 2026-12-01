@@ -52,3 +52,15 @@ export const PRODUCTS: Product[] = [
 export function formatPrice(n: number): string {
   return `Rs ${n.toLocaleString('en-PK')}`
 }
+
+/** Rounded discount percentage for a variant, or null when it has no compare-at price. */
+export function discountPercent(variant: ProductVariant): number | null {
+  if (!variant.was || variant.was <= variant.price) return null
+  return Math.round(((variant.was - variant.price) / variant.was) * 100)
+}
+
+/** e.g. "Save 11%", or an empty string when the variant is not discounted. */
+export function savingsLabel(variant: ProductVariant): string {
+  const percent = discountPercent(variant)
+  return percent ? `Save ${percent}%` : ''
+}

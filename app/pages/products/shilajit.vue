@@ -82,7 +82,8 @@
                     :class="{ active: selectedSize === size.id }"
                     @click="selectedSize = size.id"
                   >
-                    {{ size.label }} &middot; {{ formatPrice(size.price) }}
+                    <span>{{ size.label }} &middot; {{ formatPrice(size.price) }}</span>
+                    <span v-if="size.id === specialSizeId" class="variant-save">{{ savingsLabel(size) }}</span>
                   </button>
                 </div>
               </div>
@@ -456,7 +457,7 @@
 </template>
 
 <script setup lang="ts">
-import { PRODUCTS, formatPrice } from '~/data/products'
+import { PRODUCTS, formatPrice, savingsLabel } from '~/data/products'
 import { buildProductJsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from '~/utils/seo'
 import { trackViewItem } from '~/utils/analytics'
 
@@ -464,6 +465,8 @@ const { count: cartCount, add: addToCart, openDrawer: openCart } = useCart()
 const toast = useToast()
 
 const product = PRODUCTS.find(p => p.key === 'resin')!
+// The 30 g jar carries the special price, so it gets the discount badge.
+const specialSizeId = '30g'
 // H1 leads with "Shilajit Resin" — the category this money page must own — while
 // keeping the price head term. The <title> in useSeoMeta mirrors the intent but
 // stays under 60 chars so it isn't truncated in the SERP.

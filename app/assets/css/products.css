@@ -183,6 +183,9 @@ a.google-badge span { transition: color .2s var(--ease); }
   gap: .5rem;
 }
 .variant-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
   padding: .6rem 1.2rem;
   border: 1px solid var(--line);
   border-radius: 2px;
@@ -199,6 +202,21 @@ a.google-badge span { transition: color .2s var(--ease); }
   border-color: var(--gold);
   color: #120d04;
   font-weight: 500;
+}
+.variant-save {
+  padding: .16rem .5rem .17rem;
+  border-radius: 999px;
+  font-size: .58rem; font-weight: 700; letter-spacing: .05em; line-height: 1;
+  text-transform: uppercase; white-space: nowrap;
+  color: #120d04;
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  box-shadow: inset 0 0 0 1px rgba(18, 13, 4, .2), 0 1px 3px rgba(0, 0, 0, .25);
+  transition: color .2s var(--ease);
+}
+.variant-btn.active .variant-save {
+  color: var(--gold-bright);
+  background: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(233, 205, 132, .38);
 }
 
 /* Add to cart area */
