@@ -169,32 +169,28 @@ img, svg { display: block; max-width: 100%; }
 
 .hero-visual { position: relative; display: grid; place-items: center; min-height: 420px; }
 .hero-visual .sun { max-width: 90vw; }
-/* Hero entrance: pure CSS animations, started by the stylesheet itself.
-   (These used to be transitions unlocked by a body.ready class added from JS,
-   which kept the LCP element invisible until hydration finished.) */
-@keyframes heroSunIn {
-  from { transform: scale(.6); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-@keyframes heroJarIn {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes heroRiseIn {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
-}
 
+/* The hero is the LCP region. It is painted immediately with no opacity
+   animation, so LCP and Speed Index are not held back by an entrance effect. */
 .sun {
   position: absolute; width: 130%; aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle, rgba(233,205,132,.42) 0%, rgba(201,162,74,.16) 32%, rgba(201,162,74,0) 68%);
-  animation: heroSunIn 1.6s var(--ease) both;
 }
-.jar-hero { width: min(360px, 78%); position: relative; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)); animation: heroJarIn 1s var(--ease) .2s both; }
-.hero-copy > * { animation: heroRiseIn .9s var(--ease) both; }
-.hero-copy > *:nth-child(2) { animation-delay: .08s; }
-.hero-copy > *:nth-child(3) { animation-delay: .16s; }
-.hero-copy > *:nth-child(4) { animation-delay: .24s; }
+/* A plain radial gradient stands in for the old drop-shadow filter: it gives
+   the jar the same grounded look without an expensive alpha blur on the LCP
+   image (which delayed its paint). */
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  width: min(330px, 72%);
+  height: 72px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.62) 0%, rgba(0,0,0,.28) 45%, rgba(0,0,0,0) 72%);
+  pointer-events: none;
+}
+.jar-hero { width: min(360px, 78%); height: auto; position: relative; z-index: 1; }
 
 .spec-row {
   margin: clamp(48px, 7vw, 96px) 0 0;

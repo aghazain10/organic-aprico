@@ -4,13 +4,17 @@ export default defineNuxtConfig({
 
   future: { compatibilityVersion: 4 },
 
+  // Inline the global stylesheet in the server-rendered HTML. It removes the
+  // last render-blocking request from the critical path (the entry CSS link).
+  features: { inlineStyles: true },
+
   modules: [
     '@pinia/nuxt',
     'pinia-plugin-persistedstate/nuxt',
     '@vueuse/nuxt',
   ],
 
-  css: ['~/assets/css/main.css', '~/assets/css/products.css', '~/assets/css/admin.css'],
+  css: ['~/assets/css/main.css', '~/assets/css/products.css'],
 
   app: {
     head: {
@@ -36,11 +40,29 @@ export default defineNuxtConfig({
       ],
       script: [
         {
-          src: 'https://www.googletagmanager.com/gtm.js?id=GTM-TN23RTLK',
-          async: true,
-        },
-        {
-          innerHTML: "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());",
+          // Set up the dataLayer immediately (analytics helpers push events into
+          // it and GTM replays queued events when it loads). The large GTM bundle
+          // is fetched on the first interaction, with a delayed fallback so
+          // passive readers are still tracked. Keeping ~200 KiB of third-party
+          // JS out of the load window protects FCP, LCP, SI and TBT.
+          innerHTML: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());
+(function () {
+  var loaded = false;
+  function loadGTM() {
+    if (loaded) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TN23RTLK';
+    document.head.appendChild(s);
+  }
+  ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (type) {
+    window.addEventListener(type, loadGTM, { once: true, passive: true });
+  });
+  window.addEventListener('load', function () {
+    setTimeout(loadGTM, 4000);
+  }, { once: true });
+})();`,
         },
         {
           type: 'application/ld+json',

@@ -12,7 +12,18 @@
       </div>
       <div class="hero-visual" aria-hidden="true">
         <div class="sun" />
-        <img class="jar-hero" src="/images/products/shilajit-resin-gift-set-jar-scoop.png" alt="Organic Aprico Shilajit Resin gift set with jar and scoop in presentation box" loading="eager" />
+        <img
+          class="jar-hero"
+          src="/images/products/shilajit-resin-gift-set-jar-scoop-400.webp"
+          srcset="/images/products/shilajit-resin-gift-set-jar-scoop-250.webp 250w, /images/products/shilajit-resin-gift-set-jar-scoop-400.webp 400w, /images/products/shilajit-resin-gift-set-jar-scoop-500.webp 500w"
+          sizes="(max-width: 480px) 54vw, (max-width: 900px) 60vw, 360px"
+          width="500"
+          height="500"
+          alt="Organic Aprico Shilajit Resin gift set with jar and scoop in presentation box"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
         <!--
         <svg class="jar-hero" viewBox="0 0 300 400">
           <ellipse cx="150" cy="384" rx="120" ry="10" fill="#000" opacity=".6"/>

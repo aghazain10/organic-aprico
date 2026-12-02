@@ -38,6 +38,22 @@ function onAddToCart(product: string, size: string, qty: number) {
   toast.show(`Added ${qty} x ${name} ${label} to cart`)
 }
 
+// The hero product shot is the LCP element. Preload it only on the homepage so
+// other routes never pay for an image they do not render.
+useHead({
+  link: [
+    {
+      rel: 'preload',
+      as: 'image',
+      type: 'image/webp',
+      href: '/images/products/shilajit-resin-gift-set-jar-scoop-400.webp',
+      imagesrcset: '/images/products/shilajit-resin-gift-set-jar-scoop-250.webp 250w, /images/products/shilajit-resin-gift-set-jar-scoop-400.webp 400w, /images/products/shilajit-resin-gift-set-jar-scoop-500.webp 500w',
+      imagesizes: '(max-width: 480px) 54vw, (max-width: 900px) 60vw, 360px',
+      fetchpriority: 'high',
+    },
+  ],
+})
+
 useSeoMeta({
   title: 'Organic Aprico | Pure Himalayan Shilajit from Skardu',
   description: 'Pure Himalayan shilajit from above 17,000 ft in Skardu. 73.4% fulvic acid, 8-stage purification, PCSIR and Eurofins lab tested. Resin, drops and wholesale.',

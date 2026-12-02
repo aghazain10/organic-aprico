@@ -68,6 +68,8 @@
 </template>
 
 <script setup lang="ts">
+import '~/assets/css/admin.css'
+
 const router = useRouter()
 const route = useRoute()
 
