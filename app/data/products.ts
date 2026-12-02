@@ -18,7 +18,7 @@ export const PRODUCTS: Product[] = [
     key: 'resin',
     name: 'Shilajit Resin',
     description: 'Gold-grade resin, sun-dried 40 days. 74.9% total humic extract (73.4% fulvic acid), lab verified.',
-    defaultSize: '30g',
+    defaultSize: '10g',
     sizes: [
       { id: '10g', label: '10 g', price: 1500, was: 1700 },
       { id: '20g', label: '20 g', price: 2900, was: 3100 },

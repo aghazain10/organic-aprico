@@ -50,8 +50,8 @@
                 <input id="name" v-model="form.name" type="text" required placeholder="John Doe">
               </div>
               <div class="field">
-                <label for="email">Email</label>
-                <input id="email" v-model="form.email" type="email" required placeholder="john@example.com">
+                <label for="email">Email <span class="optional">(optional)</span></label>
+                <input id="email" v-model="form.email" type="email" placeholder="john@example.com">
               </div>
               <div class="field">
                 <label for="phone">Phone number</label>
@@ -161,7 +161,7 @@ const form = reactive({
   phone: '',
   address: '',
   city: '',
-  country: '',
+  country: 'Pakistan',
   postalCode: '',
   paymentMethod: 'cod' as 'cod' | 'bank_transfer',
   notes: '',

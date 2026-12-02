@@ -106,7 +106,7 @@
             </div>
           </div>
           <ul class="admin-contact">
-            <li>
+            <li v-if="order.email">
               <a :href="`mailto:${order.email}`">
                 <AdminIcon name="mail" :size="17" />
                 <span>{{ order.email }}</span>

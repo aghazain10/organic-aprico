@@ -636,6 +636,12 @@ body.no-scroll { overflow: hidden; }
   font-size: .9rem;
   margin-bottom: .4rem;
 }
+.field label .optional {
+  color: var(--stone);
+  opacity: .65;
+  font-size: .82rem;
+  font-weight: 400;
+}
 .field input,
 .field select,
 .field textarea {

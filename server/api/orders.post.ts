@@ -3,7 +3,7 @@ import { shippingFor } from '#shared/utils/shipping'
 
 interface OrderBody {
   name: string
-  email: string
+  email?: string
   phone: string
   address: string
   city: string
@@ -17,7 +17,7 @@ interface OrderBody {
 export default defineEventHandler(async (event) => {
   const body = await readBody<OrderBody>(event)
 
-  if (!body.name || !body.email || !body.phone || !body.address || !body.city || !body.country) {
+  if (!body.name || !body.phone || !body.address || !body.city || !body.country) {
     throw createError({ statusCode: 400, statusMessage: 'Missing required fields' })
   }
 
@@ -40,7 +40,7 @@ export default defineEventHandler(async (event) => {
   const order = await prisma.order.create({
     data: {
       name: body.name,
-      email: body.email,
+      email: body.email || '',
       phone: body.phone,
       address: body.address,
       city: body.city,
