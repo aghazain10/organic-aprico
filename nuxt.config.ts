@@ -40,6 +40,12 @@ export default defineNuxtConfig({
       ],
       script: [
         {
+          src: '//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js',
+          type: 'text/javascript',
+          async: true,
+          body: false,
+        },
+        {
           // Set up the dataLayer immediately (analytics helpers push events into
           // it and GTM replays queued events when it loads). The large GTM bundle
           // is fetched on the first interaction, with a delayed fallback so

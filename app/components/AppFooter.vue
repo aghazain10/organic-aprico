@@ -72,6 +72,24 @@
       <span>&copy; {{ year }} Organic Aprico. All rights reserved.</span>
       <span>Cash on delivery across Pakistan, or pay by bank transfer.</span>
     </div>
+
+    <div class="wrap trustpilot-widget-section">
+      <div
+        class="trustpilot-widget"
+        data-locale="en-US"
+        data-template-id="56278e9afbbba0bcdc568bc"
+        data-businessunit-id="63e12dd5b8e27c2f2c887087"
+        data-style-height="52px"
+        data-style-width="100%"
+      >
+        <a
+          href="https://www.trustpilot.com/review/organicaprico.com"
+          target="_blank"
+          rel="noopener"
+          >Trustpilot</a
+        >
+      </div>
+    </div>
   </footer>
 </template>
 
