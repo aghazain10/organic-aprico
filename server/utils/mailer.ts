@@ -10,6 +10,7 @@ const TRUSTPILOT_AFS_BCC = 'organicaprico.com+7d5539c62e@invite.trustpilot.com'
 
 const REPLY_TO = 'info@organicaprico.com'
 const DEFAULT_FROM = 'Organic Aprico <orders@organicaprico.com>'
+const DEFAULT_ADMIN_TO = 'info@organicaprico.com'
 
 const PRODUCT_NAMES: Record<string, string> = {
   resin: 'Shilajit Resin',
@@ -21,6 +22,7 @@ export interface OrderEmailPayload {
   id: number
   name: string
   email: string
+  phone: string
   address: string
   city: string
   country: string
@@ -157,6 +159,98 @@ function buildText(order: OrderEmailPayload): string {
     .join('\n')
 }
 
+function buildAdminHtml(order: OrderEmailPayload): string {
+  const shippingAddress = [
+    order.address,
+    order.city,
+    order.country,
+    order.postalCode || '',
+  ]
+    .filter(Boolean)
+    .map((line) => escapeHtml(String(line)))
+    .join('<br>')
+
+  const waDigits = order.phone.replace(/\D/g, '')
+
+  return `<!doctype html>
+<html>
+  <body style="margin:0;padding:0;background:#f6f4ee;font-family:Arial,Helvetica,sans-serif;color:#243024;">
+    <div style="max-width:600px;margin:0 auto;padding:24px;">
+      <div style="background:#1f3a2e;border-radius:12px 12px 0 0;padding:20px 24px;color:#fff;">
+        <div style="font-size:18px;font-weight:bold;">🛒 New order #${order.id}</div>
+        <div style="font-size:13px;opacity:.85;margin-top:4px;">${formatPrice(order.total)} · ${escapeHtml(paymentLabel(order.paymentMethod))}</div>
+      </div>
+      <div style="background:#fff;padding:24px;border-radius:0 0 12px 12px;">
+        <table style="width:100%;border-collapse:collapse;font-size:14px;">
+          <tbody>
+            <tr><td style="padding:6px 0;color:#777;width:120px;">Customer</td><td style="padding:6px 0;"><strong>${escapeHtml(order.name)}</strong></td></tr>
+            <tr><td style="padding:6px 0;color:#777;">Phone</td><td style="padding:6px 0;">${waDigits ? `<a href="https://wa.me/${waDigits}" style="color:#1f3a2e;">${escapeHtml(order.phone)}</a>` : escapeHtml(order.phone)}</td></tr>
+            <tr><td style="padding:6px 0;color:#777;">Email</td><td style="padding:6px 0;">${order.email ? escapeHtml(order.email) : '<span style="color:#999;">not provided</span>'}</td></tr>
+            <tr><td style="padding:6px 0;color:#777;">Payment</td><td style="padding:6px 0;">${escapeHtml(paymentLabel(order.paymentMethod))}</td></tr>
+          </tbody>
+        </table>
+
+        <table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:16px;">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding-bottom:8px;border-bottom:2px solid #1f3a2e;">Item</th>
+              <th style="text-align:center;padding-bottom:8px;border-bottom:2px solid #1f3a2e;">Qty</th>
+              <th style="text-align:right;padding-bottom:8px;border-bottom:2px solid #1f3a2e;">Total</th>
+            </tr>
+          </thead>
+          <tbody>${buildItemRows(order.items)}</tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2" style="padding:12px 0 0;text-align:right;font-weight:bold;">Order total</td>
+              <td style="padding:12px 0 0;text-align:right;font-weight:bold;">${formatPrice(order.total)}</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid #eee;font-size:14px;line-height:1.6;color:#444;">
+          <p style="margin:0 0 6px;"><strong>Deliver to:</strong><br>${shippingAddress}</p>
+          ${order.notes ? `<p style="margin:0;"><strong>Notes:</strong> ${escapeHtml(order.notes)}</p>` : ''}
+        </div>
+
+        <p style="margin:22px 0 0;">
+          <a href="https://organicaprico.com/admin/orders/${order.id}" style="display:inline-block;background:#1f3a2e;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-size:14px;">Open in admin panel</a>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>`
+}
+
+function buildAdminText(order: OrderEmailPayload): string {
+  const lines = order.items.map(
+    (item) =>
+      `- ${productName(item.product)} ${item.size} x ${item.qty} = ${formatPrice(item.price * item.qty)}`,
+  )
+  return [
+    `NEW ORDER #${order.id}`,
+    '',
+    `Customer: ${order.name}`,
+    `Phone: ${order.phone}`,
+    `Email: ${order.email || 'not provided'}`,
+    `Payment: ${paymentLabel(order.paymentMethod)}`,
+    '',
+    ...lines,
+    '',
+    `Order total: ${formatPrice(order.total)}`,
+    '',
+    'Deliver to:',
+    order.address,
+    order.city,
+    order.country,
+    order.postalCode || '',
+    ...(order.notes ? ['', `Notes: ${order.notes}`] : []),
+    '',
+    `Admin: https://organicaprico.com/admin/orders/${order.id}`,
+  ]
+    .filter((line) => line !== '')
+    .join('\n')
+}
+
 /**
  * Sends the order-confirmation email to the customer and BCCs Trustpilot so an
  * automatic verified-order review invitation is triggered. Never throws: a
@@ -192,5 +286,39 @@ export async function sendOrderConfirmation(order: OrderEmailPayload): Promise<v
     }
   } catch (err) {
     console.error('[mailer] Failed to send order confirmation:', err)
+  }
+}
+
+/**
+ * Notifies the shop owner/admin inbox about a new order. Deliberately does NOT
+ * BCC Trustpilot (only the customer's confirmation should trigger a review
+ * invite). Never throws: a mail failure must not affect the order.
+ */
+export async function sendAdminOrderNotification(order: OrderEmailPayload): Promise<void> {
+  const apiKey = process.env.RESEND_API_KEY
+
+  if (!apiKey) {
+    console.warn('[mailer] RESEND_API_KEY not set — skipping admin order notification')
+    return
+  }
+
+  const adminTo = process.env.ADMIN_ORDER_EMAIL || DEFAULT_ADMIN_TO
+
+  try {
+    const resend = new Resend(apiKey)
+    const { error } = await resend.emails.send({
+      from: process.env.MAIL_FROM || DEFAULT_FROM,
+      to: adminTo,
+      replyTo: order.email?.trim() || REPLY_TO,
+      subject: `New order #${order.id} — ${order.name} — ${formatPrice(order.total)}`,
+      html: buildAdminHtml(order),
+      text: buildAdminText(order),
+    })
+
+    if (error) {
+      console.error('[mailer] Resend returned an error (admin notification):', error)
+    }
+  } catch (err) {
+    console.error('[mailer] Failed to send admin order notification:', err)
   }
 }

@@ -1,6 +1,6 @@
 import { prisma } from '../utils/prisma'
 import { shippingFor } from '#shared/utils/shipping'
-import { sendOrderConfirmation } from '../utils/mailer'
+import { sendOrderConfirmation, sendAdminOrderNotification } from '../utils/mailer'
 
 interface OrderBody {
   name: string
@@ -54,13 +54,14 @@ export default defineEventHandler(async (event) => {
     },
   })
 
-  // Send the confirmation email (BCCs Trustpilot AFS for a verified review
-  // invitation). Failures are swallowed inside the mailer and never block the
-  // order response.
-  await sendOrderConfirmation({
+  // Send the customer confirmation (BCCs Trustpilot AFS for a verified review
+  // invitation) and an admin notification to info@organicaprico.com. Failures
+  // are swallowed inside the mailer and never block the order response.
+  const emailPayload = {
     id: order.id,
     name: order.name,
     email: order.email,
+    phone: order.phone,
     address: order.address,
     city: order.city,
     country: order.country,
@@ -69,7 +70,11 @@ export default defineEventHandler(async (event) => {
     notes: order.notes,
     items: body.items,
     total,
-  })
+  }
+  await Promise.all([
+    sendOrderConfirmation(emailPayload),
+    sendAdminOrderNotification(emailPayload),
+  ])
 
   return { success: true, orderId: order.id }
 })
