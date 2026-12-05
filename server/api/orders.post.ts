@@ -1,5 +1,6 @@
 import { prisma } from '../utils/prisma'
 import { shippingFor } from '#shared/utils/shipping'
+import { sendOrderConfirmation } from '../utils/mailer'
 
 interface OrderBody {
   name: string
@@ -51,6 +52,23 @@ export default defineEventHandler(async (event) => {
       items: body.items,
       total,
     },
+  })
+
+  // Send the confirmation email (BCCs Trustpilot AFS for a verified review
+  // invitation). Failures are swallowed inside the mailer and never block the
+  // order response.
+  await sendOrderConfirmation({
+    id: order.id,
+    name: order.name,
+    email: order.email,
+    address: order.address,
+    city: order.city,
+    country: order.country,
+    postalCode: order.postalCode,
+    paymentMethod: order.paymentMethod,
+    notes: order.notes,
+    items: body.items,
+    total,
   })
 
   return { success: true, orderId: order.id }
