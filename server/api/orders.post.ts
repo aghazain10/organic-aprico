@@ -36,7 +36,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const subtotal = body.items.reduce((sum, item) => sum + item.price * item.qty, 0)
-  const total = subtotal + shippingFor(body.country)
+  const total = subtotal + shippingFor(body.country, body.city)
 
   const order = await prisma.order.create({
     data: {

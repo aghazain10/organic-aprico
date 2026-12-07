@@ -23,8 +23,10 @@
 
         <div v-else class="cod-note">
           <h2>Cash on delivery</h2>
-          <p>Pay when your order arrives. Please keep the exact amount ready.</p>
-          <p class="muted small">Delivery in 3 to 5 working days. You will receive tracking info via email and WhatsApp.</p>
+          <p v-if="isLahoreDelivery">Your same-day Lahore order is confirmed. Open the parcel, check the jar and lab report, then pay the rider.</p>
+          <p v-else>Pay when your order arrives. Please keep the exact amount ready.</p>
+          <p v-if="isLahoreDelivery" class="muted small">We will call you on WhatsApp to confirm the delivery window.</p>
+          <p v-else class="muted small">Delivery in {{ deliveryEstimate }}. You will receive tracking info via email and WhatsApp.</p>
         </div>
 
         <NuxtLink to="/" class="btn btn-ghost btn-block" style="margin-top: 1rem">
@@ -86,7 +88,8 @@
                   <input v-model="form.paymentMethod" type="radio" name="payment" value="cod">
                   <span class="payment-label">
                     <strong>Cash on delivery</strong>
-                    <span>Pay when your order arrives (Pakistan only)</span>
+                    <span v-if="isLahoreDelivery">Same-day in Lahore &mdash; open the parcel, inspect it, then pay</span>
+                    <span v-else>Pay when your order arrives (Pakistan only)</span>
                   </span>
                 </label>
                 <label class="payment-option" :class="{ active: form.paymentMethod === 'bank_transfer' }">
@@ -98,6 +101,9 @@
                 </label>
               </div>
               <p v-if="!isPakistanCountry" class="muted small">Cash on delivery is available in Pakistan only. International orders are pre-paid by bank transfer.</p>
+              <p v-if="isLahoreDelivery" class="lahore-checkout-note">
+                <strong>Same-day delivery in Lahore.</strong> We confirm your delivery window on WhatsApp. Open the parcel, check the jar, batch code and lab report, then pay the rider.
+              </p>
 
               <div class="field">
                 <label for="notes">Order notes (optional)</label>
@@ -121,7 +127,7 @@
                 <strong>{{ formatPrice(total) }}</strong>
               </div>
               <div class="summary-row summary-shipping">
-                <span>Shipping{{ shipping ? ' (Pakistan)' : '' }}</span>
+                <span>{{ isLahoreDelivery ? 'Same-day delivery (Lahore)' : shipping ? 'Shipping (Pakistan)' : 'Shipping' }}</span>
                 <strong>{{ formatPrice(shipping) }}</strong>
               </div>
               <div class="summary-row summary-delivery">
@@ -132,7 +138,9 @@
                 <span>Total</span>
                 <strong>{{ formatPrice(grandTotal) }}</strong>
               </div>
-              <p class="muted small">Shipping for orders outside Pakistan is confirmed after order. 3-day return window applies.</p>
+              <p v-if="isLahoreDelivery" class="muted small"><strong>Lahore same-day:</strong> we confirm your slot on WhatsApp. Open the parcel, inspect the jar and lab report, then pay the rider. 3-day return window applies.</p>
+              <p v-else-if="shipping" class="muted small">{{ deliveryEstimate }} via Postex. 3-day return window applies.</p>
+              <p v-else class="muted small">Shipping for orders outside Pakistan is confirmed after order. 3-day return window applies.</p>
               <button
                 type="submit"
                 class="btn btn-gold btn-block"
@@ -150,7 +158,7 @@
 </template>
 
 <script setup lang="ts">
-import { deliveryEstimateFor, shippingFor, isPakistan } from '#shared/utils/shipping'
+import { deliveryEstimateFor, shippingFor, isPakistan, isLahoreCity } from '#shared/utils/shipping'
 import { trackBeginCheckout, trackPurchase } from '~/utils/analytics'
 
 const { items, total, clear, getItemName, getVariantLabel, getVariantPrice, formatPrice } = useCart()
@@ -178,8 +186,9 @@ const orderPlaced = ref(false)
 const orderId = ref<number | null>(null)
 
 const isPakistanCountry = computed(() => isPakistan(form.country))
-const shipping = computed(() => shippingFor(form.country))
-const deliveryEstimate = computed(() => deliveryEstimateFor(form.country))
+const isLahoreDelivery = computed(() => isPakistanCountry.value && isLahoreCity(form.city))
+const shipping = computed(() => shippingFor(form.country, form.city))
+const deliveryEstimate = computed(() => deliveryEstimateFor(form.country, form.city))
 const grandTotal = computed(() => total.value + shipping.value)
 watch(isPakistanCountry, (pk) => { if (!pk) form.paymentMethod = 'bank_transfer' })
 

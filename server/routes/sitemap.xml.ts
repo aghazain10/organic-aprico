@@ -15,6 +15,7 @@ const STATIC_LASTMOD: Record<string, string> = {
   '/products/pure-himalayan-shilajit-resin-wholesale': '2026-11-26',
   '/contact': '2026-11-26',
   '/locations/lahore': '2026-11-26',
+  '/shilajit-lahore': '2026-12-07',
 }
 
 // static info/policy pages all come from app/data/pages.ts
@@ -31,6 +32,7 @@ const STATIC_PATHS = [
   '/products/pure-himalayan-shilajit-resin-wholesale',
   '/contact',
   '/locations/lahore',
+  '/shilajit-lahore',
 ]
 
 interface SitemapEntry {

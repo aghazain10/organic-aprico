@@ -40,9 +40,9 @@
             </div>
             <div class="product-info">
               <h1>{{ productTitle }}</h1>
-              <a class="product-rating google-badge" href="https://maps.app.goo.gl/PPcqPsNFQVmvtFU27" target="_blank" rel="noopener" aria-label="Organic Aprico on Google: 4.8 out of 5 from 40 Google reviews">
+              <a class="product-rating google-badge" href="https://maps.app.goo.gl/PPcqPsNFQVmvtFU27" target="_blank" rel="noopener" aria-label="Organic Aprico on Google: 4.8 out of 5 from 52 Google reviews">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <span><strong>4.8/5</strong> from 40 Google reviews</span>
+                <span><strong>4.8/5</strong> from 52 Google reviews</span>
               </a>
               <div class="product-price-block">
                 <span class="product-price-now">{{ formatPrice(currentVariant.price) }}</span>
@@ -420,13 +420,13 @@
                 <div class="avg-stars">
                   <svg v-for="n in 5" :key="n" class="star filled" width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                 </div>
-                <span class="avg-count">From 40 Google reviews</span>
+                <span class="avg-count">From 52 Google reviews</span>
               </div>
             </div>
           </div>
           <p class="reviews-note">
             We do not publish customer reviews on this site. Our rating comes straight from our Google Business Profile:
-            <a href="https://maps.app.goo.gl/PPcqPsNFQVmvtFU27" target="_blank" rel="noopener" class="add-review-link">View our 4.8/5 rating from 40 Google reviews</a>
+            <a href="https://maps.app.goo.gl/PPcqPsNFQVmvtFU27" target="_blank" rel="noopener" class="add-review-link">View our 4.8/5 rating from 52 Google reviews</a>
           </p>
         </div>
       </section>

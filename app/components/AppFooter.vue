@@ -34,6 +34,7 @@
           <strong>Organic Aprico</strong><br>
           Lahore Organic Village, D.H.A. Main Blvd, near Adil Hospital, DHA Phase 1, Lahore<br>
           <NuxtLink to="/locations/lahore">Shop open 11 AM&ndash;12 AM &rarr;</NuxtLink>
+          <NuxtLink to="/shilajit-lahore">Lahore same-day delivery &rarr;</NuxtLink>
         </address>
         <address>
           <strong>Lasu House of Production</strong><br>Raw material collection, Skardu, Gilgit-Baltistan

@@ -47,9 +47,9 @@
                   <span>Last updated <time :datetime="LAST_UPDATED_ISO">{{ LAST_UPDATED_LABEL }}</time></span>
                 </p>
               </div>
-              <a class="product-rating google-badge" href="https://maps.app.goo.gl/PPcqPsNFQVmvtFU27" target="_blank" rel="noopener" aria-label="Organic Aprico on Google: 4.8 out of 5 from 40 Google reviews">
+              <a class="product-rating google-badge" href="https://maps.app.goo.gl/PPcqPsNFQVmvtFU27" target="_blank" rel="noopener" aria-label="Organic Aprico on Google: 4.8 out of 5 from 52 Google reviews">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <span><strong>4.8/5</strong> from 40 Google reviews</span>
+                <span><strong>4.8/5</strong> from 52 Google reviews</span>
               </a>
               <div class="product-price-block">
                 <span class="product-price-now">{{ formatPrice(currentVariant.price) }}</span>
@@ -66,7 +66,7 @@
                 <li><strong>PCSIR heavy metals: within safe limits</strong></li>
                 <li><strong>In stock</strong> &mdash; dispatched within 24 hours</li>
                 <li><strong>Cash on delivery</strong> in Pakistan</li>
-                <li><strong>Delivery</strong> 3&ndash;5 working days in Pakistan (Rs 250 flat), 10&ndash;14 days worldwide</li>
+                <li><strong>Delivery</strong> same day in Lahore (Rs 250), 3&ndash;5 working days elsewhere in Pakistan (Rs 250 flat), 10&ndash;14 days worldwide</li>
               </ul>
               <NuxtLink to="/certifications" class="product-lab-cta">
                 View lab report for batch OA-26-0408 &rarr;
@@ -123,9 +123,10 @@
       <section class="buy-section">
         <div class="wrap">
           <h2>Buy Shilajit Online in Pakistan (COD &amp; Delivery)</h2>
-          <p>Ordering takes a couple of minutes. Pick your size above, choose <strong>cash on delivery</strong> or pay in advance by bank transfer, and we dispatch from the Organic Aprico Outlet, Lahore within 24 hours. Delivery inside Pakistan runs 3 to 5 working days by Postex; international orders ship in 10 to 14 days with customs papers and the batch lab report included.</p>
+          <p>Ordering takes a couple of minutes. Pick your size above, choose <strong>cash on delivery</strong> or pay in advance by bank transfer, and we dispatch from the Organic Aprico Outlet, Lahore within 24 hours. Lahore orders inside our same-day areas arrive by our own rider the same day &mdash; open the parcel, check the jar and lab report, then pay. Elsewhere in Pakistan, delivery runs 3 to 5 working days by Postex; international orders ship in 10 to 14 days with customs papers and the batch lab report included.</p>
           <ul class="buy-list">
             <li><strong>Cash on delivery</strong> available in all major cities of Pakistan.</li>
+            <li><strong>Same-day in Lahore</strong> &mdash; DHA Phases 1&ndash;6, Cantt, Gulberg, Model Town, Johar Town and Bahria Town. Open the parcel, check it, then pay. See <NuxtLink to="/shilajit-lahore">Lahore same-day delivery</NuxtLink>.</li>
             <li><strong>Dispatch in 24 hours</strong> &mdash; every parcel carries a batch number, scan bar and matching lab report reference.</li>
             <li><strong>Pick up in Lahore</strong> if you prefer &mdash; our outlet is in Lahore Organic Village, D.H.A. Main Blvd. See <NuxtLink to="/locations/lahore">our Lahore shop</NuxtLink>.</li>
             <li><strong>3-day returns</strong> &mdash; if the jar does not match the quality you ordered, contact us within 3 days of delivery. Full terms in our <NuxtLink to="/policies/refund-policy">refund policy</NuxtLink>.</li>
@@ -377,13 +378,13 @@
                 <div class="avg-stars">
                   <svg v-for="n in 5" :key="n" class="star filled" width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                 </div>
-                <span class="avg-count">From 40 Google reviews</span>
+                <span class="avg-count">From 52 Google reviews</span>
               </div>
             </div>
           </div>
           <p class="reviews-note">
             We do not publish customer reviews on this site. Our rating comes straight from our Google Business Profile:
-            <a href="https://maps.app.goo.gl/PPcqPsNFQVmvtFU27" target="_blank" rel="noopener" class="add-review-link">View our 4.8/5 rating from 40 Google reviews</a>
+            <a href="https://maps.app.goo.gl/PPcqPsNFQVmvtFU27" target="_blank" rel="noopener" class="add-review-link">View our 4.8/5 rating from 52 Google reviews</a>
           </p>
         </div>
       </section>
@@ -639,7 +640,7 @@ const faqs = [
   },
   {
     q: 'Do you offer cash on delivery in Pakistan?',
-    a: 'Yes. Cash on delivery is available in all major cities of Pakistan, with delivery in 3 to 5 working days by Postex. You can also pay in advance by bank transfer, or collect from our Lahore outlet if you prefer.',
+    a: 'Yes. Cash on delivery is available in all major cities of Pakistan. Orders in our Lahore same-day areas are delivered by our own rider the same day, and you can open the parcel and check the jar before paying. Elsewhere in Pakistan, delivery runs 3 to 5 working days by Postex. You can also pay in advance by bank transfer, or collect from our Lahore outlet.',
   },
   {
     q: 'What is the return policy?',

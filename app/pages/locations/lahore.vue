@@ -13,6 +13,7 @@
           <p class="lede">Our Lahore outlet and dispatch point: buy shilajit resin in person, inspect the batch and lab documentation before you pay, and collect your order the same day.</p>
           <div class="lahore-actions">
             <a href="https://maps.app.goo.gl/PPcqPsNFQVmvtFU27" class="btn btn-gold" target="_blank" rel="noopener">Get directions on Google Maps</a>
+            <NuxtLink to="/shilajit-lahore" class="btn btn-ghost">Order for same-day delivery</NuxtLink>
             <a href="https://wa.me/923311116915" class="btn btn-ghost" target="_blank" rel="noopener">WhatsApp before you visit</a>
           </div>
         </div>

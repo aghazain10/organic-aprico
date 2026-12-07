@@ -693,6 +693,17 @@ body.no-scroll { overflow: hidden; }
 .payment-label strong { color: var(--cream); font-size: 1rem; }
 .payment-label span { color: var(--stone); font-size: .9rem; }
 
+.lahore-checkout-note {
+  margin: -.4rem 0 1.5rem;
+  padding: .9rem 1rem;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(201,162,74,.08), rgba(201,162,74,0));
+  color: var(--stone);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+.lahore-checkout-note strong { color: var(--gold-bright); font-weight: 500; }
+
 .checkout-summary {
   position: sticky;
   top: 110px;
