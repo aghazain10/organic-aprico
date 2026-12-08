@@ -53,6 +53,8 @@
   max-height: 70vh;
 }
 .product-main-img img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -817,6 +819,7 @@ a.google-badge span { transition: color .2s var(--ease); }
   .product-hero-grid { grid-template-columns: 1fr; }
   .product-gallery { position: static; }
   .product-gallery-row { flex-direction: column-reverse; container-type: normal; }
+  .product-main-img { width: 100%; }
   .product-thumbs {
     flex-direction: row;
     max-height: none;

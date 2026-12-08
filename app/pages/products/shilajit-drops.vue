@@ -24,7 +24,7 @@
                     :class="{ active: activeImage === i }"
                     @click="activeImage = i"
                   >
-                    <img :src="img" :alt="galleryAlts[i] ?? productTitle" />
+                    <img :src="img" :alt="galleryAlts[i] ?? productTitle" loading="lazy" decoding="async" />
                   </button>
                 </div>
                 <div class="product-main-img">
@@ -375,21 +375,67 @@ if (import.meta.client) {
 }
 
 function prevImage() {
-  activeImage.value = (activeImage.value - 1 + galleryImages.length) % galleryImages.length
+  activeImage.value = (activeImage.value - 1 + galleryImages.value.length) % galleryImages.value.length
 }
 function nextImage() {
-  activeImage.value = (activeImage.value + 1) % galleryImages.length
+  activeImage.value = (activeImage.value + 1) % galleryImages.value.length
 }
 
-const galleryImages = [
-  '/images/products/shilajit-drops-hero.webp',
-  '/images/products/shilajit-drops-liquid.jpg',
-]
+// Per-variant galleries: the 30 ml and 60 ml bottles each have their own
+// product photos, so switching size swaps the whole gallery.
+const variantGalleries: Record<string, { images: string[]; alts: string[] }> = {
+  '30ml': {
+    images: [
+      '/images/products/shilajit-drops-30ml-bottle-and-box.webp',
+      '/images/products/shilajit-drops-30ml-bottle-front.webp',
+      '/images/products/shilajit-drops-30ml-ingredients-and-seals.webp',
+      '/images/products/shilajit-drops-30ml-supplement-facts.webp',
+      '/images/products/shilajit-drops-30ml-box-back-summary.webp',
+    ],
+    alts: [
+      'Organic Aprico Himalayan Shilajit Drops 30 ml bottle beside the green gift box',
+      'Organic Aprico Shilajit Drops 30 ml dropper bottle front label',
+      'Shilajit Drops 30 ml bottle back showing ingredients, QR code and quality seals',
+      'Shilajit Drops 30 ml supplement facts label with 700 mg serving size',
+      'Shilajit Drops 30 ml box back with purification and 85+ mineral benefits',
+    ],
+  },
+  '60ml': {
+    images: [
+      '/images/products/shilajit-drops-60ml-bottle-and-box.webp',
+      '/images/products/shilajit-drops-60ml-box-front.webp',
+      '/images/products/shilajit-drops-60ml-bottle-and-supplement-facts-box.webp',
+      '/images/products/shilajit-drops-60ml-gift-box-open.webp',
+      '/images/products/shilajit-drops-60ml-box-supplement-facts.webp',
+      '/images/products/shilajit-drops-60ml-box-side-certifications.webp',
+      '/images/products/shilajit-drops-60ml-box-back-summary.webp',
+      '/images/products/shilajit-drops-60ml-box-side-icons.webp',
+      '/images/products/shilajit-drops-60ml-bottle-front.webp',
+      '/images/products/shilajit-drops-60ml-bottle-supplement-facts.webp',
+      '/images/products/shilajit-drops-60ml-bottle-ingredients.webp',
+    ],
+    alts: [
+      'Organic Aprico Himalayan Shilajit Drops 60 ml bottle beside the green gift box',
+      'Organic Aprico Shilajit Drops 60 ml box front with gold dropper',
+      'Shilajit Drops 60 ml bottle with the box supplement facts panel',
+      'Organic Aprico Shilajit Drops 60 ml open presentation gift box',
+      'Shilajit Drops 60 ml box back with supplement facts and suggested use',
+      'Shilajit Drops 60 ml box side with quality certification icons and product of Pakistan',
+      'Shilajit Drops 60 ml box back summarising purification and 85+ minerals',
+      'Shilajit Drops 60 ml box side with organic quality icons and product of Pakistan',
+      'Organic Aprico Shilajit Drops 60 ml dropper bottle front label',
+      'Shilajit Drops 60 ml bottle with supplement facts and organic certifications',
+      'Shilajit Drops 60 ml bottle back with ingredients and quality seals',
+    ],
+  },
+}
 
-const galleryAlts = [
-  'Organic Aprico Shilajit Drops bottle',
-  'Shilajit Drops liquid in the dropper bottle',
-]
+const defaultGallery = variantGalleries['60ml']
+
+const galleryImages = computed(() => variantGalleries[selectedSize.value]?.images ?? defaultGallery.images)
+const galleryAlts = computed(() => variantGalleries[selectedSize.value]?.alts ?? defaultGallery.alts)
+
+watch(selectedSize, () => { activeImage.value = 0 })
 
 const currentVariant = computed(() =>
   product.sizes.find(s => s.id === selectedSize.value)!
@@ -407,7 +453,7 @@ useSeoMeta({
   description: 'Liquid Himalayan shilajit drops in 30 ml and 60 ml. 73.4% fulvic acid, 74.9% total humic extract, 85+ minerals, oil- and alcohol-free. 9 drops twice daily. COD nationwide.',
   ogTitle: 'Liquid Shilajit Drops — Lab Tested, COD Nationwide',
   ogDescription: 'Liquid Himalayan shilajit in 30 ml and 60 ml. 73.4% fulvic acid, 74.9% total humic extract, 85+ minerals, oil- and alcohol-free. COD nationwide.',
-  ogImage: '/images/products/shilajit-drops-hero.webp',
+  ogImage: '/images/products/shilajit-drops-60ml-bottle-and-box.webp',
   ogType: 'product',
 })
 
@@ -417,7 +463,7 @@ useHead({
       type: 'application/ld+json',
       innerHTML: JSON.stringify(buildProductJsonLd(product, {
         url: '/products/shilajit-drops',
-        images: galleryImages,
+        images: galleryImages.value,
         skuPrefix: 'OA-SHILAJIT-DROPS',
                 name: 'Shilajit Drops — Liquid Himalayan Shilajit',
         description: 'Liquid shilajit produced by dissolving pure Himalayan shilajit resin in mineral-rich glacier water. 73.4% fulvic acid, 74.9% total humic extract, 85+ trace minerals. Oil-free and alcohol-free.',
