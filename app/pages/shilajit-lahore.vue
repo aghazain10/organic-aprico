@@ -582,6 +582,7 @@ useHead({
 }
 .lhr-media-frame img {
   width: 100%;
+  height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
 }
@@ -942,6 +943,18 @@ useHead({
     border-bottom: 1px solid var(--line-soft);
   }
   .lhr-hero-facts div:last-child { border-bottom: 0; }
+  /* Keep the jar small and centred on phones instead of filling the screen. */
+  .lhr-media-frame { padding: 1.2rem 1.2rem 2.6rem; }
+  .lhr-media-frame img {
+    max-width: 230px;
+    margin-inline: auto;
+  }
+  .lhr-media-tag {
+    left: 50%;
+    bottom: .85rem;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 420px) {
