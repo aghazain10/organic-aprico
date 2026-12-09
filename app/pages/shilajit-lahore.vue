@@ -110,12 +110,13 @@
             >
               <span v-if="card.popular" class="lhr-tag">Most popular</span>
               <span v-else-if="card.best" class="lhr-tag lhr-tag-alt">Best per gram</span>
+              <span v-if="isPromoSize(card.id)" class="lhr-tag lhr-tag-gift">Free 30 ml drops</span>
               <h3>{{ card.label }}</h3>
               <p class="lhr-price-now">{{ formatPrice(card.price) }}</p>
               <p class="lhr-price-meta">{{ formatPrice(card.perGram) }} per gram</p>
               <p class="lhr-price-meta">{{ card.servings }} servings at 700 mg</p>
               <button type="button" class="btn btn-gold btn-block lhr-add" @click="addSize(card.id)">
-                Add to cart
+                {{ isPromoSize(card.id) ? 'Add 50 g + free drops' : 'Add to cart' }}
               </button>
             </article>
           </div>
@@ -297,6 +298,7 @@
 
 <script setup lang="ts">
 import { PRODUCTS, formatPrice } from '~/data/products'
+import { FREE_DROPS_PROMO, isPromoActive } from '#shared/utils/promotions'
 import { LAHORE_SAME_DAY_FEE } from '#shared/utils/shipping'
 import { buildProductJsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from '~/utils/seo'
 import { trackViewItem } from '~/utils/analytics'
@@ -305,6 +307,10 @@ const { count: cartCount, add: addToCart, openDrawer: openCart } = useCart()
 const toast = useToast()
 
 const product = PRODUCTS.find(p => p.key === 'resin')!
+const promoActive = isPromoActive()
+function isPromoSize(sizeId: string) {
+  return promoActive && sizeId === FREE_DROPS_PROMO.buySize
+}
 const GRAMS: Record<string, number> = { '10g': 10, '20g': 20, '30g': 30, '50g': 50, '100g': 100 }
 const SERVING_G = 0.7
 const sameDayFee = formatPrice(LAHORE_SAME_DAY_FEE)
@@ -342,7 +348,8 @@ const sameDayAreas = [
 function onAdd(productKey: string, sizeId: string, qty: number) {
   addToCart(productKey, sizeId, qty)
   const label = product.sizes.find(s => s.id === sizeId)?.label ?? sizeId
-  toast.show(`Added ${qty} x Shilajit Resin ${label} to cart`)
+  const gift = isPromoSize(sizeId) ? ' + free 30 ml drops' : ''
+  toast.show(`Added ${qty} x Shilajit Resin ${label} to cart${gift}`)
   openCart()
 }
 
@@ -685,6 +692,10 @@ useHead({
   white-space: nowrap;
 }
 .lhr-tag-alt { background: var(--cream); }
+.lhr-tag-gift {
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  font-weight: 700;
+}
 .lhr-price-card h3 {
   font-size: 1.1rem;
   color: var(--stone);

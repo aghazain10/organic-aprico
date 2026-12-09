@@ -3,6 +3,7 @@
     <AppNav :count="cartCount" @open-cart="openCart" />
     <main id="top">
       <HeroSection />
+      <PromoBand />
       <AboutSection />
       <ProductsSection @add-to-cart="onAddToCart" />
       <BenefitsSection />
@@ -22,10 +23,12 @@
 
 <script setup lang="ts">
 import { PRODUCTS } from '~/data/products'
+import { FREE_DROPS_PROMO, isPromoActive } from '#shared/utils/promotions'
 import { trackViewItemList } from '~/utils/analytics'
 
 const { count: cartCount, add: addToCart, openDrawer: openCart, getItemName, getVariantLabel, getVariantPrice, formatPrice } = useCart()
 const toast = useToast()
+const promoActive = isPromoActive()
 
 onMounted(() => {
   trackViewItemList('homepage_products', PRODUCTS.map(p => ({ product: p.key, size: p.defaultSize, qty: 1 })))
@@ -35,7 +38,10 @@ function onAddToCart(product: string, size: string, qty: number) {
   addToCart(product, size, qty)
   const name = getItemName(product)
   const label = getVariantLabel(product, size)
-  toast.show(`Added ${qty} x ${name} ${label} to cart`)
+  const gift = promoActive &&
+    product === FREE_DROPS_PROMO.buyProduct &&
+    size === FREE_DROPS_PROMO.buySize
+  toast.show(`Added ${qty} x ${name} ${label} to cart${gift ? ' + free 30 ml drops' : ''}`)
 }
 
 // The hero product shot is the LCP element. Preload it only on the homepage so

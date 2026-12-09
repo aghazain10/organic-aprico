@@ -121,7 +121,15 @@
                   </div>
                   <span class="summary-price">{{ formatPrice(getVariantPrice(item.product, item.size) * item.qty) }}</span>
                 </div>
+                <div v-if="hasGift" class="summary-item summary-gift">
+                  <div>
+                    <span class="summary-name">Shilajit Drops 30 ml</span>
+                    <span class="summary-variant">Free gift · {{ formatPrice(giftValue) }} value · Qty 1</span>
+                  </div>
+                  <span class="summary-gift-price">FREE</span>
+                </div>
               </div>
+              <p v-if="hasGift" class="summary-gift-note">Free gift included automatically. No code needed.</p>
               <div class="summary-row summary-subtotal">
                 <span>Subtotal</span>
                 <strong>{{ formatPrice(total) }}</strong>
@@ -161,7 +169,7 @@
 import { deliveryEstimateFor, shippingFor, isPakistan, isLahoreCity } from '#shared/utils/shipping'
 import { trackBeginCheckout, trackPurchase } from '~/utils/analytics'
 
-const { items, total, clear, getItemName, getVariantLabel, getVariantPrice, formatPrice } = useCart()
+const { items, total, clear, hasGift, giftValue, getItemName, getVariantLabel, getVariantPrice, formatPrice } = useCart()
 
 const form = reactive({
   name: '',
@@ -228,6 +236,7 @@ async function placeOrder() {
     const lines = items.value.map((i) =>
       `- ${getItemName(i.product)} ${getVariantLabel(i.product, i.size)} x ${i.qty} = ${formatPrice(getVariantPrice(i.product, i.size) * i.qty)}`
     )
+    if (hasGift.value) lines.push(`- Shilajit Drops 30 ml x 1 = FREE (gift)`)
     const shippingLine = shipping.value > 0 ? `\nShipping: ${formatPrice(shipping.value)}` : ''
     whatsappMessage.value = `Hi Organic Aprico, I placed order ${result.orderId}:\n${lines.join('\n')}${shippingLine}\nTotal: ${formatPrice(grandTotal.value)}\nPayment: ${form.paymentMethod === 'cod' ? 'Cash on Delivery' : 'Bank Transfer'}`
 

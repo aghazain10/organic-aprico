@@ -20,6 +20,8 @@ export interface OrderItem {
   size: string
   qty: number
   price: number
+  /** True for a promotional free gift line (price is always 0). */
+  gift?: boolean
 }
 
 export interface AdminOrder {

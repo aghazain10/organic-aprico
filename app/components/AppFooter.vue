@@ -20,6 +20,7 @@
       <div class="footer-col">
         <h4>Shop shilajit</h4>
         <NuxtLink to="/products">All Products &amp; Prices</NuxtLink>
+        <NuxtLink to="/offers/free-shilajit-drops">Free Drops Offer</NuxtLink>
         <NuxtLink to="/products/shilajit">Shilajit Resin</NuxtLink>
         <NuxtLink to="/products/shilajit-drops">Shilajit Drops</NuxtLink>
         <NuxtLink to="/products/pure-himalayan-shilajit-resin-wholesale">Wholesale &amp; Private Label</NuxtLink>

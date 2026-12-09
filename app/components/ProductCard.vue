@@ -47,6 +47,10 @@
     <div class="product-body">
       <h3>{{ product.name }}</h3>
       <p>{{ product.description }}</p>
+      <div v-if="product.key === 'resin' && promoActive" class="card-promo">
+        <span class="card-promo-tag">Free gift</span>
+        <span>30 ml Shilajit Drops with the 50 g jar</span>
+      </div>
       <div class="sizes" role="radiogroup" aria-label="Choose size">
         <button
           v-for="size in product.sizes"
@@ -56,12 +60,13 @@
           role="radio"
           :aria-checked="selectedSize === size.id"
           :tabindex="selectedSize === size.id ? 0 : -1"
-          :class="['size', { 'size--special': size.id === specialSizeId }]"
+          :class="['size', { 'size--special': size.id === specialSizeId, 'size--promo': isPromoSize(size.id) }]"
           @click="selectedSize = size.id"
           @keydown="onKeydown($event, size.id)"
         >
           <span class="size-label">{{ size.label }}</span>
           <span v-if="size.id === specialSizeId" class="size-save">{{ savingsLabel(size) }}</span>
+          <span v-else-if="isPromoSize(size.id)" class="size-save size-gift">Gift</span>
         </button>
       </div>
       <div class="buy-row">
@@ -75,8 +80,11 @@
           <button type="button" aria-label="Increase quantity" @click="qty++">+</button>
         </div>
       </div>
+      <div v-if="isPromoSize(selectedSize)" class="card-promo-note">
+        Free 30 ml drops included in your cart (Rs 2,000 value).
+      </div>
       <button type="button" class="btn btn-gold add-btn" @click="onAdd">
-        {{ justAdded ? 'Added' : 'Add to cart' }}
+        {{ justAdded ? 'Added' : (isPromoSize(selectedSize) ? 'Add 50 g + free drops' : 'Add to cart') }}
       </button>
       <NuxtLink v-if="detailUrl" :to="detailUrl" class="text-link product-detail-link" @click="onDetailClick">View details →</NuxtLink>
       <a
@@ -94,10 +102,24 @@
 
 <script setup lang="ts">
 import { type Product, formatPrice, savingsLabel } from '~/data/products'
+import { FREE_DROPS_PROMO, isPromoActive } from '#shared/utils/promotions'
 import { trackSelectItem } from '~/utils/analytics'
 
 const props = defineProps<{ product: Product; detailUrl?: string }>()
 const emit = defineEmits<{ add: [product: string, size: string, qty: number] }>()
+
+const promoActive = ref(isPromoActive())
+
+function isPromoSize(sizeId: string) {
+  return promoActive.value &&
+    props.product.key === FREE_DROPS_PROMO.buyProduct &&
+    sizeId === FREE_DROPS_PROMO.buySize
+}
+
+onMounted(() => {
+  // The homepage is prerendered; refresh the date check in the browser.
+  promoActive.value = isPromoActive()
+})
 
 // The 30 g resin jar is the one we actively promote: it carries the special
 // price, so it gets a "Save X%" badge in the size selector.

@@ -685,6 +685,20 @@
   font-size: .9rem;
   font-weight: 600;
 }
+.order-item-gift {
+  display: inline-block;
+  margin-left: .35rem;
+  padding: .08rem .35rem;
+  border-radius: 999px;
+  background: #f5e4b8;
+  color: #7a4f00;
+  font-size: .62rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.order-item-total.is-gift { color: #b07d18; }
 .order-item-meta {
   font-size: .8rem;
   color: var(--a-muted);

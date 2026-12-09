@@ -1,5 +1,8 @@
 import { prisma } from '../utils/prisma'
 import { shippingFor } from '#shared/utils/shipping'
+import { findVariant } from '#shared/utils/catalog'
+import { FREE_DROPS_PROMO, promoGiftQty } from '#shared/utils/promotions'
+import type { OrderItem } from '#shared/utils/order'
 import { sendOrderConfirmation, sendAdminOrderNotification } from '../utils/mailer'
 
 interface OrderBody {
@@ -12,7 +15,7 @@ interface OrderBody {
   postalCode?: string
   paymentMethod: 'cod' | 'bank_transfer'
   notes?: string
-  items: Array<{ product: string; size: string; qty: number; price: number }>
+  items: Array<OrderItem & { gift?: boolean }>
 }
 
 export default defineEventHandler(async (event) => {
@@ -35,7 +38,41 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Cash on delivery is only available in Pakistan. International orders must be pre-paid by bank transfer.' })
   }
 
-  const subtotal = body.items.reduce((sum, item) => sum + item.price * item.qty, 0)
+  // Never trust prices or gift lines from the browser. Rebuild the paid lines
+  // from the catalogue, then attach the promotion gift server-side.
+  const paidItems: OrderItem[] = []
+  for (const item of body.items) {
+    if (item.gift) continue
+    const variant = findVariant(item.product, item.size)
+    if (!variant) {
+      throw createError({ statusCode: 400, statusMessage: 'Invalid product or size in cart' })
+    }
+    const qty = Math.floor(Number(item.qty))
+    if (!Number.isFinite(qty) || qty < 1 || qty > 99) {
+      throw createError({ statusCode: 400, statusMessage: 'Invalid quantity in cart' })
+    }
+    paidItems.push({ product: item.product, size: item.size, qty, price: variant.price })
+  }
+
+  if (!paidItems.length) {
+    throw createError({ statusCode: 400, statusMessage: 'Cart is empty' })
+  }
+
+  const giftQty = promoGiftQty(paidItems)
+  const orderItems: OrderItem[] = giftQty > 0
+    ? [
+        ...paidItems,
+        {
+          product: FREE_DROPS_PROMO.giftProduct,
+          size: FREE_DROPS_PROMO.giftSize,
+          qty: giftQty,
+          price: 0,
+          gift: true,
+        },
+      ]
+    : paidItems
+
+  const subtotal = paidItems.reduce((sum, item) => sum + item.price * item.qty, 0)
   const total = subtotal + shippingFor(body.country, body.city)
 
   const order = await prisma.order.create({
@@ -49,7 +86,7 @@ export default defineEventHandler(async (event) => {
       postalCode: body.postalCode || null,
       paymentMethod: body.paymentMethod,
       notes: body.notes || null,
-      items: body.items,
+      items: orderItems,
       total,
     },
   })
@@ -68,7 +105,7 @@ export default defineEventHandler(async (event) => {
     postalCode: order.postalCode,
     paymentMethod: order.paymentMethod,
     notes: order.notes,
-    items: body.items,
+    items: orderItems,
     total,
   }
   await Promise.all([

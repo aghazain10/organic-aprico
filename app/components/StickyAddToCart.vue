@@ -4,6 +4,7 @@
       <div class="sticky-info">
         <span class="sticky-name">Shilajit Resin</span>
         <span class="sticky-price">{{ formatPrice(currentSize.price) }}</span>
+        <span v-if="isPromoSize(selectedSize)" class="sticky-gift">+ free 30 ml drops</span>
       </div>
       <div class="sticky-actions">
         <select v-model="selectedSize" class="sticky-select" aria-label="Choose size">
@@ -12,7 +13,7 @@
           </option>
         </select>
         <button type="button" class="btn btn-gold sticky-btn" @click="onAdd">
-          {{ justAdded ? 'Added' : 'Add to cart' }}
+          {{ justAdded ? 'Added' : (isPromoSize(selectedSize) ? 'Add + free drops' : 'Add to cart') }}
         </button>
       </div>
     </div>
@@ -21,11 +22,22 @@
 
 <script setup lang="ts">
 import { PRODUCTS, formatPrice } from '~/data/products'
+import { FREE_DROPS_PROMO, isPromoActive } from '#shared/utils/promotions'
 
 const resin = PRODUCTS.find((p) => p.key === 'resin')!
 const selectedSize = ref(resin.defaultSize)
 const justAdded = ref(false)
 const show = ref(false)
+const promoActive = ref(isPromoActive())
+
+function isPromoSize(sizeId: string) {
+  return promoActive.value && sizeId === FREE_DROPS_PROMO.buySize
+}
+
+onMounted(() => {
+  // The homepage is prerendered; refresh the date check in the browser.
+  promoActive.value = isPromoActive()
+})
 
 const emit = defineEmits<{ add: [product: string, size: string, qty: number] }>()
 
@@ -98,6 +110,12 @@ onUnmounted(() => {
   font-weight: 600;
   font-size: 1.1rem;
   color: var(--gold-bright);
+}
+.sticky-gift {
+  color: var(--gold);
+  font-size: .72rem;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .sticky-actions {

@@ -84,8 +84,31 @@
                   >
                     <span>{{ size.label }} &middot; {{ formatPrice(size.price) }}</span>
                     <span v-if="size.id === specialSizeId" class="variant-save">{{ savingsLabel(size) }}</span>
+                    <span v-else-if="isPromoSize(size.id)" class="variant-save variant-gift">Free 30 ml</span>
                   </button>
                 </div>
+              </div>
+
+              <div
+                v-if="promoActive"
+                class="pdp-promo"
+                :class="{ 'pdp-promo--active': isPromoSize(selectedSize) }"
+              >
+                <template v-if="isPromoSize(selectedSize)">
+                  <p>
+                    <strong>Free 30 ml Shilajit Drops included.</strong>
+                    A {{ formatPrice(promoGiftValue()) }} value, added automatically to your cart.
+                    One free bottle per order.
+                  </p>
+                </template>
+                <template v-else>
+                  <p>
+                    <strong>Free 30 ml Shilajit Drops</strong> with the 50 g jar.
+                    <button type="button" class="pdp-promo-link" @click="selectedSize = FREE_DROPS_PROMO.buySize">
+                      Select 50 g →
+                    </button>
+                  </p>
+                </template>
               </div>
 
               <div class="product-actions">
@@ -96,7 +119,7 @@
                     <button type="button" aria-label="Increase" @click="qty++">+</button>
                   </div>
                   <button class="btn btn-gold product-add-btn" :class="{ added: justAdded }" @click="onAdd">
-                    {{ justAdded ? 'Added to cart' : 'Add to cart' }}
+                    {{ justAdded ? 'Added to cart' : (isPromoSize(selectedSize) ? 'Add 50 g + free drops' : 'Add to cart') }}
                   </button>
                 </div>
               </div>
@@ -459,6 +482,7 @@
 
 <script setup lang="ts">
 import { PRODUCTS, formatPrice, savingsLabel } from '~/data/products'
+import { FREE_DROPS_PROMO, isPromoActive, promoGiftValue } from '#shared/utils/promotions'
 import { buildProductJsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from '~/utils/seo'
 import { trackViewItem } from '~/utils/analytics'
 
@@ -468,6 +492,10 @@ const toast = useToast()
 const product = PRODUCTS.find(p => p.key === 'resin')!
 // The 30 g jar carries the special price, so it gets the discount badge.
 const specialSizeId = '30g'
+const promoActive = isPromoActive()
+function isPromoSize(sizeId: string) {
+  return promoActive && sizeId === FREE_DROPS_PROMO.buySize
+}
 // H1 leads with "Shilajit Resin" — the category this money page must own — while
 // keeping the price head term. The <title> in useSeoMeta mirrors the intent but
 // stays under 60 chars so it isn't truncated in the SERP.
@@ -605,7 +633,8 @@ watch(selectedSize, () => { activeImage.value = 0 })
 function onAdd() {
   addToCart('resin', selectedSize.value, qty.value)
   justAdded.value = true
-  toast.show(`Added ${qty.value} x Shilajit Resin ${currentVariant.value.label} to cart`)
+  const gift = isPromoSize(selectedSize.value) ? ' + free 30 ml drops' : ''
+  toast.show(`Added ${qty.value} x Shilajit Resin ${currentVariant.value.label} to cart${gift}`)
   setTimeout(() => { justAdded.value = false }, 1400)
 }
 
@@ -617,6 +646,10 @@ const faqs = [
   {
     q: 'What is the current shilajit price in Pakistan?',
     a: 'Gold-grade resin starts at Rs 1,500 for 10 g and goes up to Rs 12,900 for 100 g. That works out to Rs 150/g at 10 g and Rs 129/g at 100 g. Bulk orders start at 1 kg for Rs 95,000. Every price is listed in the price-per-gram table above.',
+  },
+  {
+    q: 'Do I get free Shilajit Drops with the 50 g resin?',
+    a: 'Yes. While the offer lasts, every 50 g Shilajit Resin order includes one free 30 ml bottle of Shilajit Drops — a Rs 2,000 value — added to your cart automatically with no code needed. One free bottle per order, on retail jars only, while stocks last. The offer ends 31 January 2027. The full terms are on our free drops offer page.',
   },
   {
     q: 'How do I know the shilajit is pure and not adulterated?',

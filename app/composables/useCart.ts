@@ -1,11 +1,14 @@
 import { PRODUCTS, formatPrice } from '~/data/products'
 import type { Product, ProductVariant } from '~/data/products'
-import { trackAddToCart, trackRemoveFromCart, trackViewCart } from '~/utils/analytics'
+import { FREE_DROPS_PROMO, isPromoActive, promoGiftQty, promoGiftValue } from '#shared/utils/promotions'
+import { trackAddToCart, trackEvent, trackRemoveFromCart, trackViewCart } from '~/utils/analytics'
 
 export interface CartItem {
   product: string
   size: string
   qty: number
+  /** True for a derived free-gift line. Gift lines are never persisted. */
+  gift?: boolean
 }
 
 const STORAGE_KEY = 'oa-cart'
@@ -42,6 +45,9 @@ export function useCart() {
   function hydrate() {
     if (didHydrate || import.meta.server) return
     didHydrate = true
+    // Re-check the promo date on the client: prerendered pages serialize the
+    // build-time value, which may be stale by the time a visitor sees them.
+    promoActive.value = isPromoActive()
     const saved = loadCart()
     if (saved.length && !items.value.length) items.value = saved
   }
@@ -59,12 +65,28 @@ export function useCart() {
     }, 0)
   )
 
+  const promoActive = useState<boolean>('promo-active', () => isPromoActive())
+  const giftQty = computed(() => promoGiftQty(items.value))
+  const giftLines = computed<CartItem[]>(() =>
+    giftQty.value > 0
+      ? [{
+          product: FREE_DROPS_PROMO.giftProduct,
+          size: FREE_DROPS_PROMO.giftSize,
+          qty: giftQty.value,
+          gift: true,
+        }]
+      : []
+  )
+  const hasGift = computed(() => giftLines.value.length > 0)
+  const giftValue = computed(() => promoGiftValue() * (giftQty.value || 1))
+
   function persist() {
     if (import.meta.server) return
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items.value))
   }
 
   function add(productKey: string, sizeId: string, qty: number) {
+    const hadGift = giftQty.value > 0
     const existing = items.value.find(
       (i) => i.product === productKey && i.size === sizeId
     )
@@ -75,6 +97,14 @@ export function useCart() {
     }
     persist()
     trackAddToCart(productKey, sizeId, qty)
+    if (!hadGift && giftQty.value > 0) {
+      trackEvent('gift_added', {
+        promo_id: FREE_DROPS_PROMO.id,
+        gift_product: FREE_DROPS_PROMO.giftProduct,
+        gift_size: FREE_DROPS_PROMO.giftSize,
+        gift_qty: giftQty.value,
+      })
+    }
   }
 
   function updateQty(index: number, delta: number) {
@@ -121,6 +151,11 @@ export function useCart() {
     open,
     count,
     total,
+    promoActive,
+    giftQty,
+    giftLines,
+    hasGift,
+    giftValue,
     hydrate,
     add,
     updateQty,

@@ -32,6 +32,22 @@
         @update-qty="(d: number) => updateQty(index, d)"
         @remove="remove(index)"
       />
+      <div v-if="hasGift" class="cart-gift">
+        <span class="cart-gift-tag">Free</span>
+        <div class="cart-gift-body">
+          <span class="cart-item-name">Shilajit Drops 30 ml</span>
+          <span class="cart-item-size">Free gift · {{ formatPrice(giftValue) }} value</span>
+        </div>
+        <span class="cart-gift-price">FREE</span>
+      </div>
+      <NuxtLink
+        v-else-if="promoActive && items.length"
+        to="/products/shilajit"
+        class="cart-gift-nudge"
+        @click="close"
+      >
+        Add a 50 g resin to unlock a free 30 ml drops ({{ formatPrice(giftValue) }} value) →
+      </NuxtLink>
     </div>
     <div class="drawer-foot">
       <div class="drawer-total">
@@ -59,7 +75,7 @@
 </template>
 
 <script setup lang="ts">
-const { items, open, total, closeDrawer, formatPrice, updateQty, remove } = useCart()
+const { items, open, total, promoActive, hasGift, giftValue, closeDrawer, formatPrice, updateQty, remove } = useCart()
 
 function close() {
   closeDrawer()

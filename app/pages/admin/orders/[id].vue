@@ -56,12 +56,18 @@
                 <AdminIcon name="package" :size="20" />
               </span>
               <div class="order-item-info">
-                <span class="order-item-name">{{ productName(item.product) }}</span>
+                <span class="order-item-name">
+                  {{ productName(item.product) }}
+                  <em v-if="item.gift" class="order-item-gift">Free gift</em>
+                </span>
                 <span class="order-item-meta">
-                  {{ item.size }} · Qty {{ item.qty }} · {{ formatPrice(item.price) }} each
+                  <template v-if="item.gift">Free gift · Qty {{ item.qty }}</template>
+                  <template v-else>{{ item.size }} · Qty {{ item.qty }} · {{ formatPrice(item.price) }} each</template>
                 </span>
               </div>
-              <span class="order-item-total">{{ formatPrice(item.price * item.qty) }}</span>
+              <span class="order-item-total" :class="{ 'is-gift': item.gift }">
+                {{ item.gift ? 'FREE' : formatPrice(item.price * item.qty) }}
+              </span>
             </li>
           </ul>
           <dl class="admin-totals">

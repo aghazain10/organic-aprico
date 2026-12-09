@@ -50,6 +50,11 @@
               </div>
               <p class="product-short-desc">Shilajit Drop is produced by dissolving Pure Himalayan Shilajit Resin in mineral-rich glacier water. 74.9% total humic extract (73.4% fulvic acid), 85+ minerals. Oil- and alcohol-free. Lab tested.</p>
 
+              <NuxtLink v-if="promoActive" to="/offers/free-shilajit-drops" class="drops-promo">
+                <span class="drops-promo-tag">Free gift</span>
+                <span><strong>Get a 30 ml bottle free</strong> with every 50 g Shilajit Resin →</span>
+              </NuxtLink>
+
               <div class="variant-selector">
                 <span class="variant-label">Size</span>
                 <div class="variant-options">
@@ -335,6 +340,7 @@
 
 <script setup lang="ts">
 import { PRODUCTS, formatPrice } from '~/data/products'
+import { isPromoActive } from '#shared/utils/promotions'
 import { buildProductJsonLd, buildBreadcrumbJsonLd } from '~/utils/seo'
 import { trackViewItem } from '~/utils/analytics'
 
@@ -342,6 +348,7 @@ const { count: cartCount, add: addToCart, openDrawer: openCart } = useCart()
 const toast = useToast()
 
 const product = PRODUCTS.find(p => p.key === 'drops')!
+const promoActive = isPromoActive()
 const productTitle = 'Shilajit Drops Price in Pakistan — Liquid Himalayan Shilajit'
 
 const selectedSize = ref(product.defaultSize)

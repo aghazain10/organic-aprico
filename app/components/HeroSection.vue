@@ -5,6 +5,12 @@
         <p class="hero-origin">Skardu, Gilgit Baltistan. Local family business since 1972; SECP registered in 2020.</p>
         <h1>Pure Himalayan shilajit from 17,000 ft.</h1>
         <p class="lede">Licensed extractor. Purified in eight stages, lab tested, shipped worldwide.</p>
+        <p v-if="promoActive" class="hero-promo">
+          <NuxtLink to="/offers/free-shilajit-drops" @click="trackPromoClick">
+            <span class="hero-promo-tag">Free gift</span>
+            Free 30 ml drops with every 50 g resin →
+          </NuxtLink>
+        </p>
         <div class="hero-actions">
           <a href="/#products" class="btn btn-gold">Shop shilajit</a>
           <a href="/#purification" class="btn btn-ghost">See how it is purified</a>
@@ -54,3 +60,48 @@
     </div>
   </section>
 </template>
+
+<script setup lang="ts">
+import { FREE_DROPS_PROMO, isPromoActive } from '#shared/utils/promotions'
+import { trackEvent } from '~/utils/analytics'
+
+const promoActive = ref(isPromoActive())
+
+onMounted(() => {
+  // The homepage is prerendered; refresh the date check in the browser.
+  promoActive.value = isPromoActive()
+})
+
+function trackPromoClick() {
+  trackEvent('promo_click', {
+    promo_id: FREE_DROPS_PROMO.id,
+    placement: 'hero',
+  })
+}
+</script>
+
+<style scoped>
+.hero-promo {
+  /* Sit inside the lede's bottom margin so the primary buttons stay above the fold. */
+  margin: -1.6rem 0 .9rem;
+}
+.hero-promo a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--gold-bright);
+  font-size: .9rem;
+  transition: color .2s var(--ease);
+}
+.hero-promo a:hover { color: var(--cream); }
+.hero-promo-tag {
+  padding: .18rem .45rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  color: #120d04;
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+</style>

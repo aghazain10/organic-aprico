@@ -58,14 +58,19 @@ function buildItemRows(items: OrderItem[]): string {
   return items
     .map((item) => {
       const lineTotal = item.price * item.qty
+      const sizeLabel = item.gift ? `${item.size} · Free gift` : item.size
       return `
         <tr>
-          <td style="padding:10px 0;border-bottom:1px solid #eee;">${escapeHtml(productName(item.product))}<br><span style="color:#777;font-size:13px;">${escapeHtml(item.size)}</span></td>
+          <td style="padding:10px 0;border-bottom:1px solid #eee;">${escapeHtml(productName(item.product))}<br><span style="color:${item.gift ? '#b07d18' : '#777'};font-size:13px;">${escapeHtml(sizeLabel)}</span></td>
           <td style="padding:10px 0;border-bottom:1px solid #eee;text-align:center;">${item.qty}</td>
-          <td style="padding:10px 0;border-bottom:1px solid #eee;text-align:right;">${formatPrice(lineTotal)}</td>
+          <td style="padding:10px 0;border-bottom:1px solid #eee;text-align:right;color:${item.gift ? '#b07d18' : 'inherit'};font-weight:${item.gift ? 'bold' : 'normal'};">${item.gift ? 'FREE' : formatPrice(lineTotal)}</td>
         </tr>`
     })
     .join('')
+}
+
+function giftCount(items: OrderItem[]): number {
+  return items.filter((item) => item.gift).reduce((sum, item) => sum + item.qty, 0)
 }
 
 function buildHtml(order: OrderEmailPayload): string {
@@ -92,6 +97,7 @@ function buildHtml(order: OrderEmailPayload): string {
         <p style="margin:0 0 20px;line-height:1.5;color:#444;">
           We've received order <strong>#${order.id}</strong> and will contact you on WhatsApp to confirm delivery details.
         </p>
+        ${giftCount(order.items) > 0 ? `<p style="margin:0 0 20px;padding:12px 14px;background:#faf5e6;border-left:3px solid #b07d18;line-height:1.5;color:#444;">🎁 Your free 30 ml Shilajit Drops is included in this order — no charge.</p>` : ''}
 
         <table style="width:100%;border-collapse:collapse;font-size:14px;">
           <thead>
@@ -133,12 +139,15 @@ function buildHtml(order: OrderEmailPayload): string {
 function buildText(order: OrderEmailPayload): string {
   const lines = order.items.map(
     (item) =>
-      `- ${productName(item.product)} ${item.size} x ${item.qty} = ${formatPrice(item.price * item.qty)}`,
+      `- ${productName(item.product)} ${item.size}${item.gift ? ' — FREE GIFT' : ''} x ${item.qty} = ${item.gift ? 'FREE' : formatPrice(item.price * item.qty)}`,
   )
   return [
     `Thank you for your order, ${order.name}!`,
     '',
     `Order #${order.id} received.`,
+    ...(giftCount(order.items) > 0
+      ? ['', '🎁 Your free 30 ml Shilajit Drops is included in this order — no charge.']
+      : []),
     '',
     ...lines,
     '',
@@ -190,6 +199,8 @@ function buildAdminHtml(order: OrderEmailPayload): string {
           </tbody>
         </table>
 
+        ${giftCount(order.items) > 0 ? `<div style="margin-top:16px;padding:12px 14px;background:#fff5d6;border:1px solid #e3c37a;border-radius:8px;font-size:14px;color:#6b4a00;"><strong>🎁 Include ${giftCount(order.items)} × free Shilajit Drops 30 ml in this parcel.</strong></div>` : ''}
+
         <table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:16px;">
           <thead>
             <tr>
@@ -224,10 +235,13 @@ function buildAdminHtml(order: OrderEmailPayload): string {
 function buildAdminText(order: OrderEmailPayload): string {
   const lines = order.items.map(
     (item) =>
-      `- ${productName(item.product)} ${item.size} x ${item.qty} = ${formatPrice(item.price * item.qty)}`,
+      `- ${productName(item.product)} ${item.size}${item.gift ? ' — FREE GIFT' : ''} x ${item.qty} = ${item.gift ? 'FREE' : formatPrice(item.price * item.qty)}`,
   )
   return [
     `NEW ORDER #${order.id}`,
+    ...(giftCount(order.items) > 0
+      ? ['', `🎁 PACK ${giftCount(order.items)} × FREE Shilajit Drops 30 ml with this order.`]
+      : []),
     '',
     `Customer: ${order.name}`,
     `Phone: ${order.phone}`,
