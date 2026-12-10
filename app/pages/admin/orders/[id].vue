@@ -379,7 +379,7 @@ const cancelReason = ref<string>('customer_cancelled')
 const trackingNumber = ref('')
 const trackingUrl = ref('')
 const courier = ref('postex')
-const deliveryExtra = ref<string>('')
+const deliveryExtra = ref<string | number>('')
 const internalNotes = ref('')
 
 watch(order, (value) => {
@@ -404,8 +404,9 @@ const orderSourceLabel = computed(() => {
 })
 
 const postexCharge = computed(() => {
-  if (!order.value || deliveryExtra.value === '') return null
-  const extra = Number(deliveryExtra.value)
+  const raw = deliveryExtra.value
+  if (!order.value || raw === '' || raw === null || raw === undefined) return null
+  const extra = Number(raw)
   if (!Number.isFinite(extra)) return null
   return order.value.shippingCharged + Math.round(extra)
 })
@@ -493,7 +494,12 @@ async function saveTracking() {
     return
   }
 
-  const extraRaw = deliveryExtra.value.trim()
+  // Vue casts <input type="number"> values to a number, so handle both a
+  // number and an empty string here.
+  const rawExtra = deliveryExtra.value
+  const extraRaw = rawExtra === '' || rawExtra === null || rawExtra === undefined
+    ? ''
+    : String(rawExtra).trim()
   const extraValue = extraRaw === '' ? null : Math.round(Number(extraRaw))
   if (extraValue !== null && !Number.isFinite(extraValue)) {
     toast.show('Extra delivery charge must be a number')
