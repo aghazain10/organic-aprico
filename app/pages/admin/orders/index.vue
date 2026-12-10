@@ -42,8 +42,41 @@
       <NuxtLink to="/admin/orders" class="text-link">Clear filter</NuxtLink>
     </div>
 
+    <div v-if="shippedOnPage.length" class="admin-bulk-bar">
+      <label class="admin-bulk-selectall">
+        <input type="checkbox" :checked="allShippedSelected" @change="toggleAllShipped">
+        Select all shipped on this page
+      </label>
+      <span v-if="selected.length" class="admin-bulk-count">{{ selected.length }} selected</span>
+      <div class="admin-bulk-actions">
+        <button
+          v-if="selected.length"
+          type="button"
+          class="btn btn-ghost"
+          :disabled="bulkDelivering"
+          @click="selected = []"
+        >
+          Clear
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          :disabled="!selected.length || bulkDelivering"
+          @click="bulkDeliver"
+        >
+          {{ bulkDelivering ? 'Marking…' : `Mark delivered${selected.length ? ` (${selected.length})` : ''}` }}
+        </button>
+      </div>
+    </div>
+
     <section class="admin-card admin-list-card">
-      <AdminOrdersTable :orders="orders" :loading="pending" />
+      <AdminOrdersTable
+        :orders="orders"
+        :loading="pending"
+        selectable
+        :selected="selected"
+        @update:selected="selected = $event"
+      />
       <AdminPagination
         v-if="pageCount > 1"
         :page="page"
@@ -62,6 +95,7 @@ definePageMeta({ layout: 'admin' })
 
 const route = useRoute()
 const router = useRouter()
+const toast = useToast()
 
 const statusOptions = [
   { value: '', label: 'All' },
@@ -89,7 +123,7 @@ interface OrdersResponse {
   counts: Record<string, number>
 }
 
-const { data, pending } = await useFetch<OrdersResponse>('/api/admin/orders', {
+const { data, pending, refresh } = await useFetch<OrdersResponse>('/api/admin/orders', {
   server: false,
   query: computed(() => ({
     page: page.value,
@@ -103,6 +137,65 @@ const orders = computed(() => data.value?.orders ?? [])
 const total = computed(() => data.value?.total ?? 0)
 const pageCount = computed(() => data.value?.pageCount ?? 1)
 const counts = computed(() => data.value?.counts ?? {})
+
+const selected = ref<number[]>([])
+const bulkDelivering = ref(false)
+
+const shippedOnPage = computed(() => orders.value.filter((order) => order.status === 'shipped'))
+const allShippedSelected = computed(() =>
+  shippedOnPage.value.length > 0
+  && shippedOnPage.value.every((order) => selected.value.includes(order.id)),
+)
+
+watch([page, status, filter, search], () => {
+  selected.value = []
+})
+
+function toggleAllShipped(event: Event) {
+  const checked = (event.target as HTMLInputElement).checked
+  const shippedIds = shippedOnPage.value.map((order) => order.id)
+  if (checked) {
+    selected.value = [...new Set([...selected.value, ...shippedIds])]
+  } else {
+    selected.value = selected.value.filter((id) => !shippedIds.includes(id))
+  }
+}
+
+async function bulkDeliver() {
+  if (!selected.value.length) return
+  const count = selected.value.length
+  if (typeof window !== 'undefined' && !window.confirm(`Mark ${count} order${count === 1 ? '' : 's'} as delivered?`)) {
+    return
+  }
+
+  bulkDelivering.value = true
+  try {
+    const result = await $fetch<{
+      delivered: number[]
+      skipped: Array<{ id: number; reason: string }>
+    }>('/api/admin/orders/bulk-deliver', {
+      method: 'POST',
+      body: { ids: selected.value },
+    })
+
+    selected.value = []
+    await refresh()
+
+    if (result.skipped.length) {
+      const firstReason = result.skipped[0]?.reason
+      toast.show(
+        `${result.delivered.length} delivered, ${result.skipped.length} skipped${firstReason ? ` — ${firstReason}` : ''}`,
+        5000,
+      )
+    } else {
+      toast.show(`${result.delivered.length} order${result.delivered.length === 1 ? '' : 's'} marked delivered`)
+    }
+  } catch (e: any) {
+    toast.show(e?.data?.statusMessage || 'Failed to mark orders delivered', 4500)
+  } finally {
+    bulkDelivering.value = false
+  }
+}
 
 function updateQuery(patch: Record<string, string | number | undefined>) {
   router.replace({ query: { ...route.query, ...patch } })

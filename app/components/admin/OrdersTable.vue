@@ -9,6 +9,17 @@
         :to="`/admin/orders/${order.id}`"
         class="admin-order-row"
       >
+        <span v-if="selectable" class="admin-order-check" @click.stop @mousedown.stop>
+          <input
+            v-if="isShipped(order)"
+            type="checkbox"
+            :checked="isSelected(order.id)"
+            :aria-label="`Select order ${order.id}`"
+            @click.stop
+            @change="toggle(order.id, $event)"
+          >
+          <span v-else class="admin-order-check-spacer" aria-hidden="true" />
+        </span>
         <span class="admin-avatar admin-avatar-sm" aria-hidden="true">{{ initials(order.name) }}</span>
         <span class="admin-order-row-body">
           <span class="admin-order-row-name">{{ order.name }}</span>
@@ -39,10 +50,34 @@ import type { AdminOrder } from '#shared/utils/order'
 import { orderSourceLabel } from '#shared/utils/source'
 import { formatPrice } from '~/data/products'
 
-defineProps<{
+const props = withDefaults(defineProps<{
   orders: AdminOrder[]
   loading?: boolean
-}>()
+  selectable?: boolean
+  selected?: number[]
+}>(), {
+  loading: false,
+  selectable: false,
+  selected: () => [],
+})
+
+const emit = defineEmits<{ 'update:selected': [ids: number[]] }>()
+
+function isShipped(order: AdminOrder): boolean {
+  return order.status === 'shipped'
+}
+
+function isSelected(id: number): boolean {
+  return props.selected.includes(id)
+}
+
+function toggle(id: number, event: Event): void {
+  const checked = (event.target as HTMLInputElement).checked
+  const next = new Set(props.selected)
+  if (checked) next.add(id)
+  else next.delete(id)
+  emit('update:selected', [...next])
+}
 
 function formatDate(value: string | Date): string {
   const date = new Date(value)
