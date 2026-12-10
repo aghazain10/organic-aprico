@@ -87,12 +87,8 @@
                   <em v-if="item.gift" class="order-item-gift">Free gift</em>
                 </span>
                 <span class="order-item-meta">
-                  <template v-if="item.gift">
-                    Free gift · Qty {{ item.qty }} · cost {{ formatPrice(item.cost ?? 0) }}
-                  </template>
-                  <template v-else>
-                    {{ item.size }} · Qty {{ item.qty }} · {{ formatPrice(item.price) }} each · cost {{ formatPrice(item.cost ?? 0) }}
-                  </template>
+                  <template v-if="item.gift">Free gift · Qty {{ item.qty }}</template>
+                  <template v-else>{{ item.size }} · Qty {{ item.qty }} · {{ formatPrice(item.price) }} each</template>
                 </span>
               </div>
               <span class="order-item-total" :class="{ 'is-gift': item.gift }">
@@ -114,106 +110,6 @@
               <dd>{{ formatPrice(order.total) }}</dd>
             </div>
           </dl>
-        </section>
-
-        <section class="admin-card admin-profit-card">
-          <div class="admin-card-head">
-            <div>
-              <h2>Profit</h2>
-              <p class="admin-card-sub">Internal only — never shown to the customer.</p>
-            </div>
-            <span v-if="order.costEstimated" class="admin-badge admin-badge-estimated">Estimated cost</span>
-          </div>
-
-          <dl class="admin-dl">
-            <div>
-              <dt>Product cost (incl. gift)</dt>
-              <dd>{{ order.cogsTotal == null ? 'Not costed' : formatPrice(order.cogsTotal) }}</dd>
-            </div>
-            <div>
-              <dt>Postex delivery charge</dt>
-              <dd>{{ courierCost == null ? 'Pending' : formatPrice(courierCost) }}</dd>
-            </div>
-            <div>
-              <dt>Extra COD / delivery deficit</dt>
-              <dd :class="savedDeliveryExtra != null && savedDeliveryExtra < 0 ? 'profit-positive' : ''">
-                {{ savedDeliveryExtra == null ? 'Pending' : formatSigned(savedDeliveryExtra) }}
-              </dd>
-            </div>
-            <div>
-              <dt>Product margin</dt>
-              <dd :class="marginClass(productMargin)">{{ formatMaybePrice(productMargin) }}</dd>
-            </div>
-            <div>
-              <dt>Shipping margin</dt>
-              <dd :class="marginClass(shippingMargin)">{{ formatMaybePrice(shippingMargin) }}</dd>
-            </div>
-            <div class="admin-dl-strong">
-              <dt>Net profit</dt>
-              <dd :class="marginClass(profit)">{{ formatMaybePrice(profit) }}</dd>
-            </div>
-            <div>
-              <dt>Margin</dt>
-              <dd>{{ formatMargin(marginPct) }}</dd>
-            </div>
-          </dl>
-
-          <p v-if="profit == null" class="admin-hint">
-            Add the extra delivery charge in the fulfilment card to complete this order's profit.
-          </p>
-          <p v-else-if="order.status !== 'delivered' && order.status !== 'cancelled'" class="admin-hint">
-            Projected profit. It becomes realised when the order is marked delivered.
-          </p>
-          <p v-else-if="order.status === 'cancelled' && order.dispatchedAt" class="admin-hint">
-            Cancelled after dispatch: the courier charge is recorded as the loss and the product is assumed back in stock.
-          </p>
-        </section>
-      </div>
-
-      <div class="admin-order-side">
-        <section class="admin-card admin-customer-card">
-          <div class="admin-card-head">
-            <h2>Customer</h2>
-          </div>
-          <div class="admin-customer">
-            <span class="admin-avatar" aria-hidden="true">{{ initials }}</span>
-            <div class="admin-customer-copy">
-              <strong>{{ order.name }}</strong>
-              <span>{{ order.city }}, {{ order.country }}</span>
-            </div>
-          </div>
-          <ul class="admin-contact">
-            <li v-if="order.email">
-              <a :href="`mailto:${order.email}`">
-                <AdminIcon name="mail" :size="17" />
-                <span>{{ order.email }}</span>
-              </a>
-            </li>
-            <li>
-              <a :href="`tel:${order.phone}`">
-                <AdminIcon name="phone" :size="17" />
-                <span>{{ order.phone }}</span>
-              </a>
-            </li>
-            <li>
-              <a :href="waLink(order.phone)" target="_blank" rel="noopener">
-                <AdminIcon name="phone" :size="17" />
-                <span>WhatsApp</span>
-              </a>
-            </li>
-          </ul>
-          <div class="admin-address">
-            <span class="admin-label">Shipping address</span>
-            <address>
-              <template v-if="order.address">{{ order.address }}<br></template>
-              {{ order.city }}<template v-if="order.postalCode">, {{ order.postalCode }}</template><br>
-              {{ order.country }}
-            </address>
-          </div>
-          <div v-if="order.notes" class="admin-address">
-            <span class="admin-label">Customer notes</span>
-            <p class="admin-note">{{ order.notes }}</p>
-          </div>
         </section>
 
         <section class="admin-card admin-fulfilment-card">
@@ -313,6 +209,53 @@
             </div>
           </div>
         </section>
+      </div>
+
+      <div class="admin-order-side">
+        <section class="admin-card admin-customer-card">
+          <div class="admin-card-head">
+            <h2>Customer</h2>
+          </div>
+          <div class="admin-customer">
+            <span class="admin-avatar" aria-hidden="true">{{ initials }}</span>
+            <div class="admin-customer-copy">
+              <strong>{{ order.name }}</strong>
+              <span>{{ order.city }}, {{ order.country }}</span>
+            </div>
+          </div>
+          <ul class="admin-contact">
+            <li v-if="order.email">
+              <a :href="`mailto:${order.email}`">
+                <AdminIcon name="mail" :size="17" />
+                <span>{{ order.email }}</span>
+              </a>
+            </li>
+            <li>
+              <a :href="`tel:${order.phone}`">
+                <AdminIcon name="phone" :size="17" />
+                <span>{{ order.phone }}</span>
+              </a>
+            </li>
+            <li>
+              <a :href="waLink(order.phone)" target="_blank" rel="noopener">
+                <AdminIcon name="phone" :size="17" />
+                <span>WhatsApp</span>
+              </a>
+            </li>
+          </ul>
+          <div class="admin-address">
+            <span class="admin-label">Shipping address</span>
+            <address>
+              <template v-if="order.address">{{ order.address }}<br></template>
+              {{ order.city }}<template v-if="order.postalCode">, {{ order.postalCode }}</template><br>
+              {{ order.country }}
+            </address>
+          </div>
+          <div v-if="order.notes" class="admin-address">
+            <span class="admin-label">Customer notes</span>
+            <p class="admin-note">{{ order.notes }}</p>
+          </div>
+        </section>
 
         <section class="admin-card admin-timeline-card">
           <div class="admin-card-head">
@@ -360,7 +303,6 @@
 <script setup lang="ts">
 import type { AdminOrder, OrderItem } from '#shared/utils/order'
 import { ORDER_CANCEL_REASONS } from '#shared/utils/order'
-import { formatMargin, orderMoney } from '#shared/utils/profit'
 import { PRODUCTS, formatPrice } from '~/data/products'
 
 definePageMeta({ layout: 'admin' })
@@ -400,33 +342,6 @@ const orderItems = computed<OrderItem[]>(() => {
 })
 
 const itemCount = computed(() => orderItems.value.reduce((sum, item) => sum + item.qty, 0))
-
-const money = computed(() => {
-  if (!order.value) {
-    return { courierCost: null, productMargin: null, shippingMargin: null, profit: null }
-  }
-  return orderMoney({
-    total: order.value.total,
-    subtotal: order.value.subtotal,
-    shippingCharged: order.value.shippingCharged,
-    cogsTotal: order.value.cogsTotal,
-    deliveryExtra: order.value.deliveryExtra,
-  })
-})
-
-const courierCost = computed(() => money.value.courierCost)
-const productMargin = computed(() => money.value.productMargin)
-const shippingMargin = computed(() => money.value.shippingMargin)
-const profit = computed(() => {
-  if (!order.value) return null
-  if (order.value.status === 'cancelled') return order.value.profit ?? null
-  return money.value.profit
-})
-const marginPct = computed(() => {
-  if (!order.value || profit.value === null || order.value.total <= 0) return null
-  return Math.round((profit.value / order.value.total) * 1000) / 10
-})
-const savedDeliveryExtra = computed(() => order.value?.deliveryExtra ?? null)
 
 const postexCharge = computed(() => {
   if (!order.value || deliveryExtra.value === '') return null
@@ -486,19 +401,6 @@ function formatDate(value: string | Date): string {
     hour: '2-digit',
     minute: '2-digit',
   })
-}
-
-function formatSigned(value: number): string {
-  return `${value > 0 ? '+' : ''}${formatPrice(value)}`
-}
-
-function formatMaybePrice(value: number | null): string {
-  return value === null ? '—' : formatPrice(value)
-}
-
-function marginClass(value: number | null): string {
-  if (value === null) return ''
-  return value < 0 ? 'profit-negative' : 'profit-positive'
 }
 
 function waLink(phone: string, message?: string): string {
