@@ -257,6 +257,60 @@
           </div>
         </section>
 
+        <section class="admin-card admin-source-card">
+          <div class="admin-card-head">
+            <div>
+              <h2>Source</h2>
+              <p class="admin-card-sub">Where this order came from.</p>
+            </div>
+            <span v-if="source?.isPaid" class="admin-badge admin-badge-source">Paid</span>
+          </div>
+
+          <div class="admin-source-main">
+            <strong>{{ source?.label || 'Direct' }}</strong>
+            <span v-if="source?.medium">{{ source.medium }}</span>
+          </div>
+
+          <dl class="admin-dl">
+            <div v-if="source?.campaign">
+              <dt>Campaign</dt>
+              <dd>{{ source.campaign }}</dd>
+            </div>
+            <div v-if="source?.content">
+              <dt>Content</dt>
+              <dd>{{ source.content }}</dd>
+            </div>
+            <div v-if="source?.term">
+              <dt>Term</dt>
+              <dd>{{ source.term }}</dd>
+            </div>
+            <div v-if="source?.referrerHost">
+              <dt>Referrer</dt>
+              <dd>{{ source.referrerHost }}</dd>
+            </div>
+            <div v-if="source?.landingPage">
+              <dt>Landing page</dt>
+              <dd>{{ source.landingPage }}</dd>
+            </div>
+            <div v-if="source?.clickId">
+              <dt>Click ID</dt>
+              <dd>{{ source.clickId }}</dd>
+            </div>
+            <div v-if="source?.hearAboutUs">
+              <dt>Customer said</dt>
+              <dd>{{ source.hearAboutUs }}</dd>
+            </div>
+            <div>
+              <dt>Order source</dt>
+              <dd>{{ orderSourceLabel }}</dd>
+            </div>
+          </dl>
+
+          <p v-if="!source?.hasAttribution" class="admin-hint">
+            No UTM parameters captured. The customer arrived directly or from an untagged link.
+          </p>
+        </section>
+
         <section class="admin-card admin-timeline-card">
           <div class="admin-card-head">
             <h2>Timeline</h2>
@@ -303,6 +357,7 @@
 <script setup lang="ts">
 import type { AdminOrder, OrderItem } from '#shared/utils/order'
 import { ORDER_CANCEL_REASONS } from '#shared/utils/order'
+import { orderSourceSummary } from '#shared/utils/source'
 import { PRODUCTS, formatPrice } from '~/data/products'
 
 definePageMeta({ layout: 'admin' })
@@ -342,6 +397,11 @@ const orderItems = computed<OrderItem[]>(() => {
 })
 
 const itemCount = computed(() => orderItems.value.reduce((sum, item) => sum + item.qty, 0))
+const source = computed(() => (order.value ? orderSourceSummary(order.value) : null))
+const orderSourceLabel = computed(() => {
+  const value = order.value?.orderSource || 'website'
+  return value.charAt(0).toUpperCase() + value.slice(1)
+})
 
 const postexCharge = computed(() => {
   if (!order.value || deliveryExtra.value === '') return null

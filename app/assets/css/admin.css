@@ -1011,6 +1011,30 @@
   color: var(--a-faint);
 }
 
+/* ---------- Order source ---------- */
+.admin-source-main {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  margin-bottom: .7rem;
+}
+.admin-source-main strong {
+  font-size: .95rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.admin-source-main span {
+  font-size: .76rem;
+  color: var(--a-muted);
+}
+.admin-badge-source {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.admin-source-card .admin-dl dd {
+  overflow-wrap: anywhere;
+}
+
 /* ---------- Settings ---------- */
 .admin-settings-table-wrap {
   max-width: 100%;
@@ -1063,6 +1087,47 @@
   margin-top: 1rem;
 }
 .admin-settings-actions .admin-hint { margin-top: 0; }
+
+.admin-utm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+  margin-top: .9rem;
+}
+.admin-utm-wide { grid-column: 1 / -1; }
+.admin-utm-preview {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-top: 1rem;
+  padding: .7rem .85rem;
+  background: var(--a-surface-soft);
+  border: 1px solid var(--a-border);
+  border-radius: 10px;
+}
+.admin-utm-preview code {
+  flex: 1;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .78rem;
+  line-height: 1.45;
+  color: var(--a-text);
+  overflow-wrap: anywhere;
+}
+.admin-utm-preview .btn { flex-shrink: 0; }
+.admin-hint code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .76rem;
+  color: var(--a-text);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 699px) {
+  .admin-utm-grid { grid-template-columns: minmax(0, 1fr); }
+  .admin-utm-wide { grid-column: auto; }
+  .admin-utm-preview { flex-direction: column; align-items: stretch; }
+  .admin-utm-preview .btn { width: 100%; }
+}
 
 /* ---------- Reports ---------- */
 .admin-report-bar {
@@ -1307,6 +1372,7 @@
   .admin-notes-card,
   .admin-profit-card,
   .admin-fulfilment-card,
+  .admin-source-card,
   .admin-timeline-card { order: initial; }
 
   .admin-dashboard-grid {
@@ -1402,6 +1468,7 @@
 
   .admin-profit-card { order: 4; }
   .admin-fulfilment-card { order: 5; }
+  .admin-source-card { order: 6; }
   .admin-timeline-card { order: 7; }
   .admin-notes-card { order: 8; }
 }

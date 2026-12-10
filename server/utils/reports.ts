@@ -7,6 +7,7 @@ import {
   type NormalizedLocation,
 } from '#shared/utils/locations'
 import { normalizePhone } from '#shared/utils/phone'
+import { orderSourceSummary } from '#shared/utils/source'
 import type {
   CampaignRow,
   CampaignsReport,
@@ -406,8 +407,9 @@ function buildCampaigns(orders: ReportOrder[]): CampaignsReport {
   const hearMap = new Map<string, HearAgg>()
 
   for (const order of orders) {
-    const source = order.utmSource?.trim() || (order.referrer ? 'Referral' : 'Direct')
-    const campaign = order.utmCampaign?.trim() || '—'
+    const attribution = orderSourceSummary(order)
+    const source = attribution.channel
+    const campaign = attribution.campaign || '—'
     const sourceKey = source.toLowerCase()
     const campaignKey = `${sourceKey}|${campaign.toLowerCase()}`
 

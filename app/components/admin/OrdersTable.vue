@@ -12,8 +12,8 @@
         <span class="admin-avatar admin-avatar-sm" aria-hidden="true">{{ initials(order.name) }}</span>
         <span class="admin-order-row-body">
           <span class="admin-order-row-name">{{ order.name }}</span>
-          <span class="admin-order-row-meta">
-            #{{ order.id }} · {{ formatDate(order.createdAt) }} · {{ order.city }}
+          <span class="admin-order-row-meta" :title="sourceLabel(order)">
+            #{{ order.id }} · {{ formatDate(order.createdAt) }} · {{ order.city }} · {{ sourceLabel(order) }}
             <template v-if="order.trackingNumber"> · {{ order.trackingNumber }}</template>
           </span>
         </span>
@@ -36,6 +36,7 @@
 
 <script setup lang="ts">
 import type { AdminOrder } from '#shared/utils/order'
+import { orderSourceLabel } from '#shared/utils/source'
 import { formatPrice } from '~/data/products'
 
 defineProps<{
@@ -47,6 +48,10 @@ function formatDate(value: string | Date): string {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return String(value)
   return date.toLocaleDateString('en-PK', { day: 'numeric', month: 'short' })
+}
+
+function sourceLabel(order: AdminOrder): string {
+  return orderSourceLabel(order)
 }
 
 function initials(name: string): string {
