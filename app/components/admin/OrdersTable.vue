@@ -14,10 +14,18 @@
           <span class="admin-order-row-name">{{ order.name }}</span>
           <span class="admin-order-row-meta">
             #{{ order.id }} · {{ formatDate(order.createdAt) }} · {{ order.city }}
+            <template v-if="order.trackingNumber"> · {{ order.trackingNumber }}</template>
           </span>
         </span>
         <span class="admin-order-row-side">
           <span class="admin-order-row-total">{{ formatPrice(order.total) }}</span>
+          <span
+            class="admin-order-row-profit"
+            :class="{ 'is-loss': (order.profit ?? 0) < 0, 'is-muted': order.profit == null }"
+            :title="order.profit == null ? 'Profit pending delivery charge' : 'Profit'"
+          >
+            {{ order.profit == null ? '—' : formatPrice(order.profit) }}
+          </span>
           <AdminStatusBadge :status="order.status" />
         </span>
         <AdminIcon name="chevron-right" :size="18" class="admin-order-row-chevron" />

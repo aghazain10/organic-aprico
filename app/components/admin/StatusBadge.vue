@@ -6,17 +6,10 @@
 </template>
 
 <script setup lang="ts">
-import { ORDER_STATUS_LABELS, ORDER_STATUSES, type OrderStatus } from '#shared/utils/order'
+import { ORDER_STATUS_LABELS, normalizeOrderStatus } from '#shared/utils/order'
 
 const props = defineProps<{ status: string }>()
 
-const normalized = computed<OrderStatus>(() =>
-  (ORDER_STATUSES as readonly string[]).includes(props.status)
-    ? (props.status as OrderStatus)
-    : 'pending',
-)
-
-const label = computed(() =>
-  ORDER_STATUS_LABELS[normalized.value] || props.status,
-)
+const normalized = computed(() => normalizeOrderStatus(props.status))
+const label = computed(() => ORDER_STATUS_LABELS[normalized.value] || props.status)
 </script>

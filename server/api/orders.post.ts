@@ -4,6 +4,8 @@ import { findVariant } from '#shared/utils/catalog'
 import { FREE_DROPS_PROMO, promoGiftQty } from '#shared/utils/promotions'
 import type { OrderItem } from '#shared/utils/order'
 import { sendOrderConfirmation, sendAdminOrderNotification } from '../utils/mailer'
+import { costForVariant, getCostMap } from '../utils/costing'
+import { logOrderEvent } from '../utils/events'
 
 interface OrderBody {
   name: string
@@ -40,6 +42,7 @@ export default defineEventHandler(async (event) => {
 
   // Never trust prices or gift lines from the browser. Rebuild the paid lines
   // from the catalogue, then attach the promotion gift server-side.
+  const costMap = await getCostMap()
   const paidItems: OrderItem[] = []
   for (const item of body.items) {
     if (item.gift) continue
@@ -51,7 +54,15 @@ export default defineEventHandler(async (event) => {
     if (!Number.isFinite(qty) || qty < 1 || qty > 99) {
       throw createError({ statusCode: 400, statusMessage: 'Invalid quantity in cart' })
     }
-    paidItems.push({ product: item.product, size: item.size, qty, price: variant.price })
+    const cost = costForVariant(costMap, item.product, item.size)
+    paidItems.push({
+      product: item.product,
+      size: item.size,
+      qty,
+      price: variant.price,
+      cost: cost.unitCost,
+      costEstimated: cost.isEstimated,
+    })
   }
 
   if (!paidItems.length) {
@@ -59,6 +70,9 @@ export default defineEventHandler(async (event) => {
   }
 
   const giftQty = promoGiftQty(paidItems)
+  const giftCost = giftQty > 0
+    ? costForVariant(costMap, FREE_DROPS_PROMO.giftProduct, FREE_DROPS_PROMO.giftSize)
+    : null
   const orderItems: OrderItem[] = giftQty > 0
     ? [
         ...paidItems,
@@ -67,13 +81,21 @@ export default defineEventHandler(async (event) => {
           size: FREE_DROPS_PROMO.giftSize,
           qty: giftQty,
           price: 0,
+          cost: giftCost?.unitCost ?? 0,
+          costEstimated: giftCost?.isEstimated ?? true,
           gift: true,
         },
       ]
     : paidItems
 
   const subtotal = paidItems.reduce((sum, item) => sum + item.price * item.qty, 0)
-  const total = subtotal + shippingFor(body.country, body.city)
+  const shippingCharged = shippingFor(body.country, body.city)
+  const total = subtotal + shippingCharged
+  const cogsTotal = orderItems.reduce(
+    (sum, item) => sum + (item.cost ?? 0) * item.qty,
+    0,
+  )
+  const costEstimated = orderItems.some((item) => item.costEstimated)
 
   const order = await prisma.order.create({
     data: {
@@ -87,9 +109,20 @@ export default defineEventHandler(async (event) => {
       paymentMethod: body.paymentMethod,
       notes: body.notes || null,
       items: orderItems,
+      subtotal,
+      shippingCharged,
       total,
+      cogsTotal,
+      costEstimated,
     },
   })
+
+  await logOrderEvent(
+    order.id,
+    'created',
+    `Order placed${costEstimated ? ' (product costs are estimates)' : ''}`,
+    { total, subtotal, shippingCharged, cogsTotal },
+  )
 
   // Send the customer confirmation (BCCs Trustpilot AFS for a verified review
   // invitation) and an admin notification to info@organicaprico.com. Failures

@@ -12,7 +12,7 @@ model Order {
   // to 10001 (see prisma/setup.sql) so the first order on a fresh database is
   // 10001 and continues 10002, 10003 … The 10000 orders placed on the previous
   // stores keep their own numbering and are not imported here.
-  id            Int      @id @default(autoincrement())
+  id            Int     @id @default(autoincrement())
   name          String
   email         String
   phone         String
@@ -21,13 +21,83 @@ model Order {
   country       String
   postalCode    String?
   paymentMethod String
-  status        String   @default("pending")
-  notes         String?  @db.Text
+  status        String  @default("pending")
+  notes         String? @db.Text
   items         Json
   total         Int
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+
+  // Money snapshot. `subtotal` is the paid product value, `shippingCharged`
+  // is what the customer paid for delivery (currently Rs 250 in Pakistan).
+  // `cogsTotal` is the all-in product cost (including packaging) and the free
+  // gift. `deliveryExtra` is the amount Postex charged above the shipping fee
+  // (negative when it charged less). `courierCost` is the full Postex charge,
+  // i.e. shippingCharged + deliveryExtra.
+  subtotal        Int     @default(0)
+  shippingCharged Int     @default(0)
+  cogsTotal       Int?
+  deliveryExtra   Int?
+  courierCost     Int?
+  profit          Int?
+  costEstimated   Boolean @default(false)
+
+  // Fulfilment. Tracking entry moves the order to `shipped` and records the
+  // dispatch time. `trackingEmailSentAt` makes the customer email idempotent.
+  courier             String?
+  trackingNumber      String?
+  trackingUrl         String?
+  confirmedAt         DateTime?
+  confirmedVia        String?
+  dispatchedAt        DateTime?
+  deliveredAt         DateTime?
+  cancelledAt         DateTime?
+  cancelReason        String?
+  trackingEmailSentAt DateTime?
+  trackingEmailCount  Int       @default(0)
+  internalNotes       String?   @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  events OrderEvent[]
 
   @@index([status])
   @@index([createdAt])
+  @@index([trackingNumber])
+  @@index([city])
+}
+
+/**
+ * Internal all-in cost per sellable variant (product + packaging + other).
+ * Seeded with a 20% product-margin placeholder until exact costs are supplied.
+ * Each order snapshots the cost into its items, so historical profit does not
+ * change when these rows are updated.
+ */
+model ProductCost {
+  id          Int      @id @default(autoincrement())
+  product     String
+  size        String
+  unitCost    Int
+  isEstimated Boolean  @default(true)
+  notes       String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([product, size])
+}
+
+/**
+ * Immutable activity trail shown on the order page.
+ */
+model OrderEvent {
+  id        Int      @id @default(autoincrement())
+  orderId   Int
+  type      String
+  message   String   @db.Text
+  meta      Json?
+  actor     String?  @default("admin")
+  createdAt DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt])
 }

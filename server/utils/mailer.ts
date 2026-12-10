@@ -33,6 +33,17 @@ export interface OrderEmailPayload {
   total: number
 }
 
+export interface TrackingEmailPayload extends OrderEmailPayload {
+  trackingNumber: string
+  trackingUrl?: string | null
+  courier?: string | null
+}
+
+export interface MailResult {
+  ok: boolean
+  error?: string
+}
+
 function formatPrice(n: number): string {
   return `Rs ${n.toLocaleString('en-PK')}`
 }
@@ -263,6 +274,161 @@ function buildAdminText(order: OrderEmailPayload): string {
   ]
     .filter((line) => line !== '')
     .join('\n')
+}
+
+function courierLabel(courier?: string | null): string {
+  if (!courier) return 'Postex'
+  const labels: Record<string, string> = {
+    postex: 'Postex',
+    lahore_rider: 'Lahore same-day rider',
+    dhl: 'DHL',
+    other: 'Courier',
+  }
+  return labels[courier] || courier
+}
+
+function buildTrackingHtml(order: TrackingEmailPayload): string {
+  const shippingAddress = [
+    order.address,
+    order.city,
+    order.country,
+    order.postalCode || '',
+  ]
+    .filter(Boolean)
+    .map((line) => escapeHtml(String(line)))
+    .join('<br>')
+
+  const trackingUrl = order.trackingUrl?.trim() || ''
+  const trackButton = trackingUrl
+    ? `<p style="margin:18px 0 0;"><a href="${escapeHtml(trackingUrl)}" style="display:inline-block;background:#1f3a2e;color:#fff;text-decoration:none;padding:11px 20px;border-radius:8px;font-size:14px;font-weight:bold;">Track your parcel</a></p>`
+    : ''
+
+  return `<!doctype html>
+<html>
+  <body style="margin:0;padding:0;background:#f6f4ee;font-family:Arial,Helvetica,sans-serif;color:#243024;">
+    <div style="max-width:600px;margin:0 auto;padding:24px;">
+      <div style="background:#1f3a2e;border-radius:12px 12px 0 0;padding:24px;color:#fff;">
+        <div style="font-size:22px;font-weight:bold;letter-spacing:.5px;">Organic Aprico</div>
+        <div style="font-size:13px;opacity:.8;margin-top:4px;">Pure Himalayan Shilajit from Skardu</div>
+      </div>
+      <div style="background:#fff;padding:28px;border-radius:0 0 12px 12px;">
+        <h1 style="font-size:20px;margin:0 0 8px;">Your order #${order.id} is on its way</h1>
+        <p style="margin:0 0 20px;line-height:1.5;color:#444;">
+          Hi ${escapeHtml(order.name)}, we've handed your parcel to ${escapeHtml(courierLabel(order.courier))}. Use the tracking number below to follow it.
+        </p>
+
+        <div style="padding:16px 18px;background:#faf5e6;border-left:3px solid #b07d18;border-radius:6px;">
+          <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a6a1f;font-weight:bold;">Tracking number</div>
+          <div style="font-size:20px;font-weight:bold;letter-spacing:.04em;margin-top:4px;color:#243024;">${escapeHtml(order.trackingNumber)}</div>
+        </div>
+        ${trackButton}
+
+        <table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:24px;">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding-bottom:8px;border-bottom:2px solid #1f3a2e;">Item</th>
+              <th style="text-align:center;padding-bottom:8px;border-bottom:2px solid #1f3a2e;">Qty</th>
+              <th style="text-align:right;padding-bottom:8px;border-bottom:2px solid #1f3a2e;">Total</th>
+            </tr>
+          </thead>
+          <tbody>${buildItemRows(order.items)}</tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2" style="padding:12px 0 0;text-align:right;font-weight:bold;">${order.paymentMethod === 'cod' ? 'Cash on delivery' : 'Order total'}</td>
+              <td style="padding:12px 0 0;text-align:right;font-weight:bold;">${formatPrice(order.total)}</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid #eee;font-size:14px;line-height:1.6;color:#444;">
+          <p style="margin:0 0 6px;"><strong>Deliver to:</strong><br>${shippingAddress}</p>
+          <p style="margin:0;"><strong>Payment method:</strong> ${escapeHtml(paymentLabel(order.paymentMethod))}</p>
+        </div>
+
+        <p style="margin:24px 0 0;font-size:14px;line-height:1.6;color:#444;">
+          Please keep the exact amount ready for the rider. Questions about your order? Reply to this email or WhatsApp us at
+          <a href="https://wa.me/923311116915" style="color:#1f3a2e;">+92 331 1116915</a>.
+        </p>
+      </div>
+      <div style="text-align:center;color:#8a8a8a;font-size:12px;padding:16px 0;">
+        Organic Aprico · Lahore Organic Village, D.H.A. Main Blvd, Lahore<br>
+        info@organicaprico.com · organicaprico.com
+      </div>
+    </div>
+  </body>
+</html>`
+}
+
+function buildTrackingText(order: TrackingEmailPayload): string {
+  const lines = order.items.map(
+    (item) =>
+      `- ${productName(item.product)} ${item.size}${item.gift ? ' — FREE GIFT' : ''} x ${item.qty} = ${item.gift ? 'FREE' : formatPrice(item.price * item.qty)}`,
+  )
+  return [
+    `Your order #${order.id} is on its way.`,
+    '',
+    `Hi ${order.name}, we've handed your parcel to ${courierLabel(order.courier)}.`,
+    '',
+    `Tracking number: ${order.trackingNumber}`,
+    ...(order.trackingUrl ? [`Track your parcel: ${order.trackingUrl}`] : []),
+    '',
+    ...lines,
+    '',
+    `${order.paymentMethod === 'cod' ? 'Cash on delivery' : 'Order total'}: ${formatPrice(order.total)}`,
+    `Payment method: ${paymentLabel(order.paymentMethod)}`,
+    '',
+    'Deliver to:',
+    order.address,
+    order.city,
+    order.country,
+    order.postalCode || '',
+    '',
+    'Please keep the exact amount ready for the rider.',
+    'Questions? Reply to this email or WhatsApp +92 331 1116915.',
+    '',
+    'Organic Aprico · organicaprico.com',
+  ]
+    .filter((line) => line !== '')
+    .join('\n')
+}
+
+/**
+ * Sends the tracking number to the customer. Deliberately does NOT BCC
+ * Trustpilot (only the initial confirmation triggers the review invitation)
+ * and never includes the courier cost, delivery deficit or profit.
+ */
+export async function sendTrackingEmail(order: TrackingEmailPayload): Promise<MailResult> {
+  const apiKey = process.env.RESEND_API_KEY
+  const to = order.email?.trim()
+
+  if (!apiKey) {
+    console.warn('[mailer] RESEND_API_KEY not set — skipping tracking email')
+    return { ok: false, error: 'Email service is not configured.' }
+  }
+  if (!to) {
+    return { ok: false, error: 'No email address on this order.' }
+  }
+
+  try {
+    const resend = new Resend(apiKey)
+    const { error } = await resend.emails.send({
+      from: process.env.MAIL_FROM || DEFAULT_FROM,
+      to,
+      replyTo: REPLY_TO,
+      subject: `Order #${order.id} shipped — tracking inside`,
+      html: buildTrackingHtml(order),
+      text: buildTrackingText(order),
+    })
+
+    if (error) {
+      console.error('[mailer] Resend returned an error (tracking):', error)
+      return { ok: false, error: error.message || 'Email provider rejected the message.' }
+    }
+    return { ok: true }
+  } catch (err) {
+    console.error('[mailer] Failed to send tracking email:', err)
+    return { ok: false, error: 'Could not reach the email service.' }
+  }
 }
 
 /**

@@ -21,6 +21,7 @@
             @click="setStatus(opt.value)"
           >
             {{ opt.label }}
+            <span v-if="opt.value && counts[opt.value]" class="admin-filter-count">{{ counts[opt.value] }}</span>
           </button>
         </div>
       </div>
@@ -30,10 +31,15 @@
           v-model="searchInput"
           type="search"
           class="admin-search"
-          placeholder="Search name, email, phone or order ID"
+          placeholder="Search name, phone, order ID or tracking"
           aria-label="Search orders"
         >
       </div>
+    </div>
+
+    <div v-if="filter === 'missing_delivery'" class="admin-inline-note">
+      Showing shipped or delivered orders with no delivery charge. Enter the extra COD amount on each order so profit is complete.
+      <NuxtLink to="/admin/orders" class="text-link">Clear filter</NuxtLink>
     </div>
 
     <section class="admin-card admin-list-card">
@@ -64,6 +70,7 @@ const statusOptions = [
 
 const search = computed(() => (typeof route.query.search === 'string' ? route.query.search : ''))
 const status = computed(() => (typeof route.query.status === 'string' ? route.query.status : ''))
+const filter = computed(() => (typeof route.query.filter === 'string' ? route.query.filter : ''))
 const page = computed(() => Math.max(1, Number(route.query.page) || 1))
 
 const searchInput = ref(search.value)
@@ -79,6 +86,7 @@ interface OrdersResponse {
   total: number
   page: number
   pageCount: number
+  counts: Record<string, number>
 }
 
 const { data, pending } = await useFetch<OrdersResponse>('/api/admin/orders', {
@@ -87,19 +95,21 @@ const { data, pending } = await useFetch<OrdersResponse>('/api/admin/orders', {
     page: page.value,
     status: status.value || undefined,
     search: search.value || undefined,
+    filter: filter.value || undefined,
   })),
 })
 
 const orders = computed(() => data.value?.orders ?? [])
 const total = computed(() => data.value?.total ?? 0)
 const pageCount = computed(() => data.value?.pageCount ?? 1)
+const counts = computed(() => data.value?.counts ?? {})
 
 function updateQuery(patch: Record<string, string | number | undefined>) {
   router.replace({ query: { ...route.query, ...patch } })
 }
 
 function setStatus(value: string) {
-  updateQuery({ status: value || undefined, page: undefined })
+  updateQuery({ status: value || undefined, filter: undefined, page: undefined })
 }
 
 function setPage(value: number) {

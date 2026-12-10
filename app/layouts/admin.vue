@@ -18,6 +18,10 @@
           <AdminIcon name="orders" :size="19" />
           Orders
         </NuxtLink>
+        <NuxtLink to="/admin/settings" class="admin-nav-item" active-class="active">
+          <AdminIcon name="settings" :size="19" />
+          Settings
+        </NuxtLink>
         <a href="/" target="_blank" rel="noopener" class="admin-nav-item">
           <AdminIcon name="store" :size="19" />
           View store
@@ -57,6 +61,10 @@
         <AdminIcon name="orders" :size="21" />
         <span>Orders</span>
       </NuxtLink>
+      <NuxtLink to="/admin/settings" class="admin-tab" active-class="active">
+        <AdminIcon name="settings" :size="21" />
+        <span>Settings</span>
+      </NuxtLink>
       <a href="/" target="_blank" rel="noopener" class="admin-tab">
         <AdminIcon name="store" :size="21" />
         <span>Store</span>
@@ -77,6 +85,7 @@ const pageTitle = computed(() => {
   if (route.path === '/admin') return 'Dashboard'
   if (route.path === '/admin/orders') return 'Orders'
   if (route.path.startsWith('/admin/orders/')) return `Order #${route.params.id}`
+  if (route.path === '/admin/settings') return 'Settings'
   return 'Admin'
 })
 
