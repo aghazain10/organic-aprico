@@ -33,6 +33,16 @@
         Call
       </a>
       <button
+        v-if="canUndoConfirm"
+        type="button"
+        class="btn btn-ghost"
+        :disabled="busy"
+        @click="undoConfirm"
+      >
+        <AdminIcon name="undo" :size="17" />
+        Undo confirmation
+      </button>
+      <button
         v-if="canDeliver"
         type="button"
         class="btn btn-primary"
@@ -412,6 +422,7 @@ const postexCharge = computed(() => {
 })
 
 const canConfirm = computed(() => order.value?.status === 'pending')
+const canUndoConfirm = computed(() => order.value?.status === 'confirmed')
 const canDeliver = computed(() => order.value?.status === 'shipped')
 const canCancel = computed(() =>
   ['pending', 'confirmed', 'shipped'].includes(order.value?.status ?? ''),
@@ -483,6 +494,26 @@ async function confirmOrder() {
     toast.show('Order confirmed')
   } catch (e: any) {
     toast.show(e?.data?.statusMessage || 'Failed to confirm order')
+  } finally {
+    busy.value = false
+  }
+}
+
+async function undoConfirm() {
+  if (typeof window !== 'undefined' && !window.confirm('Move this order back to pending?')) {
+    return
+  }
+
+  busy.value = true
+  try {
+    const updated = await $fetch<AdminOrder>(`/api/admin/orders/${id}/unconfirm`, {
+      method: 'POST',
+    })
+    order.value = updated
+    await refresh()
+    toast.show('Order moved back to pending')
+  } catch (e: any) {
+    toast.show(e?.data?.statusMessage || 'Failed to undo confirmation')
   } finally {
     busy.value = false
   }

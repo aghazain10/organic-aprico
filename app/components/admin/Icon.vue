@@ -80,6 +80,10 @@
     <template v-else-if="name === 'x'">
       <path d="M6 6l12 12M18 6 6 18" />
     </template>
+    <template v-else-if="name === 'undo'">
+      <path d="M9 14 4 9l5-5" />
+      <path d="M4 9h10a6 6 0 0 1 0 12h-1" />
+    </template>
     <template v-else-if="name === 'chart'">
       <path d="M4 20V10" />
       <path d="M10 20V4" />
