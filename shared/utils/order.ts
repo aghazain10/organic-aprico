@@ -79,6 +79,26 @@ export interface AdminOrder {
   items: OrderItem[] | unknown
   total: number
 
+  phoneNormalized?: string | null
+  cityNormalized?: string | null
+  province?: string | null
+  countryCode?: string | null
+
+  orderSource?: string
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
+  utmContent?: string | null
+  utmTerm?: string | null
+  fbclid?: string | null
+  gclid?: string | null
+  ttclid?: string | null
+  referrer?: string | null
+  landingPage?: string | null
+  hearAboutUs?: string | null
+  isRepeatCustomer?: boolean
+  customerId?: number | null
+
   subtotal: number
   shippingCharged: number
   cogsTotal?: number | null

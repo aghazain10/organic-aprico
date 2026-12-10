@@ -26,6 +26,14 @@ model Order {
   items         Json
   total         Int
 
+  // Location normalisation. `city` stays exactly as the customer typed it;
+  // `cityNormalized` and `province` are derived for reporting. Province is
+  // deliberately nullable: unknown cities and international orders have none.
+  phoneNormalized String?
+  cityNormalized  String?
+  province        String?
+  countryCode     String?
+
   // Money snapshot. `subtotal` is the paid product value, `shippingCharged`
   // is what the customer paid for delivery (currently Rs 250 in Pakistan).
   // `cogsTotal` is the all-in product cost (including packaging) and the free
@@ -55,6 +63,26 @@ model Order {
   trackingEmailCount  Int       @default(0)
   internalNotes       String?   @db.Text
 
+  // Attribution captured on the storefront (first touch, 90-day window).
+  orderSource      String  @default("website")
+  utmSource        String?
+  utmMedium        String?
+  utmCampaign      String?
+  utmContent       String?
+  utmTerm          String?
+  fbclid           String?
+  gclid            String?
+  ttclid           String?
+  referrer         String?
+  landingPage      String?
+  hearAboutUs      String?
+  isRepeatCustomer Boolean @default(false)
+
+  // Customer identity is keyed by normalised phone so repeat orders and
+  // cancellation history can be reported without relying on email.
+  customerId Int?
+  customer   Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -64,6 +92,33 @@ model Order {
   @@index([createdAt])
   @@index([trackingNumber])
   @@index([city])
+  @@index([phoneNormalized])
+  @@index([cityNormalized])
+  @@index([countryCode])
+  @@index([utmCampaign])
+  @@index([customerId])
+}
+
+/**
+ * One row per normalised phone number. Financial totals are derived from the
+ * order reports, so this table stays a lightweight identity/recency record.
+ */
+model Customer {
+  id              Int       @id @default(autoincrement())
+  phoneNormalized String    @unique
+  name            String
+  email           String?
+  city            String?
+  country         String?
+  firstOrderAt    DateTime?
+  lastOrderAt     DateTime?
+  orderCount      Int       @default(0)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  orders Order[]
+
+  @@index([lastOrderAt])
 }
 
 /**

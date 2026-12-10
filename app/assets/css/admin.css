@@ -1064,6 +1064,143 @@
 }
 .admin-settings-actions .admin-hint { margin-top: 0; }
 
+/* ---------- Reports ---------- */
+.admin-report-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .9rem 1.2rem;
+  margin-bottom: 1rem;
+}
+.admin-report-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.admin-report-preset {
+  padding: .38rem .7rem;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--a-muted);
+  background: var(--a-surface-soft);
+  border: 1px solid var(--a-border);
+  border-radius: 999px;
+}
+.admin-report-preset:hover {
+  color: var(--a-text);
+  border-color: var(--a-border-strong);
+}
+.admin-report-dates {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+.admin-date-field {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+.admin-date-field span {
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--a-muted);
+}
+.admin-date-field input,
+.admin-date-field select {
+  height: 38px;
+  padding: 0 .6rem;
+  font: inherit;
+  font-size: .84rem;
+  color: var(--a-text);
+  background: var(--a-surface);
+  border: 1px solid var(--a-border-strong);
+  border-radius: 8px;
+}
+.admin-date-field input:focus,
+.admin-date-field select:focus {
+  outline: none;
+  border-color: var(--a-gold);
+  box-shadow: 0 0 0 3px rgba(138, 106, 31, .12);
+}
+
+.admin-report-note {
+  margin: 0 0 1rem;
+  padding: .65rem .85rem;
+  font-size: .8rem;
+  line-height: 1.5;
+  color: var(--a-muted);
+  background: var(--a-surface-soft);
+  border: 1px solid var(--a-border);
+  border-radius: 9px;
+}
+
+.admin-report-table-wrap {
+  max-width: 100%;
+  max-height: 70vh;
+  margin-top: .8rem;
+  overflow: auto;
+  border: 1px solid var(--a-border);
+  border-radius: 10px;
+}
+.admin-report-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: .82rem;
+}
+.admin-report-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: .55rem .6rem;
+  text-align: left;
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--a-muted);
+  background: var(--a-surface-soft);
+  border-bottom: 1px solid var(--a-border-strong);
+  white-space: nowrap;
+}
+.admin-report-table td {
+  padding: .55rem .6rem;
+  vertical-align: top;
+  color: var(--a-text);
+  border-bottom: 1px solid var(--a-border);
+}
+.admin-report-table tbody tr:hover { background: var(--a-surface-soft); }
+.admin-report-table tbody tr:last-child td { border-bottom: 0; }
+.admin-report-table .num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.admin-report-table td small {
+  display: block;
+  margin-top: .1rem;
+  font-size: .7rem;
+  color: var(--a-faint);
+}
+.admin-report-empty {
+  padding: 1.5rem !important;
+  text-align: center !important;
+  color: var(--a-muted) !important;
+}
+.admin-report-loss { color: var(--a-danger) !important; }
+
+@media (max-width: 599px) {
+  .admin-report-bar { align-items: stretch; }
+  .admin-report-dates { width: 100%; }
+  .admin-date-field { flex: 1 1 140px; }
+  .admin-date-field input,
+  .admin-date-field select { width: 100%; }
+}
+
 /* ---------- Login ---------- */
 .admin-login {
   min-height: 100vh;

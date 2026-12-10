@@ -69,7 +69,18 @@
               <div class="field-row">
                 <div class="field">
                   <label for="city">City</label>
-                  <input id="city" v-model="form.city" type="text" required placeholder="Lahore">
+                  <input
+                    id="city"
+                    v-model="form.city"
+                    type="text"
+                    required
+                    placeholder="Lahore"
+                    list="pk-city-list"
+                    autocomplete="address-level2"
+                  >
+                  <datalist v-if="isPakistanCountry" id="pk-city-list">
+                    <option v-for="city in PK_CITY_NAMES" :key="city" :value="city" />
+                  </datalist>
                 </div>
                 <div class="field">
                   <label for="postal">Postal code</label>
@@ -108,6 +119,16 @@
               <div class="field">
                 <label for="notes">Order notes (optional)</label>
                 <textarea id="notes" v-model="form.notes" rows="3" placeholder="Any special instructions?" />
+              </div>
+
+              <div class="field">
+                <label for="hear-about">How did you hear about us? <span class="optional">(optional)</span></label>
+                <select id="hear-about" v-model="form.hearAboutUs">
+                  <option value="">Select one</option>
+                  <option v-for="option in HEAR_ABOUT_US_OPTIONS" :key="option.value" :value="option.value">
+                    {{ option.label }}
+                  </option>
+                </select>
               </div>
             </div>
 
@@ -167,7 +188,9 @@
 
 <script setup lang="ts">
 import { deliveryEstimateFor, shippingFor, isPakistan, isLahoreCity } from '#shared/utils/shipping'
+import { HEAR_ABOUT_US_OPTIONS, PK_CITY_NAMES } from '#shared/utils/locations'
 import { trackBeginCheckout, trackPurchase } from '~/utils/analytics'
+import { getStoredAttribution } from '~/utils/attribution'
 
 const { items, total, clear, hasGift, giftValue, getItemName, getVariantLabel, getVariantPrice, formatPrice } = useCart()
 
@@ -181,6 +204,7 @@ const form = reactive({
   postalCode: '',
   paymentMethod: 'cod' as 'cod' | 'bank_transfer',
   notes: '',
+  hearAboutUs: '',
 })
 
 onMounted(() => {
@@ -223,6 +247,8 @@ async function placeOrder() {
         postalCode: form.postalCode || undefined,
         paymentMethod: form.paymentMethod,
         notes: form.notes || undefined,
+        hearAboutUs: form.hearAboutUs || undefined,
+        attribution: getStoredAttribution(),
         items: items.value.map((i) => ({
           product: i.product,
           size: i.size,

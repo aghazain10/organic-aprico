@@ -6,6 +6,13 @@ import type { OrderItem } from '#shared/utils/order'
 import { sendOrderConfirmation, sendAdminOrderNotification } from '../utils/mailer'
 import { costForVariant, getCostMap } from '../utils/costing'
 import { logOrderEvent } from '../utils/events'
+import { normalizeLocation } from '#shared/utils/locations'
+import { normalizePhone } from '#shared/utils/phone'
+import {
+  sanitizeAttribution,
+  sanitizeHearAboutUs,
+  type AttributionInput,
+} from '../utils/attribution'
 
 interface OrderBody {
   name: string
@@ -17,6 +24,8 @@ interface OrderBody {
   postalCode?: string
   paymentMethod: 'cod' | 'bank_transfer'
   notes?: string
+  hearAboutUs?: string
+  attribution?: AttributionInput | null
   items: Array<OrderItem & { gift?: boolean }>
 }
 
@@ -97,31 +106,81 @@ export default defineEventHandler(async (event) => {
   )
   const costEstimated = orderItems.some((item) => item.costEstimated)
 
-  const order = await prisma.order.create({
-    data: {
-      name: body.name,
-      email: body.email || '',
-      phone: body.phone,
-      address: body.address,
-      city: body.city,
-      country: body.country,
-      postalCode: body.postalCode || null,
-      paymentMethod: body.paymentMethod,
-      notes: body.notes || null,
-      items: orderItems,
-      subtotal,
-      shippingCharged,
-      total,
-      cogsTotal,
-      costEstimated,
-    },
+  const location = normalizeLocation(body.city, body.country)
+  const phoneNormalized = normalizePhone(body.phone, location.countryCode)
+  const hearAboutUs = sanitizeHearAboutUs(body.hearAboutUs)
+  const attribution = sanitizeAttribution(body.attribution)
+
+  const { order, customer } = await prisma.$transaction(async (tx) => {
+    // Upsert the customer first so `orderCount` tells us whether this is a
+    // repeat order. The upsert keeps the latest name/email/address on file.
+    const customer = await tx.customer.upsert({
+      where: { phoneNormalized: phoneNormalized || body.phone.trim() },
+      update: {
+        name: body.name.trim(),
+        email: body.email?.trim() || null,
+        city: location.cityNormalized || null,
+        country: body.country.trim(),
+        orderCount: { increment: 1 },
+        lastOrderAt: new Date(),
+      },
+      create: {
+        phoneNormalized: phoneNormalized || body.phone.trim(),
+        name: body.name.trim(),
+        email: body.email?.trim() || null,
+        city: location.cityNormalized || null,
+        country: body.country.trim(),
+        firstOrderAt: new Date(),
+        lastOrderAt: new Date(),
+        orderCount: 1,
+      },
+    })
+
+    const order = await tx.order.create({
+      data: {
+        name: body.name.trim(),
+        email: body.email?.trim() || '',
+        phone: body.phone.trim(),
+        address: body.address.trim(),
+        city: body.city.trim(),
+        country: body.country.trim(),
+        postalCode: body.postalCode?.trim() || null,
+        paymentMethod: body.paymentMethod,
+        notes: body.notes || null,
+        items: orderItems,
+        subtotal,
+        shippingCharged,
+        total,
+        cogsTotal,
+        costEstimated,
+        phoneNormalized,
+        cityNormalized: location.cityNormalized,
+        province: location.province,
+        countryCode: location.countryCode,
+        orderSource: 'website',
+        ...attribution,
+        hearAboutUs,
+        isRepeatCustomer: customer.orderCount > 1,
+        customerId: customer.id,
+      },
+    })
+
+    return { order, customer }
   })
 
   await logOrderEvent(
     order.id,
     'created',
-    `Order placed${costEstimated ? ' (product costs are estimates)' : ''}`,
-    { total, subtotal, shippingCharged, cogsTotal },
+    `Order placed${costEstimated ? ' (product costs are estimates)' : ''}${customer.orderCount > 1 ? ' · repeat customer' : ''}`,
+    {
+      total,
+      subtotal,
+      shippingCharged,
+      cogsTotal,
+      city: location.cityNormalized,
+      province: location.province,
+      repeat: customer.orderCount > 1,
+    },
   )
 
   // Send the customer confirmation (BCCs Trustpilot AFS for a verified review
