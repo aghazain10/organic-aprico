@@ -94,6 +94,36 @@ const pageTitle = computed(() => {
   return 'Admin'
 })
 
+let lastSessionCheck = 0
+
+async function ensureSession() {
+  // Throttle focus/visibility events; middleware already checks on navigation.
+  if (Date.now() - lastSessionCheck < 5000) return
+  lastSessionCheck = Date.now()
+
+  try {
+    const { authenticated } = await $fetch<{ authenticated: boolean }>('/api/admin/me')
+    if (!authenticated) await router.push('/admin/login')
+  } catch {
+    await router.push('/admin/login')
+  }
+}
+
+function onVisibilityChange() {
+  if (!document.hidden) void ensureSession()
+}
+
+onMounted(() => {
+  window.addEventListener('focus', ensureSession)
+  document.addEventListener('visibilitychange', onVisibilityChange)
+  void ensureSession()
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('focus', ensureSession)
+  document.removeEventListener('visibilitychange', onVisibilityChange)
+})
+
 async function logout() {
   try {
     await $fetch('/api/admin/logout', { method: 'POST' })

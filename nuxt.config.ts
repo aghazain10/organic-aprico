@@ -201,6 +201,8 @@ export default defineNuxtConfig({
     '/checkout': { ssr: false, robots: 'noindex, nofollow', headers: { 'x-robots-tag': 'noindex, nofollow' } },
     '/admin/**': { ssr: false, robots: 'noindex, nofollow', headers: { 'x-robots-tag': 'noindex, nofollow' } },
     '/admin': { ssr: false, robots: 'noindex, nofollow', headers: { 'x-robots-tag': 'noindex, nofollow' } },
+    // Never let a browser or proxy reuse an authenticated admin response.
+    '/api/admin/**': { headers: { 'cache-control': 'no-store' } },
   },
 
   nitro: {

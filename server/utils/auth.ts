@@ -2,7 +2,10 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 import type { H3Event } from 'h3'
 import { ADMIN_SESSION_COOKIE } from '#shared/utils/order'
 
-const SESSION_TTL_SECONDS = 7 * 24 * 60 * 60
+// Admin sessions last 30 days. The cookie is httpOnly and the page re-checks
+// the session when the tab regains focus, so an expired session redirects to
+// the login page instead of rendering an empty dashboard.
+const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60
 
 function getSecret(): string {
   const secret = process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_PASSWORD
