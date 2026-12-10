@@ -113,15 +113,19 @@ function onVisibilityChange() {
   if (!document.hidden) void ensureSession()
 }
 
+let sessionTimer: ReturnType<typeof setInterval> | null = null
+
 onMounted(() => {
   window.addEventListener('focus', ensureSession)
   document.addEventListener('visibilitychange', onVisibilityChange)
+  sessionTimer = setInterval(ensureSession, 10 * 60 * 1000)
   void ensureSession()
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('focus', ensureSession)
   document.removeEventListener('visibilitychange', onVisibilityChange)
+  if (sessionTimer) clearInterval(sessionTimer)
 })
 
 async function logout() {
