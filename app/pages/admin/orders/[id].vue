@@ -15,56 +15,76 @@
     </div>
 
     <div class="admin-actions">
-      <button
-        v-if="canConfirm"
-        type="button"
-        class="btn btn-primary"
-        :disabled="busy"
-        @click="confirmOrder"
-      >
-        <AdminIcon name="check" :size="17" />
-        Confirmed on WhatsApp
-      </button>
-      <a v-if="canConfirm" :href="waConfirmLink" target="_blank" rel="noopener" class="btn btn-ghost">
-        WhatsApp customer
-      </a>
-      <a v-if="canConfirm" :href="`tel:${order.phone}`" class="btn btn-ghost">
-        <AdminIcon name="phone" :size="17" />
-        Call
-      </a>
-      <button
-        v-if="canUndoConfirm"
-        type="button"
-        class="btn btn-ghost"
-        :disabled="busy"
-        @click="undoConfirm"
-      >
-        <AdminIcon name="undo" :size="17" />
-        Undo confirmation
-      </button>
-      <button
-        v-if="canDeliver"
-        type="button"
-        class="btn btn-primary"
-        :disabled="busy"
-        @click="markDelivered"
-      >
-        <AdminIcon name="package" :size="17" />
-        Mark delivered
-      </button>
-      <button
-        v-if="canCancel"
-        type="button"
-        class="btn btn-ghost btn-danger-ghost"
-        :disabled="busy"
-        @click="showCancel = !showCancel"
-      >
-        <AdminIcon name="x" :size="17" />
-        Cancel order
-      </button>
+      <template v-if="editing">
+        <button type="button" class="btn btn-primary" :disabled="savingEdit" @click="saveEdit">
+          {{ savingEdit ? 'Saving…' : 'Save changes' }}
+        </button>
+        <button type="button" class="btn btn-ghost" :disabled="savingEdit" @click="cancelEdit">
+          Cancel
+        </button>
+      </template>
+      <template v-else>
+        <button
+          v-if="canConfirm"
+          type="button"
+          class="btn btn-primary"
+          :disabled="busy"
+          @click="confirmOrder"
+        >
+          <AdminIcon name="check" :size="17" />
+          Confirmed on WhatsApp
+        </button>
+        <a v-if="canConfirm" :href="waConfirmLink" target="_blank" rel="noopener" class="btn btn-ghost">
+          WhatsApp customer
+        </a>
+        <a v-if="canConfirm" :href="`tel:${order.phone}`" class="btn btn-ghost">
+          <AdminIcon name="phone" :size="17" />
+          Call
+        </a>
+        <button
+          v-if="canUndoConfirm"
+          type="button"
+          class="btn btn-ghost"
+          :disabled="busy"
+          @click="undoConfirm"
+        >
+          <AdminIcon name="undo" :size="17" />
+          Undo confirmation
+        </button>
+        <button
+          v-if="canEdit"
+          type="button"
+          class="btn btn-ghost"
+          :disabled="busy"
+          @click="startEdit"
+        >
+          <AdminIcon name="edit" :size="17" />
+          Edit order
+        </button>
+        <button
+          v-if="canDeliver"
+          type="button"
+          class="btn btn-primary"
+          :disabled="busy"
+          @click="markDelivered"
+        >
+          <AdminIcon name="package" :size="17" />
+          Mark delivered
+        </button>
+        <button
+          v-if="canCancel"
+          type="button"
+          class="btn btn-ghost btn-danger-ghost"
+          :disabled="busy"
+          @click="showCancel = !showCancel"
+        >
+          <AdminIcon name="x" :size="17" />
+          Cancel order
+        </button>
+      </template>
     </div>
 
-    <div v-if="showCancel" class="admin-cancel-panel">
+    <div v-if="showCancel && !editing" class="admin-cancel-panel">
       <label for="cancel-reason">Cancellation reason</label>
       <select id="cancel-reason" v-model="cancelReason" class="admin-status-select">
         <option v-for="reason in ORDER_CANCEL_REASONS" :key="reason.value" :value="reason.value">
@@ -79,7 +99,151 @@
       </button>
     </div>
 
-    <div class="admin-order-grid">
+    <section v-if="editing" class="admin-card admin-edit-card">
+      <div class="admin-card-head">
+        <div>
+          <h2>Edit order</h2>
+          <p class="admin-card-sub">
+            Customer, address, payment, notes and items. Prices and totals are recalculated on save.
+          </p>
+        </div>
+        <span class="admin-badge admin-badge-estimated">Before shipping</span>
+      </div>
+
+      <div class="admin-form">
+        <div class="admin-edit-section">
+          <h3>Customer</h3>
+          <div class="admin-edit-grid">
+            <div class="admin-field">
+              <label for="edit-name">Name</label>
+              <input id="edit-name" v-model="draft.name" type="text" required>
+            </div>
+            <div class="admin-field">
+              <label for="edit-email">Email <span class="admin-optional">(optional)</span></label>
+              <input id="edit-email" v-model="draft.email" type="email">
+            </div>
+            <div class="admin-field">
+              <label for="edit-phone">Phone</label>
+              <input id="edit-phone" v-model="draft.phone" type="tel" required>
+            </div>
+            <div class="admin-field">
+              <label for="edit-payment">Payment method</label>
+              <select id="edit-payment" v-model="draft.paymentMethod">
+                <option value="cod" :disabled="!isDraftPakistan">Cash on delivery</option>
+                <option value="bank_transfer">Bank transfer</option>
+              </select>
+            </div>
+            <div class="admin-field admin-edit-wide">
+              <label for="edit-address">Address</label>
+              <textarea id="edit-address" v-model="draft.address" rows="2" required />
+            </div>
+            <div class="admin-field">
+              <label for="edit-city">City</label>
+              <input
+                id="edit-city"
+                v-model="draft.city"
+                type="text"
+                required
+                list="edit-pk-city-list"
+              >
+              <datalist v-if="isDraftPakistan" id="edit-pk-city-list">
+                <option v-for="city in PK_CITY_NAMES" :key="city" :value="city" />
+              </datalist>
+            </div>
+            <div class="admin-field">
+              <label for="edit-postal">Postal code</label>
+              <input id="edit-postal" v-model="draft.postalCode" type="text">
+            </div>
+            <div class="admin-field">
+              <label for="edit-country">Country</label>
+              <input
+                id="edit-country"
+                v-model="draft.country"
+                type="text"
+                required
+                @change="onDraftCountryChange"
+              >
+            </div>
+            <div class="admin-field admin-edit-wide">
+              <label for="edit-notes">Customer notes</label>
+              <textarea id="edit-notes" v-model="draft.notes" rows="2" />
+            </div>
+          </div>
+          <p v-if="!isDraftPakistan" class="admin-hint">
+            Cash on delivery is Pakistan-only, so this order is set to bank transfer.
+          </p>
+        </div>
+
+        <div class="admin-edit-section">
+          <div class="admin-edit-section-head">
+            <h3>Items</h3>
+            <button type="button" class="text-link" @click="addDraftItem">+ Add item</button>
+          </div>
+
+          <div v-if="draftItems.length" class="admin-item-editor">
+            <div v-for="(item, i) in draftItems" :key="i" class="admin-item-edit-row">
+              <select
+                v-model="item.product"
+                :aria-label="`Product for item ${i + 1}`"
+                @change="onDraftProductChange(item)"
+              >
+                <option v-for="product in PRODUCTS" :key="product.key" :value="product.key">
+                  {{ product.name }}
+                </option>
+              </select>
+              <select v-model="item.size" :aria-label="`Variant for item ${i + 1}`">
+                <option v-for="size in sizesFor(item.product)" :key="size.id" :value="size.id">
+                  {{ size.label }} · {{ formatPrice(size.price) }}
+                </option>
+              </select>
+              <input
+                v-model.number="item.qty"
+                type="number"
+                min="1"
+                max="99"
+                :aria-label="`Quantity for item ${i + 1}`"
+              >
+              <span class="admin-item-edit-price">
+                {{ formatPrice(variantPrice(item.product, item.size) * (Number(item.qty) || 0)) }}
+              </span>
+              <button type="button" class="text-link admin-item-remove" @click="removeDraftItem(i)">
+                Remove
+              </button>
+            </div>
+          </div>
+          <p v-else class="admin-hint">Add at least one item.</p>
+          <p class="admin-hint">
+            The free 30 ml gift is re-applied automatically based on the items and current promotion.
+          </p>
+        </div>
+
+        <dl class="admin-totals admin-edit-totals">
+          <div>
+            <dt>Subtotal</dt>
+            <dd>{{ formatPrice(draftSubtotal) }}</dd>
+          </div>
+          <div>
+            <dt>Shipping charged</dt>
+            <dd>{{ formatPrice(draftShipping) }}</dd>
+          </div>
+          <div class="admin-totals-total">
+            <dt>Total</dt>
+            <dd>{{ formatPrice(draftTotal) }}</dd>
+          </div>
+        </dl>
+
+        <div class="admin-edit-actions">
+          <button type="button" class="btn btn-primary" :disabled="savingEdit" @click="saveEdit">
+            {{ savingEdit ? 'Saving…' : 'Save changes' }}
+          </button>
+          <button type="button" class="btn btn-ghost" :disabled="savingEdit" @click="cancelEdit">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div v-else class="admin-order-grid">
       <div class="admin-order-main">
         <section class="admin-card admin-items-card">
           <div class="admin-card-head">
@@ -368,6 +532,8 @@
 import type { AdminOrder, OrderItem } from '#shared/utils/order'
 import { ORDER_CANCEL_REASONS } from '#shared/utils/order'
 import { orderSourceSummary } from '#shared/utils/source'
+import { PK_CITY_NAMES } from '#shared/utils/locations'
+import { isPakistan, shippingFor } from '#shared/utils/shipping'
 import { PRODUCTS, formatPrice } from '~/data/products'
 
 definePageMeta({ layout: 'admin' })
@@ -392,6 +558,21 @@ const courier = ref('postex')
 const deliveryExtra = ref<string | number>('')
 const internalNotes = ref('')
 
+const editing = ref(false)
+const savingEdit = ref(false)
+const draft = reactive({
+  name: '',
+  email: '',
+  phone: '',
+  address: '',
+  city: '',
+  country: 'Pakistan',
+  postalCode: '',
+  paymentMethod: 'cod' as 'cod' | 'bank_transfer',
+  notes: '',
+})
+const draftItems = ref<Array<{ product: string; size: string; qty: number }>>([])
+
 watch(order, (value) => {
   if (!value) return
   trackingNumber.value = value.trackingNumber || ''
@@ -407,6 +588,16 @@ const orderItems = computed<OrderItem[]>(() => {
 })
 
 const itemCount = computed(() => orderItems.value.reduce((sum, item) => sum + item.qty, 0))
+const canEdit = computed(() => ['pending', 'confirmed'].includes(order.value?.status ?? ''))
+const isDraftPakistan = computed(() => isPakistan(draft.country))
+const draftSubtotal = computed(() =>
+  draftItems.value.reduce(
+    (sum, item) => sum + variantPrice(item.product, item.size) * (Number(item.qty) || 0),
+    0,
+  ),
+)
+const draftShipping = computed(() => shippingFor(draft.country, draft.city))
+const draftTotal = computed(() => draftSubtotal.value + draftShipping.value)
 const source = computed(() => (order.value ? orderSourceSummary(order.value) : null))
 const orderSourceLabel = computed(() => {
   const value = order.value?.orderSource || 'website'
@@ -480,6 +671,93 @@ function waLink(phone: string, message?: string): string {
   if (digits.startsWith('0')) digits = `92${digits.slice(1)}`
   const text = message ? `?text=${encodeURIComponent(message)}` : ''
   return `https://wa.me/${digits}${text}`
+}
+
+function sizesFor(productKey: string) {
+  return PRODUCTS.find((product) => product.key === productKey)?.sizes ?? []
+}
+
+function variantPrice(productKey: string, sizeId: string): number {
+  return PRODUCTS
+    .find((product) => product.key === productKey)
+    ?.sizes.find((size) => size.id === sizeId)
+    ?.price ?? 0
+}
+
+function addDraftItem() {
+  const product = PRODUCTS[0]
+  if (!product) return
+  draftItems.value.push({
+    product: product.key,
+    size: product.defaultSize,
+    qty: 1,
+  })
+}
+
+function removeDraftItem(index: number) {
+  draftItems.value.splice(index, 1)
+}
+
+function onDraftProductChange(item: { product: string; size: string; qty: number }) {
+  const product = PRODUCTS.find((candidate) => candidate.key === item.product)
+  item.size = product?.defaultSize || product?.sizes[0]?.id || ''
+}
+
+function onDraftCountryChange() {
+  if (!isDraftPakistan.value) {
+    draft.paymentMethod = 'bank_transfer'
+  }
+}
+
+function startEdit() {
+  if (!order.value) return
+
+  Object.assign(draft, {
+    name: order.value.name,
+    email: order.value.email || '',
+    phone: order.value.phone,
+    address: order.value.address || '',
+    city: order.value.city,
+    country: order.value.country,
+    postalCode: order.value.postalCode || '',
+    paymentMethod: order.value.paymentMethod === 'bank_transfer' ? 'bank_transfer' : 'cod',
+    notes: order.value.notes || '',
+  })
+  draftItems.value = orderItems.value
+    .filter((item) => !item.gift)
+    .map((item) => ({ product: item.product, size: item.size, qty: item.qty }))
+  showCancel.value = false
+  editing.value = true
+}
+
+function cancelEdit() {
+  editing.value = false
+}
+
+async function saveEdit() {
+  if (!draftItems.value.length) {
+    toast.show('Add at least one item')
+    return
+  }
+
+  savingEdit.value = true
+  try {
+    const updated = await $fetch<AdminOrder>(`/api/admin/orders/${id}/edit`, {
+      method: 'PATCH',
+      body: {
+        ...draft,
+        items: draftItems.value,
+      },
+    })
+    order.value = updated
+    editing.value = false
+    await refresh()
+    toast.show('Order updated')
+  } catch (e: any) {
+    toast.show(e?.data?.statusMessage || 'Failed to update order', 5000)
+  } finally {
+    savingEdit.value = false
+  }
 }
 
 async function confirmOrder() {

@@ -84,6 +84,10 @@
       <path d="M9 14 4 9l5-5" />
       <path d="M4 9h10a6 6 0 0 1 0 12h-1" />
     </template>
+    <template v-else-if="name === 'edit'">
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+    </template>
     <template v-else-if="name === 'chart'">
       <path d="M4 20V10" />
       <path d="M10 20V4" />
